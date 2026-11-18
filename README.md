@@ -52,20 +52,22 @@ Our CI/CD pipeline on GitHub Actions runs all of these, plus CodeQL static analy
 
 Acceptance tests are GitHub issues with the `Acceptance Test` label, linked to the user story they test.
 
-# Current Sprint 3 Scope
-Sprint 3 runs from October 27 to November 16, 2026. The status of each story is in the [Sprint 3 plan](docs/sprints/sprint-3.md).
-- US-24: Resume AI autofill and review (our generative AI feature)
-- US-25: Application analytics and history dashboard
-- US-26: Notifications and reminders
-- US-27: Job offer emails
-- US-28: Job filter additions
-- US-19: Recruiters and job seekers can follow each other
-- US-21: Dark mode
-- US-30: Archive postings and filter applications
+# Current Sprint 4 Scope
+Sprint 4 runs from November 16 to November 30, 2026. It's mostly about quality: tests, static analysis, code reviews and a cleaner repository. The status of each story is in the [Sprint 4 plan](docs/sprints/sprint-4.md).
+- US-31: AI job matching suggestions (our second generative AI feature)
+- US-32: Unit test coverage for all code
+- US-33: CI/CD pipeline (done)
+- US-06: Feature suggestions, with an admin role to review them (in review)
+- US-29: Personalized home dashboard
+- US-18: Recruiter verification and approval
+- US-23: Search job seekers as a recruiter
+- US-09: Company reviews
 
 Completed in Sprint 1: US-01 (account registration), US-02 (login and logout), US-16 (first-login onboarding) and US-04 (profile management).
 
 Completed in Sprint 2: US-08 (email verification), US-17 (forgot password), US-10 and US-11 (resumes), US-12 and US-13 (job postings), US-05 (browsing jobs), US-14 (job search), US-15 (applying for a job), US-20 (application status), US-07 (company profiles) and US-03 (outcome messages).
+
+Completed in Sprint 3: US-24 (AI resume review and autofill), US-25 (application history), US-26 (notifications and reminders), US-27 (job offer emails), US-28 (more job filters), US-19 (following), US-21 (dark mode) and US-30 (archiving postings and filtering applications).
 
 # Implemented So Far
 - Signing up, email verification, logging in and out, resetting a forgotten password, and a first-login setup.
@@ -87,24 +89,28 @@ Completed in Sprint 2: US-08 (email verification), US-17 (forgot password), US-1
 - An email to the applicant when a recruiter sends an offer, with a link to see it on CareerConnect.
 - AI resume review and profile autofill on the Resumes page.
 - Dark mode: pick Light, Dark or System on the Settings page, and the choice is remembered in the browser.
+- A CI/CD pipeline that runs ESLint, the type check, the tests with coverage, CodeQL and a production build on every pull request.
 - Following: job seekers and recruiters can follow each other and find people on the Recruiters / Job seekers page, and job seekers can show only the jobs of people they follow. Job postings and the applicants list show a profile photo that links to the person's profile.
 
 # Still to Do
 - Putting the reminders for applications that waited too long into the notification inbox. Right now recruiters only see them on the applicants page.
-- Finishing the AI feature in Sprint 4.
-- Not planned yet: recruiter verification (US-18), messaging (US-22), searching job seekers as a recruiter (US-23), company reviews (US-09), feature suggestions (US-06) and a personalized home dashboard (US-29), which Maher already started.
+- The Sprint 4 stories above, starting with AI job matching (US-31) and tests for the code that has none (US-32).
+- Static analysis reports, a cleaner folder structure and our coding standards.
+- Not planned yet: messaging (US-22).
 
 # Technologies
-The repository is set up with SvelteKit, Svelte, TypeScript, Tailwind CSS, PostgreSQL on Supabase, Drizzle ORM, Better Auth, and pnpm. Emails are sent with Resend, and the AI features work with any OpenAI-compatible model, like Ollama on your own computer or Google Gemini. GitHub Actions runs our CI pipeline.
+The repository is set up with SvelteKit, Svelte, TypeScript, Tailwind CSS, PostgreSQL on Supabase, Drizzle ORM, Better Auth, and pnpm. Emails are sent with Resend, and the AI features work with any OpenAI-compatible model, like Ollama on your own computer or Google Gemini. GitHub Actions runs our CI/CD pipeline, with ESLint and CodeQL for static analysis.
 
 # Project documentation
 - [Sprint 1 plan](docs/sprints/sprint-1.md)
 - [Sprint 2 plan](docs/sprints/sprint-2.md)
 - [Sprint 3 plan](docs/sprints/sprint-3.md)
+- [Sprint 4 plan](docs/sprints/sprint-4.md)
 - [Task breakdown](docs/sprints/task-breakdown.md)
 - [Sprint 1 contribution log](docs/sprints/sprint-1-contributions.md)
 - [Sprint 2 contribution log](docs/sprints/sprint-2-contributions.md)
 - [Sprint 3 contribution log](docs/sprints/sprint-3-contributions.md)
+- [Sprint 4 contribution log](docs/sprints/sprint-4-contributions.md)
 - [Team process](docs/process/team-process.md)
 - [Team-generated user stories](docs/user-stories/team-generated-stories.md)
 - [Meeting minutes](docs/meeting-minutes/)

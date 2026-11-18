@@ -9,20 +9,22 @@ Whoever owns a story owns its tasks, unless a task names someone else.
 
 ## Summary by Member
 
-| Member | GitHub | Sprint 1 Stories | Sprint 2 Stories | Sprint 3 Stories | Sprint 1 Tasks | Sprint 2 Tasks | Sprint 3 Tasks |
-|---|---|---|---|---|---|---|---|
-| Paul Fourment | @paulfusa | US-01, US-02, US-16, US-04 | US-10, US-11 | US-24 | T4, T5 | T12, T14 | T19, T20, T21, T24 |
-| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 |
-| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | T5 | T12, T14 | T19, T20, T24 |
-| Maher Waez | @Maherwaez01 | - | US-07, US-08, US-17, US-15 (15.2 to 15.5) | US-27, US-21 | T5 | T12, T14 | T19, T20, T24 |
-| Michael Derocher | @MichaelDerocher1551 | - | US-12, US-13 | US-25, US-30 | T5 | T12, T14 | T19, T20, T24 |
-| Andrew Rowe (dropped the course) | @an-rowe54 | - | - | - | T5 | - | - |
+| Member | GitHub | Sprint 1 Stories | Sprint 2 Stories | Sprint 3 Stories | Sprint 4 Stories | Sprint 1 Tasks | Sprint 2 Tasks | Sprint 3 Tasks | Sprint 4 Tasks |
+|---|---|---|---|---|---|---|---|---|---|
+| Paul Fourment | @paulfusa | US-01, US-02, US-16, US-04 | US-10, US-11 | US-24 | US-31, US-33 | T4, T5 | T12, T14 | T19, T20, T21, T24 | T29, T30, T31, T33, T34, T35 |
+| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26 to T30, T35, T36 |
+| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
+| Maher Waez | @Maherwaez01 | - | US-07, US-08, US-17, US-15 (15.2 to 15.5) | US-27, US-21 | US-29, US-18 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
+| Michael Derocher | @MichaelDerocher1551 | - | US-12, US-13 | US-25, US-30 | US-23 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
+| Andrew Rowe (dropped the course) | @an-rowe54 | - | - | - | - | T5 | - | - | - |
 
 Some stories changed hands during Sprint 2. US-05 and US-14 went from Michael to Mohamad, US-12 and US-13 from Andrew to Michael, and US-10 and US-11 from Kimia to Paul. US-15 was split: Mohamad built the application table (15.1) and Maher built the rest (15.2 to 15.5), including the job seeker side that Michael was first assigned. Andrew Rowe dropped the course during Sprint 2, and Maher took over US-21.
 
 In Sprint 3, US-19 went from Kimia to Mohamad and US-22 from Paul to Kimia. The AI feature (#91) became US-24. US-30 came in on November 15, and Michael took it. Maher's US-29 was briefly in Sprint 3 too.
 
-Not planned for a sprint yet: US-06 (Mohamad), US-09, US-18 and US-29 (Maher), US-22 (Kimia) and US-23 (Michael).
+In Sprint 4, US-09 went from Maher to Mohamad. Paul wrote US-31, US-32 and US-33 on November 17. US-32 doesn't have an owner yet, and Kimia doesn't have a Sprint 4 story yet.
+
+Not planned for a sprint yet: US-22 (Kimia).
 
 ## Sprint 1 Documentation Tasks
 
@@ -334,61 +336,72 @@ Status: Completed in PR #183, merged November 15. The Light, Dark and System cho
 
 It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. Status: Completed. Michael's PR #191 was merged on November 15, the same day the story was written. Recruiters can filter a posting's applications by status and by when they were sent (last 7 days, last 30 days or any time). Acceptance tests: #189, #190.
 
-## Not Planned Yet - Remaining User Stories
+## Sprint 4 Documentation and Setup Tasks
 
-These stories are in the backlog but haven't been planned for a sprint yet. Their tasks come from each GitHub issue.
+| ID | Task | Type | Owner | Priority | Due | Status |
+|---|---|---|---|---|---|---|
+| T26 | Sprint 4 plan, task breakdown and contribution log | Task | Mohamad | High | Nov 22 | In Progress |
+| T27 | Update the README for Sprint 4 | Task | Mohamad | Medium | Nov 22 | In Progress |
+| T28 | Sprint 4 meeting minutes | Task | Mohamad | Medium | Every meeting | Not Started |
+| T29 | Acceptance tests, at least one per Sprint 4 story | Task | Everyone | High | Nov 29 | Not Started |
+| T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports | Task | Everyone | High | Nov 29 | Not Started |
+| T31 | Turn on branch protection for `main` (required checks and one review) | Task | Paul | High | Nov 20 | Not Started |
+| T32 | Reorganize the repository and write the coding standards | Task | Not assigned | Medium | Nov 29 | Not Started |
+| T33 | AI feature validation docs for US-24 and US-31 | Task | Paul | High | Nov 29 | Not Started |
+| T34 | GitHub project board for Sprint 4 | Task | Paul | High | Nov 18 | In Progress |
+| T35 | Sprint 4 AI usage logs | Task | Everyone | High | Nov 30 | Not Started |
+| T36 | Sprint 4 summary report | Task | Mohamad | High | Nov 30 | Not Started |
 
-### US-06: Submit feature suggestion (#11) - Low - Mohamad - Not planned yet
+## Sprint 4 - User Stories
+
+Each heading is written as **Title - Priority - Assignee - Sprint**.
+
+### US-33: CI/CD Pipeline (#204) - High - Paul - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 6.1 | Create a form for suggested features | Mohamad | Not Started |
-| 6.2 | Store each suggestion with its submission date and user | Mohamad | Not Started |
-| 6.3 | Show confirmation after submission | Mohamad | Not Started |
-| 6.4 | Create a way for the team to review suggestions | Mohamad | Not Started |
-| 6.5 | Test form validation and permission for accessing submitted suggestions | Mohamad | Not Started |
+| 33.1 | Add the lint, coverage and build steps to the CI workflow | Paul | Completed |
+| 33.2 | Turn on branch protection for `main` with the required checks | Paul | Not Started |
+| 33.3 | Deploy every merge to `main` automatically, with a preview for each pull request | Paul | Not planned |
 
-### US-09: Company reviews (#14) - Low - Maher - Not planned yet
+Status: Completed in PR #206, merged November 17. Every pull request now runs ESLint, the type check, the tests with an 80% coverage minimum, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of deploying, every merge to `main` publishes the built app as a download. Branch protection still has to be turned on (T31). In the issue, the tasks are numbered 34.1 to 34.3.
+
+### US-32: Unit Test Coverage for All Code (#203) - High - Not assigned - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 9.1 | Create a company reviews table in the database | Maher | Not Started |
-| 9.2 | Create a form for submitting reviews | Maher | Not Started |
-| 9.3 | Display reviews on the company page | Maher | Not Started |
-| 9.4 | Calculate and display the average rating | Maher | Not Started |
-| 9.5 | Allow users to edit or delete their own reviews | Maher | Not Started |
-| 9.6 | Test review submission, ownership, and validation | Maher | Not Started |
+| 32.1 | Add the coverage script and record the starting coverage of each file | Not assigned | In Progress |
+| 32.2 | Fix or remove the old tests, and make sure `pnpm test` runs every test file | Not assigned | Not Started |
+| 32.3 | Add unit tests for the server code and form actions that don't have any | Not assigned | Not Started |
+| 32.4 | Agree on a coverage target and reach it | Not assigned | In Progress |
 
-### US-18: Recruiter Verification and Approval (#97) - Medium - Maher - Not planned yet
+Status: In progress. `pnpm test:coverage` came with PR #206, and CI already asks for at least 80% of lines and branches. Overall we're at about 89% of lines, but some files are much lower, and `src/routes/auth.test.ts` isn't run by `pnpm test`. In the issue, the tasks are numbered 33.1 to 33.4.
+
+### US-31: AI Job Matching Suggestions (#202) - High - Paul - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 18.1 | Create a database table to store recruiter verification requests and their status | Maher | Not Started |
-| 18.2 | Add a Request Verification button to recruiter profiles | Maher | Not Started |
-| 18.3 | Create an admin-only Verification Requests section with a pending request counter | Maher | Not Started |
-| 18.4 | Allow admins to open and review recruiter profiles from the requests list | Maher | Not Started |
-| 18.5 | Implement Approve and Reject functionality with appropriate access restrictions | Maher | Not Started |
-| 18.6 | Display a blue verified badge on approved recruiter profiles | Maher | Not Started |
-| 18.7 | Allow recruiters to view their status and resubmit rejected requests | Maher | Not Started |
-| 18.8 | Test verification requests, approval, rejection, database updates, and authorization | Maher | Not Started |
+| 31.1 | Get the job seeker's profile and chosen resume, and the open job postings to match against | Paul | Not Started |
+| 31.2 | Do the matching with the AI client from US-24, and check its answer (only real job ids, levels from a fixed list) | Paul | Not Started |
+| 31.3 | Save the suggestions for each job seeker and let them refresh | Paul | Not Started |
+| 31.4 | Build the suggestions page with match levels, reasons, missing skills and links to each job | Paul | Not Started |
+| 31.5 | Write the acceptance tests and unit tests | Paul | Not Started |
 
-Status: Not started yet. We postponed it in Sprint 2 because it was the story we said we'd drop first if we ran out of time. It was supposed to be in Sprint 3, but Maher worked on US-27 and US-21 instead.
+This is our second generative AI feature, which Sprint 4 requires.
 
-### US-22: Messaging between Job Seekers & Recruiters (#81) - Low - Kimia - Not planned yet
+### US-06: Submit Feature Suggestion (#11) - Low - Mohamad - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 22.1 | Create the conversation and message tables | Kimia | Not Started |
-| 22.2 | Build the inbox page | Kimia | Not Started |
-| 22.3 | Build the conversation page with a send form | Kimia | Not Started |
-| 22.4 | Restrict conversations to their two participants | Kimia | Not Started |
-| 22.5 | Test sending, privacy, the unread marker, and validation | Kimia | Not Started |
+| 6.1 | Create a form for suggested features | Mohamad | In Review |
+| 6.2 | Store each suggestion with its submission date and user | Mohamad | In Review |
+| 6.3 | Show confirmation after submission | Mohamad | In Review |
+| 6.4 | Create a way for the team to review suggestions | Mohamad | In Review |
+| 6.5 | Test form validation and permission for accessing submitted suggestions | Mohamad | In Review |
+| 6.6 | Add an admin role that can only be given from Supabase | Mohamad | In Review |
+| 6.7 | Add the View as switch for admins | Mohamad | In Review |
+| 6.8 | Let users delete their own New suggestions, and admins delete any suggestion | Mohamad | In Review |
+| 6.9 | Write the acceptance tests | Mohamad | Not Started |
 
-### US-23: Search Job Seekers as Recruiter (#79) - Low - Michael - Not planned yet
-| Task | Description | Owner | Status |
-|---|---|---|---|
-| 23.1 | Write the search query over job seeker profiles | Michael | Not Started |
-| 23.2 | Build the candidate search page and form | Michael | Not Started |
-| 23.3 | Restrict the page to recruiters | Michael | Not Started |
-| 23.4 | Test the filters, the Open to work rule, and access control | Michael | Not Started |
+Status: In review in PR #207. Tasks 6.6 to 6.8 were added to #11 on November 17, once we saw the team needed admins to review suggestions. The admin role also stops anyone from changing their own role through Better Auth's API, which was a security problem for the whole app.
 
-### US-29: Personalized Home Dashboard (#184) - No priority yet - Maher - Not planned yet
+### US-29: Personalized Home Dashboard (#184) - No priority yet - Maher - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
 | 29.1 | Show a dashboard on the Home page that depends on the user's role | Maher | Not Started |
@@ -403,4 +416,49 @@ Status: Not started yet. We postponed it in Sprint 2 because it was the story we
 | 29.10 | Keep onboarding working, and only show each user their own data | Maher | Not Started |
 | 29.11 | Test the numbers, recent activity, links, access rules, empty states, screen sizes and themes | Maher | Not Started |
 
-Maher wrote this story on November 15 and has started on it. It was in the Sprint 3 milestone until he took it out on November 16.
+Maher wrote this story on November 15 and has started on it, but there's no PR yet.
+
+### US-18: Recruiter Verification and Approval (#97) - Medium - Maher - Sprint 4
+| Task | Description | Owner | Status |
+|---|---|---|---|
+| 18.1 | Create a database table to store recruiter verification requests and their status | Maher | Not Started |
+| 18.2 | Add a Request Verification button to recruiter profiles | Maher | Not Started |
+| 18.3 | Create an admin-only Verification Requests section with a pending request counter | Maher | Not Started |
+| 18.4 | Allow admins to open and review recruiter profiles from the requests list | Maher | Not Started |
+| 18.5 | Implement Approve and Reject functionality with appropriate access restrictions | Maher | Not Started |
+| 18.6 | Display a blue verified badge on approved recruiter profiles | Maher | Not Started |
+| 18.7 | Allow recruiters to view their status and resubmit rejected requests | Maher | Not Started |
+| 18.8 | Test verification requests, approval, rejection, database updates, and authorization | Maher | Not Started |
+
+Status: Not started. It can use the admin role from US-06 for the admins who approve requests.
+
+### US-23: Search Job Seekers as Recruiter (#79) - Low - Michael - Sprint 4
+| Task | Description | Owner | Status |
+|---|---|---|---|
+| 23.1 | Write the search query over job seeker profiles | Michael | Not Started |
+| 23.2 | Build the candidate search page and form | Michael | Not Started |
+| 23.3 | Restrict the page to recruiters | Michael | Not Started |
+| 23.4 | Test the filters, the Open to work rule, and access control | Michael | Not Started |
+
+### US-09: Company Reviews (#14) - Low - Mohamad - Sprint 4
+| Task | Description | Owner | Status |
+|---|---|---|---|
+| 9.1 | Create a company reviews table in the database | Mohamad | Not Started |
+| 9.2 | Create a form for submitting reviews | Mohamad | Not Started |
+| 9.3 | Display reviews on the company page | Mohamad | Not Started |
+| 9.4 | Calculate and display the average rating | Mohamad | Not Started |
+| 9.5 | Allow users to edit or delete their own reviews | Mohamad | Not Started |
+| 9.6 | Test review submission, ownership, and validation | Mohamad | Not Started |
+
+## Not Planned Yet - Remaining User Stories
+
+These stories are in the backlog but haven't been planned for a sprint yet. Their tasks come from each GitHub issue.
+
+### US-22: Messaging between Job Seekers & Recruiters (#81) - Low - Kimia - Not planned yet
+| Task | Description | Owner | Status |
+|---|---|---|---|
+| 22.1 | Create the conversation and message tables | Kimia | Not Started |
+| 22.2 | Build the inbox page | Kimia | Not Started |
+| 22.3 | Build the conversation page with a send form | Kimia | Not Started |
+| 22.4 | Restrict conversations to their two participants | Kimia | Not Started |
+| 22.5 | Test sending, privacy, the unread marker, and validation | Kimia | Not Started |
