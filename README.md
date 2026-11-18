@@ -53,7 +53,7 @@ Our CI/CD pipeline on GitHub Actions runs all of these, plus CodeQL static analy
 Acceptance tests are GitHub issues with the `Acceptance Test` label, linked to the user story they test.
 
 # Current Sprint 4 Scope
-Sprint 4 runs from November 16 to November 30, 2026. It's mostly about quality: tests, static analysis, code reviews and a cleaner repository. The status of each story is in the [Sprint 4 plan](docs/sprints/sprint-4.md).
+Sprint 4 runs from November 16 to November 30, 2026. It's our last sprint, so it's mostly tests, static analysis, code reviews and cleaning up the repo. The status of each story is in the [Sprint 4 plan](docs/sprints/sprint-4.md).
 - US-31: AI job matching suggestions (our second generative AI feature)
 - US-32: Unit test coverage for all code
 - US-33: CI/CD pipeline (done)
@@ -94,8 +94,8 @@ Completed in Sprint 3: US-24 (AI resume review and autofill), US-25 (application
 
 # Still to Do
 - Putting the reminders for applications that waited too long into the notification inbox. Right now recruiters only see them on the applicants page.
-- The Sprint 4 stories above, starting with AI job matching (US-31) and tests for the code that has none (US-32).
-- Static analysis reports, a cleaner folder structure and our coding standards.
+- Finishing the Sprint 4 stories above, with AI job matching (US-31) and the missing tests (US-32) first.
+- Writing up what the static analysis finds, cleaning up the folder structure and writing our coding standards.
 - Not planned yet: messaging (US-22).
 
 # Technologies

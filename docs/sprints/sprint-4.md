@@ -5,29 +5,29 @@
 
 ## Sprint Goal
 
-This is the last sprint, so it's mostly about quality: finishing and testing what we already have, adding static analysis and real code reviews, cleaning up the repository, and getting everything ready for the final demo. The one big feature left is a second generative AI feature, AI job matching (US-31), since the guidelines ask for at least two.
+This is our last sprint, so we're mostly working on quality. That means more tests, static analysis, reviewing each other's PRs and cleaning up the repo before the final demo. The only big feature left is AI job matching (US-31), since we need at least two AI features and we only have one so far.
 
 ## Sprint 4 Scope
 
 | Requirement | What covers it | Status |
 |---|---|---|
-| Core features 1 to 5 finished and tested (accounts and profiles, job search, applications, recruiter dashboard, notifications and analytics) | Built in Sprints 1 to 3. US-32 (#203) adds tests for the code that still has none | In Progress |
-| At least two generative AI features | US-24 from Sprint 3 (resume review and profile autofill) and US-31 (#202, AI job matching) | In Progress |
-| CI/CD pipeline | US-33 (#204): lint, type check, tests with coverage, CodeQL and a build on every pull request (PR #206) | Completed |
-| Static analysis | ESLint and CodeQL run in the pipeline. What they find still has to be written down and fixed, with the fixes linked to the reports | In Progress |
-| Code review | Every Sprint 4 pull request gets reviewed by someone other than the author | In Progress |
-| Repository organization and coding standards | Tests are split between `tests/` and `src/`, and there's no coding standards doc yet | Not Started |
-| AI feature validation | A doc for each AI feature: purpose, inputs, prompts, expected output, how we checked it, limits, privacy and failures | Not Started |
+| Core features 1 to 5 finished and tested (accounts and profiles, job search, applications, recruiter dashboard, notifications and analytics) | Built in Sprints 1 to 3. US-32 (#203) adds tests where there aren't any yet | In Progress |
+| At least two generative AI features | US-24 from Sprint 3 (resume review and autofill), and US-31 (#202, AI job matching) | In Progress |
+| CI/CD pipeline | US-33 (#204), done in PR #206. Every PR runs lint, the type check, the tests with coverage, CodeQL and a build | Completed |
+| Static analysis | ESLint and CodeQL already run in the pipeline. We still have to write down what they find, fix it and link the fixes to the reports | In Progress |
+| Code review | Someone other than the author reviews every Sprint 4 PR | In Progress |
+| Repository organization and coding standards | Right now the tests are split between `tests/` and `src/`, and we don't have a coding standards doc | Not Started |
+| AI feature validation | One doc per AI feature: what it's for, inputs, prompts, expected output, how we tested it, limits, privacy and what happens when it fails | Not Started |
 
-We're also doing some of our own stories: US-06 (#11, feature suggestions, with an admin role to review them), US-29 (#184, personalized home dashboard), US-18 (#97, recruiter verification), US-23 (#79, searching job seekers) and US-09 (#14, company reviews). The guidelines say team-proposed features have to be approved by the TA, so we're showing them at the first Sprint 4 lab.
+We also picked some of our own stories: US-06 (#11, feature suggestions, plus an admin role to review them), US-29 (#184, a personalized home dashboard), US-18 (#97, recruiter verification), US-23 (#79, searching job seekers) and US-09 (#14, company reviews). Since these are our own ideas, the TA has to approve them first, so we're bringing them to the first Sprint 4 lab.
 
 ## Team Capacity
 
-We're five people for two weeks. With our usual **4-5 hours per person per week**, that's **40-50 hours**, or about **20-25 story points**. The stories below add up to 42 points, which is more than that. US-33 is already done and US-06 is in review, so about 34 points are actually left, and US-09, US-18 and US-23 are the first ones we'd drop.
+We're five people for two weeks. At our usual **4-5 hours per person per week**, that's **40-50 hours**, or about **20-25 story points**. The stories below add up to 42 points, so on paper it's too much. US-33 is already done and US-06 is in review, which leaves about 34. If we fall behind, US-09, US-18 and US-23 get dropped first.
 
 ## Effort Estimation
 
-Same **story points** as in Sprints 2 and 3:
+We kept the same **story points** as in Sprints 2 and 3:
 
 | Points | Size | Roughly | Example |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Same **story points** as in Sprints 2 and 3:
 | 8 | Very large | 15-20 h | US-31: AI job matching |
 | 13 | Too big | --- | Split into smaller stories |
 
-**Velocity:** Sprint 1 finished 12 points, Sprint 2 finished 50 and Sprint 3 finished 40. So far in Sprint 4, US-33 (3 points) is done.
+**Velocity:** Sprint 1 finished 12 points, Sprint 2 finished 50 and Sprint 3 finished 40. In Sprint 4 so far, US-33 (3 points) is done.
 
 ## Product Backlog
 
@@ -78,9 +78,9 @@ Same **story points** as in Sprints 2 and 3:
 | Low | #14 | US-09: Company reviews | 5 | Not Started |
 | Low | #81 | US-22: Messaging between job seekers and recruiters | - | Not planned |
 
-**How we prioritized:** most of the Sprint 4 grade is about quality (tests, CI, static analysis, reviews, repository organization), so US-32 and US-33 are High along with the second AI feature. Our own stories come after that, and they're the ones we cut if we run out of time.
+**How we prioritized:** most of the Sprint 4 marks are for quality (tests, CI, static analysis, reviews and how the repo is organized), so US-32 and US-33 are High, and so is the second AI feature. Our own stories come after, and they're what we cut if we run out of time.
 
-**What changed since Sprint 3:** Paul wrote US-31, US-32 and US-33 on November 17 and finished US-33 the same day. US-06, US-09, US-18, US-23 and US-29 moved from "not planned" into Sprint 4, and US-09 went from Maher to Mohamad. US-06 grew while we built it: it now has an admin role, a "View as" switch for admins and deleting suggestions, and the tasks were added to #11. Kimia doesn't have a Sprint 4 story yet. US-22 (messaging) is hers, but it isn't in the Sprint 4 milestone.
+**What changed since Sprint 3:** Paul wrote US-31, US-32 and US-33 on November 17, and US-33 was done the same day. US-06, US-09, US-18, US-23 and US-29 were under "not planned" before and are now in Sprint 4. US-09 went from Maher to Mohamad. US-06 got bigger while Mohamad was building it, because someone had to be able to review the suggestions, so it now has an admin role, a "View as" switch for admins and a way to delete suggestions. Those tasks were added to #11. Kimia doesn't have a Sprint 4 story yet. US-22 (messaging) is hers, but it's not in the Sprint 4 milestone.
 
 The tasks for each story are in its GitHub issue, and who owns what is in [task-breakdown.md](task-breakdown.md).
 
@@ -88,14 +88,14 @@ The tasks for each story are in its GitHub issue, and who owns what is in [task-
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| **Short sprint:** two weeks, at the end of the term when other courses get busy too | High | Finish the High stories first and drop US-09, US-18 or US-23 if we're behind. |
-| **Most of the grade is quality now:** static analysis, reviews, repository organization and coding standards are 30 of the 100 points | High | Give each of them a task with an owner, and keep pull requests small so reviews are real. |
-| **Team-proposed features need TA approval** before they're built | Medium | Show US-06, US-09, US-18, US-23 and US-29 to the TA at the first Sprint 4 lab. |
-| **Branch protection isn't on yet,** so a pull request can be merged without checks or a review | Medium | Paul turns on the required checks and one approving review for `main`. |
-| **The 80% coverage minimum in CI** can block a pull request | Medium | Write the tests in the same pull request as the feature. |
-| **AI job matching depends on the AI service** (speed, cost and made-up answers) | High | Only accept real job ids from the AI's answer, show a clear message when it fails, and write down its limits. |
-| **Breaking the shared database:** US-06 added an admin role and a new table, and more stories will add tables | High | Review database changes in a pull request first, then run them in the Supabase SQL editor instead of `pnpm db:push`. |
-| **AI mistakes** | Medium | Check everything AI suggests before using it, and log every use in `AI_Log/`. |
+| Only two weeks, right at the end of the term when every course is busy | High | Do the High stories first, and drop US-09, US-18 or US-23 if we're behind. |
+| Most of the grade is quality now. Static analysis, reviews, repo organization and coding standards are 30 of the 100 points | High | Give each one a task and an owner, and keep PRs small so the reviews actually mean something. |
+| Our own stories need the TA's approval before we build them | Medium | Show US-06, US-09, US-18, US-23 and US-29 at the first Sprint 4 lab. |
+| Branch protection isn't on, so a PR can still be merged without the checks or a review | Medium | Paul turns on the required checks and one approving review for `main`. |
+| The 80% coverage minimum in CI can block a PR | Medium | Write the tests in the same PR as the feature. |
+| AI job matching depends on the AI service, which can be slow, cost money or make things up | High | Only keep job ids that really exist, show a clear message when it fails, and write down its limits. |
+| Breaking the shared database. US-06 added an admin role and a new table, and other stories will add more tables | High | Review database changes in a PR first, then run them in the Supabase SQL editor, not with `pnpm db:push`. |
+| AI mistakes | Medium | Check everything AI suggests before using it, and log it in `AI_Log/`. |
 
 ## Work Plan (Appendix A)
 
@@ -112,7 +112,7 @@ The tasks for each story are in its GitHub issue, and who owns what is in [task-
 | - | Acceptance tests, at least one per Sprint 4 story | Task | Everyone | Nov 29 | High | Not Started |
 | - | Write down and fix what ESLint and CodeQL find | Task | Everyone | Nov 29 | High | Not Started |
 | - | Turn on branch protection for `main` | Task | Paul | Nov 20 | High | Not Started |
-| - | Reorganize the repository and write the coding standards | Task | Not assigned | Nov 29 | Medium | Not Started |
+| - | Clean up the repo and write the coding standards | Task | Not assigned | Nov 29 | Medium | Not Started |
 | - | AI feature validation docs (US-24 and US-31) | Task | Paul | Nov 29 | High | Not Started |
 | - | GitHub project board for Sprint 4 | Task | Paul | Nov 18 | High | In Progress |
 | - | Sprint 4 plan, task breakdown and contribution log | Task | Mohamad | Nov 22 | High | In Progress |

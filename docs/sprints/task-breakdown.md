@@ -22,7 +22,7 @@ Some stories changed hands during Sprint 2. US-05 and US-14 went from Michael to
 
 In Sprint 3, US-19 went from Kimia to Mohamad and US-22 from Paul to Kimia. The AI feature (#91) became US-24. US-30 came in on November 15, and Michael took it. Maher's US-29 was briefly in Sprint 3 too.
 
-In Sprint 4, US-09 went from Maher to Mohamad. Paul wrote US-31, US-32 and US-33 on November 17. US-32 doesn't have an owner yet, and Kimia doesn't have a Sprint 4 story yet.
+In Sprint 4, US-09 went from Maher to Mohamad, and Paul wrote US-31, US-32 and US-33 on November 17. Nobody has US-32 yet, and Kimia doesn't have a Sprint 4 story yet.
 
 Not planned for a sprint yet: US-22 (Kimia).
 
@@ -346,7 +346,7 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 | T29 | Acceptance tests, at least one per Sprint 4 story | Task | Everyone | High | Nov 29 | Not Started |
 | T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports | Task | Everyone | High | Nov 29 | Not Started |
 | T31 | Turn on branch protection for `main` (required checks and one review) | Task | Paul | High | Nov 20 | Not Started |
-| T32 | Reorganize the repository and write the coding standards | Task | Not assigned | Medium | Nov 29 | Not Started |
+| T32 | Clean up the repo and write the coding standards | Task | Not assigned | Medium | Nov 29 | Not Started |
 | T33 | AI feature validation docs for US-24 and US-31 | Task | Paul | High | Nov 29 | Not Started |
 | T34 | GitHub project board for Sprint 4 | Task | Paul | High | Nov 18 | In Progress |
 | T35 | Sprint 4 AI usage logs | Task | Everyone | High | Nov 30 | Not Started |
@@ -363,7 +363,7 @@ Each heading is written as **Title - Priority - Assignee - Sprint**.
 | 33.2 | Turn on branch protection for `main` with the required checks | Paul | Not Started |
 | 33.3 | Deploy every merge to `main` automatically, with a preview for each pull request | Paul | Not planned |
 
-Status: Completed in PR #206, merged November 17. Every pull request now runs ESLint, the type check, the tests with an 80% coverage minimum, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of deploying, every merge to `main` publishes the built app as a download. Branch protection still has to be turned on (T31). In the issue, the tasks are numbered 34.1 to 34.3.
+Status: Completed. PR #206 was merged on November 17, and now every pull request runs ESLint, the type check, the tests with at least 80% coverage, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of a real deploy, each merge to `main` uploads the built app as a download. Branch protection still isn't on (T31). The issue numbers these tasks 34.1 to 34.3 by mistake.
 
 ### US-32: Unit Test Coverage for All Code (#203) - High - Not assigned - Sprint 4
 | Task | Description | Owner | Status |
@@ -373,7 +373,7 @@ Status: Completed in PR #206, merged November 17. Every pull request now runs ES
 | 32.3 | Add unit tests for the server code and form actions that don't have any | Not assigned | Not Started |
 | 32.4 | Agree on a coverage target and reach it | Not assigned | In Progress |
 
-Status: In progress. `pnpm test:coverage` came with PR #206, and CI already asks for at least 80% of lines and branches. Overall we're at about 89% of lines, but some files are much lower, and `src/routes/auth.test.ts` isn't run by `pnpm test`. In the issue, the tasks are numbered 33.1 to 33.4.
+Status: In progress. PR #206 added `pnpm test:coverage`, and CI already fails if lines or branches go under 80%. We're at about 89% of lines overall, but a few files are a lot lower, and `pnpm test` doesn't run `src/routes/auth.test.ts`. The issue numbers these tasks 33.1 to 33.4 by mistake.
 
 ### US-31: AI Job Matching Suggestions (#202) - High - Paul - Sprint 4
 | Task | Description | Owner | Status |
@@ -384,7 +384,7 @@ Status: In progress. `pnpm test:coverage` came with PR #206, and CI already asks
 | 31.4 | Build the suggestions page with match levels, reasons, missing skills and links to each job | Paul | Not Started |
 | 31.5 | Write the acceptance tests and unit tests | Paul | Not Started |
 
-This is our second generative AI feature, which Sprint 4 requires.
+This is our second AI feature. Sprint 4 needs at least two.
 
 ### US-06: Submit Feature Suggestion (#11) - Low - Mohamad - Sprint 4
 | Task | Description | Owner | Status |
@@ -399,7 +399,7 @@ This is our second generative AI feature, which Sprint 4 requires.
 | 6.8 | Let users delete their own New suggestions, and admins delete any suggestion | Mohamad | In Review |
 | 6.9 | Write the acceptance tests | Mohamad | Not Started |
 
-Status: In review in PR #207. Tasks 6.6 to 6.8 were added to #11 on November 17, once we saw the team needed admins to review suggestions. The admin role also stops anyone from changing their own role through Better Auth's API, which was a security problem for the whole app.
+Status: In review (PR #207). Tasks 6.6 to 6.8 were added to #11 on November 17, when we realized someone had to be able to review the suggestions. While adding the admin role we found that anyone could change their own role through Better Auth's API, so the PR fixes that too.
 
 ### US-29: Personalized Home Dashboard (#184) - No priority yet - Maher - Sprint 4
 | Task | Description | Owner | Status |
@@ -430,7 +430,7 @@ Maher wrote this story on November 15 and has started on it, but there's no PR y
 | 18.7 | Allow recruiters to view their status and resubmit rejected requests | Maher | Not Started |
 | 18.8 | Test verification requests, approval, rejection, database updates, and authorization | Maher | Not Started |
 
-Status: Not started. It can use the admin role from US-06 for the admins who approve requests.
+Status: Not started. It can reuse the admin role from US-06 for approving requests.
 
 ### US-23: Search Job Seekers as Recruiter (#79) - Low - Michael - Sprint 4
 | Task | Description | Owner | Status |

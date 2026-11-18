@@ -1,6 +1,6 @@
 # Sprint 4 - Team Member Contributions
 
-This log is based on our GitHub history (commits, pull requests, reviews and issues) since November 17, the day after the last Sprint 3 docs were merged, and on the Sprint 4 meeting minutes.
+This log is based on our GitHub history (commits, pull requests, reviews and issues) since November 17, and on the Sprint 4 meeting minutes.
 
 ## Summary
 
@@ -12,15 +12,15 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 | Michael Derocher | @MichaelDerocher1551 | 0 | 0 | 0 | 0 | 0 | 0 | ? h |
 | Kimia Karimiyeganeh | @kimiakarimiy | 0 | 0 | 0 | 0 | 0 | 0 | ? h |
 
-Note: The counts are from November 18. Commit counts don't include merge commits, and include commits on branches that are still in review. "PRs merged for others" counts teammates' pull requests that the member merged. Each member fills in their own time spent, in hours, here and next to each activity below. Meeting attendance gets added with the first Sprint 4 minutes.
+Note: The counts are from November 17. Commit counts don't include merge commits, and include commits on branches that are still in review. "PRs merged for others" counts teammates' pull requests that the member merged. Each member fills in their own time spent, in hours, here and next to each activity below. We'll add meeting attendance once we have the first Sprint 4 minutes.
 
 ## Mohamad Alosta
 
-- Made the Sprint 4 milestone on November 17 and put US-06, US-09, US-18, US-23 and US-29 in it. Took over US-09 (company reviews) from Maher. (? h)
-- **Implemented US-06 (feature suggestions)** in PR #207, still in review. Job seekers and recruiters can send a feature idea, follow its status and delete it while it's still New. Admins, a new role that can only be given from Supabase, review the ideas on their own page, set a status or delete them, and can switch between the job seeker and recruiter views. Added 34 unit tests. (? h)
-- Found and fixed a security problem while building US-06: anyone could change their own role through Better Auth's update-user API. Sign-up now only accepts job seeker or recruiter, and role changes through the API are ignored (PR #207). (? h)
-- Added the new criteria and tasks to US-06 (#11), and fixed US-16's priority in #29. (? h)
-- Reviewed, approved and merged Paul's CI/CD pull request (#206) once the production build was fixed. (? h)
+- Made the Sprint 4 milestone on November 17 and added US-06, US-09, US-18, US-23 and US-29 to it. Took US-09 (company reviews) over from Maher. (? h)
+- **Implemented US-06 (feature suggestions)** in PR #207, which is still in review. Job seekers and recruiters can send an idea for a feature, see its status, and delete it as long as it's still New. Also added an admin role, which can only be set from Supabase. Admins get a page to go through the suggestions and change their status or delete them, plus a switch to see the site as a job seeker or as a recruiter. Added 34 unit tests. (? h)
+- While building US-06, found that anyone could change their own role through Better Auth's update-user API. Fixed it in PR #207, so sign-up only accepts job seeker or recruiter, and the API ignores any role change. (? h)
+- Added the new criteria and tasks to US-06 (#11), and fixed the priority of US-16 (#29). (? h)
+- Reviewed, approved and merged Paul's CI/CD pull request (#206) after the production build was fixed. (? h)
 - Wrote the Sprint 4 plan, the Sprint 4 task breakdown and this contribution log, and updated the README for Sprint 4. (? h)
 
 **Total time spent: ? h**
@@ -28,24 +28,24 @@ Note: The counts are from November 18. Commit counts don't include merge commits
 ## Paul Fourment
 
 - Wrote US-31 (AI job matching), US-32 (unit test coverage) and US-33 (CI/CD pipeline) on November 17 (#202 to #204). (? h)
-- **Implemented US-33 (CI/CD pipeline)** in PR #206, merged November 17. Every pull request now runs ESLint, the type check, the tests with an 80% coverage minimum and a production build, plus CodeQL static analysis, and every merge to `main` publishes the built app. He also fixed the ESLint problems it found and the build failing without a `.env`, and wrote `docs/ci-cd.md`. (? h)
+- **Implemented US-33 (CI/CD pipeline)** in PR #206, merged November 17. Every pull request now goes through ESLint, the type check, the tests (with at least 80% coverage), a production build and CodeQL, and each merge to `main` uploads the built app. The same PR fixes the ESLint errors the pipeline found and the build failing when there's no `.env`, and adds `docs/ci-cd.md`. (? h)
 
 **Total time spent: ? h**
 
 ## Maher Waez
 
-- Working on US-29 (personalized home dashboard), with no pull request yet. (? h)
+- Started US-29 (personalized home dashboard). No pull request yet. (? h)
 
 **Total time spent: ? h**
 
 ## Michael Derocher
 
-- No Sprint 4 work on GitHub yet. US-23 (#79, searching job seekers) is his. (? h)
+- Nothing on GitHub for Sprint 4 yet. Has US-23 (#79, searching job seekers). (? h)
 
 **Total time spent: ? h**
 
 ## Kimia Karimiyeganeh
 
-- No Sprint 4 work on GitHub yet, and no Sprint 4 story yet. (? h)
+- Nothing on GitHub for Sprint 4 yet, and no Sprint 4 story assigned yet. (? h)
 
 **Total time spent: ? h**
