@@ -6,7 +6,7 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 
 | Member | GitHub | Commits | Merged PRs | Open PRs | Reviews approved | PRs merged for others | Issues created | Time spent |
 |---|---|---|---|---|---|---|---|---|
-| Mohamad Alosta | @MAlos616 | 7 | 0 | 1 (#207) | 1 (#206) | 1 | 0 | ? h |
+| Mohamad Alosta | @MAlos616 | 7 | 0 | 1 (#207) | 1 (#206) | 1 | 2 (#209, #210) | ? h |
 | Paul Fourment | @paulfusa | 2 | 1 (#206) | 0 | 0 | 0 | 3 (#202 to #204) | ? h |
 | Maher Waez | @Maherwaez01 | 0 | 0 | 0 | 0 | 0 | 0 | ? h |
 | Michael Derocher | @MichaelDerocher1551 | 0 | 0 | 0 | 0 | 0 | 0 | ? h |
@@ -17,7 +17,7 @@ Note: The counts are from November 17. Commit counts don't include merge commits
 ## Mohamad Alosta
 
 - Made the Sprint 4 milestone on November 17 and added US-06, US-09, US-18, US-23 and US-29 to it. Took US-09 (company reviews) over from Maher. (? h)
-- **Implemented US-06 (feature suggestions)** in PR #207, which is still in review. Job seekers and recruiters can send an idea for a feature, see its status, and delete it as long as it's still New. Also added an admin role, which can only be set from Supabase. Admins get a page to go through the suggestions and change their status or delete them, plus a switch to see the site as a job seeker or as a recruiter. Added 34 unit tests. (? h)
+- **Implemented US-06 (feature suggestions)** in PR #207, which is still in review. Job seekers and recruiters can send an idea for a feature, see its status, and delete it as long as it's still New. Also added an admin role, which can only be set from Supabase. Admins get a page to go through the suggestions and change their status or delete them, plus a switch to see the site as a job seeker or as a recruiter. Added 34 unit tests. Wrote acceptance tests #209 and #210. (? h)
 - While building US-06, found that anyone could change their own role through Better Auth's update-user API. Fixed it in PR #207, so sign-up only accepts job seeker or recruiter, and the API ignores any role change. (? h)
 - Added the new criteria and tasks to US-06 (#11), and fixed the priority of US-16 (#29). (? h)
 - Reviewed, approved and merged Paul's CI/CD pull request (#206) after the production build was fixed. (? h)

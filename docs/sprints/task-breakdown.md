@@ -397,9 +397,9 @@ This is our second AI feature. Sprint 4 needs at least two.
 | 6.6 | Add an admin role that can only be given from Supabase | Mohamad | In Review |
 | 6.7 | Add the View as switch for admins | Mohamad | In Review |
 | 6.8 | Let users delete their own New suggestions, and admins delete any suggestion | Mohamad | In Review |
-| 6.9 | Write the acceptance tests | Mohamad | Not Started |
+| 6.9 | Write the acceptance tests | Mohamad | Completed |
 
-Status: In review (PR #207). Tasks 6.6 to 6.8 were added to #11 on November 17, when we realized someone had to be able to review the suggestions. While adding the admin role we found that anyone could change their own role through Better Auth's API, so the PR fixes that too.
+Status: In review (PR #207). Tasks 6.6 to 6.8 were added to #11 on November 17, when we realized someone had to be able to review the suggestions. While adding the admin role we found that anyone could change their own role through Better Auth's API, so the PR fixes that too. Acceptance tests: #209, #210.
 
 ### US-29: Personalized Home Dashboard (#184) - No priority yet - Maher - Sprint 4
 | Task | Description | Owner | Status |
