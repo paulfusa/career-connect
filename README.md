@@ -55,13 +55,14 @@ Acceptance tests are GitHub issues with the `Acceptance Test` label, linked to t
 # Current Sprint 4 Scope
 Sprint 4 runs from November 16 to November 30, 2026. It's our last sprint, so it's mostly tests, static analysis, code reviews and cleaning up the repo. The status of each story is in the [Sprint 4 plan](docs/sprints/sprint-4.md).
 - US-31: AI job matching suggestions (our second generative AI feature)
-- US-32: Unit test coverage for all code
+- US-32: Unit test coverage for all code (done)
 - US-33: CI/CD pipeline (done)
-- US-06: Feature suggestions, with an admin role to review them (in review)
+- US-06: Feature suggestions, with an admin role to review them (done)
 - US-29: Personalized home dashboard
 - US-18: Recruiter verification and approval
 - US-23: Search job seekers as a recruiter
-- US-09: Company reviews
+- US-09: Company reviews (in review)
+- US-34: Recruiters with several companies (in review, added on November 19)
 
 Completed in Sprint 1: US-01 (account registration), US-02 (login and logout), US-16 (first-login onboarding) and US-04 (profile management).
 
@@ -90,11 +91,13 @@ Completed in Sprint 3: US-24 (AI resume review and autofill), US-25 (application
 - AI resume review and profile autofill on the Resumes page.
 - Dark mode: pick Light, Dark or System on the Settings page, and the choice is remembered in the browser.
 - A CI/CD pipeline that runs ESLint, the type check, the tests with coverage, CodeQL and a production build on every pull request.
+- Unit tests across the app, with at least 80% coverage checked in CI, and a script that fills the database with demo data.
+- Feature suggestions: job seekers and recruiters can suggest a feature and see its status, and admins review them. Admins can also switch between the job seeker and recruiter views.
 - Following: job seekers and recruiters can follow each other and find people on the Recruiters / Job seekers page, and job seekers can show only the jobs of people they follow. Job postings and the applicants list show a profile photo that links to the person's profile.
 
 # Still to Do
 - Putting the reminders for applications that waited too long into the notification inbox. Right now recruiters only see them on the applicants page.
-- Finishing the Sprint 4 stories above, with AI job matching (US-31) and the missing tests (US-32) first.
+- Finishing the Sprint 4 stories above, with AI job matching (US-31) first.
 - Writing up what the static analysis finds, cleaning up the folder structure and writing our coding standards.
 - Not planned yet: messaging (US-22).
 

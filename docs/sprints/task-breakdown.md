@@ -11,8 +11,8 @@ Whoever owns a story owns its tasks, unless a task names someone else.
 
 | Member | GitHub | Sprint 1 Stories | Sprint 2 Stories | Sprint 3 Stories | Sprint 4 Stories | Sprint 1 Tasks | Sprint 2 Tasks | Sprint 3 Tasks | Sprint 4 Tasks |
 |---|---|---|---|---|---|---|---|---|---|
-| Paul Fourment | @paulfusa | US-01, US-02, US-16, US-04 | US-10, US-11 | US-24 | US-31, US-33 | T4, T5 | T12, T14 | T19, T20, T21, T24 | T29, T30, T31, T33, T34, T35 |
-| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26 to T30, T35, T36 |
+| Paul Fourment | @paulfusa | US-01, US-02, US-16, US-04 | US-10, US-11 | US-24 | US-31, US-32, US-33 | T4, T5 | T12, T14 | T19, T20, T21, T24 | T29, T30, T31, T33, T34, T35 |
+| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09, US-34 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26 to T30, T35, T36 |
 | Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Maher Waez | @Maherwaez01 | - | US-07, US-08, US-17, US-15 (15.2 to 15.5) | US-27, US-21 | US-29, US-18 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Michael Derocher | @MichaelDerocher1551 | - | US-12, US-13 | US-25, US-30 | US-23 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
@@ -22,7 +22,7 @@ Some stories changed hands during Sprint 2. US-05 and US-14 went from Michael to
 
 In Sprint 3, US-19 went from Kimia to Mohamad and US-22 from Paul to Kimia. The AI feature (#91) became US-24. US-30 came in on November 15, and Michael took it. Maher's US-29 was briefly in Sprint 3 too.
 
-In Sprint 4, US-09 went from Maher to Mohamad, and Paul wrote US-31, US-32 and US-33 on November 17. Nobody has US-32 yet, and Kimia doesn't have a Sprint 4 story yet.
+In Sprint 4, US-09 went from Maher to Mohamad, and Paul wrote US-31, US-32 and US-33 on November 17. Paul did US-32 in PR #211, since nobody had it. Mohamad wrote US-34 on November 19, after testing US-09. Kimia doesn't have a Sprint 4 story yet.
 
 Not planned for a sprint yet: US-22 (Kimia).
 
@@ -343,13 +343,13 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 | T26 | Sprint 4 plan, task breakdown and contribution log | Task | Mohamad | High | Nov 22 | In Progress |
 | T27 | Update the README for Sprint 4 | Task | Mohamad | Medium | Nov 22 | In Progress |
 | T28 | Sprint 4 meeting minutes | Task | Mohamad | Medium | Every meeting | Not Started |
-| T29 | Acceptance tests, at least one per Sprint 4 story | Task | Everyone | High | Nov 29 | Not Started |
+| T29 | Acceptance tests, at least one per Sprint 4 story | Task | Everyone | High | Nov 29 | In Progress |
 | T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports | Task | Everyone | High | Nov 29 | Not Started |
 | T31 | Turn on branch protection for `main` (required checks and one review) | Task | Paul | High | Nov 20 | Not Started |
 | T32 | Clean up the repo and write the coding standards | Task | Not assigned | Medium | Nov 29 | Not Started |
 | T33 | AI feature validation docs for US-24 and US-31 | Task | Paul | High | Nov 29 | Not Started |
 | T34 | GitHub project board for Sprint 4 | Task | Paul | High | Nov 18 | In Progress |
-| T35 | Sprint 4 AI usage logs | Task | Everyone | High | Nov 30 | Not Started |
+| T35 | Sprint 4 AI usage logs | Task | Everyone | High | Nov 30 | In Progress |
 | T36 | Sprint 4 summary report | Task | Mohamad | High | Nov 30 | Not Started |
 
 ## Sprint 4 - User Stories
@@ -363,17 +363,17 @@ Each heading is written as **Title - Priority - Assignee - Sprint**.
 | 33.2 | Turn on branch protection for `main` with the required checks | Paul | Not Started |
 | 33.3 | Deploy every merge to `main` automatically, with a preview for each pull request | Paul | Not planned |
 
-Status: Completed. PR #206 was merged on November 17, and now every pull request runs ESLint, the type check, the tests with at least 80% coverage, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of a real deploy, each merge to `main` uploads the built app as a download. Branch protection still isn't on (T31). The issue numbers these tasks 34.1 to 34.3 by mistake.
+Status: Completed. PR #206 was merged on November 17, and now every pull request runs ESLint, the type check, the tests with at least 80% coverage, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of a real deploy, each merge to `main` uploads the built app as a download. The checks still aren't required on `main` (T31). The issue numbers these tasks 34.1 to 34.3 by mistake.
 
-### US-32: Unit Test Coverage for All Code (#203) - High - Not assigned - Sprint 4
+### US-32: Unit Test Coverage for All Code (#203) - High - Paul - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 32.1 | Add the coverage script and record the starting coverage of each file | Not assigned | In Progress |
-| 32.2 | Fix or remove the old tests, and make sure `pnpm test` runs every test file | Not assigned | Not Started |
-| 32.3 | Add unit tests for the server code and form actions that don't have any | Not assigned | Not Started |
-| 32.4 | Agree on a coverage target and reach it | Not assigned | In Progress |
+| 32.1 | Add the coverage script and record the starting coverage of each file | Paul | Completed |
+| 32.2 | Fix or remove the old tests, and make sure `pnpm test` runs every test file | Paul | Completed |
+| 32.3 | Add unit tests for the server code and form actions that don't have any | Paul | Completed |
+| 32.4 | Agree on a coverage target and reach it | Paul | Completed |
 
-Status: In progress. PR #206 added `pnpm test:coverage`, and CI already fails if lines or branches go under 80%. We're at about 89% of lines overall, but a few files are a lot lower, and `pnpm test` doesn't run `src/routes/auth.test.ts`. The issue numbers these tasks 33.1 to 33.4 by mistake.
+Status: Completed. PR #206 added `pnpm test:coverage`, and CI fails if lines or branches go under 80%. Paul's PR #211, merged November 19, added tests for everything that didn't have any, made `pnpm test` also run the tests in `src/`, and added `docs/testing.md`. The issue numbers these tasks 33.1 to 33.4 by mistake.
 
 ### US-31: AI Job Matching Suggestions (#202) - High - Paul - Sprint 4
 | Task | Description | Owner | Status |
@@ -389,17 +389,17 @@ This is our second AI feature. Sprint 4 needs at least two.
 ### US-06: Submit Feature Suggestion (#11) - Low - Mohamad - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 6.1 | Create a form for suggested features | Mohamad | In Review |
-| 6.2 | Store each suggestion with its submission date and user | Mohamad | In Review |
-| 6.3 | Show confirmation after submission | Mohamad | In Review |
-| 6.4 | Create a way for the team to review suggestions | Mohamad | In Review |
-| 6.5 | Test form validation and permission for accessing submitted suggestions | Mohamad | In Review |
-| 6.6 | Add an admin role that can only be given from Supabase | Mohamad | In Review |
-| 6.7 | Add the View as switch for admins | Mohamad | In Review |
-| 6.8 | Let users delete their own New suggestions, and admins delete any suggestion | Mohamad | In Review |
+| 6.1 | Create a form for suggested features | Mohamad | Completed |
+| 6.2 | Store each suggestion with its submission date and user | Mohamad | Completed |
+| 6.3 | Show confirmation after submission | Mohamad | Completed |
+| 6.4 | Create a way for the team to review suggestions | Mohamad | Completed |
+| 6.5 | Test form validation and permission for accessing submitted suggestions | Mohamad | Completed |
+| 6.6 | Add an admin role that can only be given from Supabase | Mohamad | Completed |
+| 6.7 | Add the View as switch for admins | Mohamad | Completed |
+| 6.8 | Let users delete their own New suggestions, and admins delete any suggestion | Mohamad | Completed |
 | 6.9 | Write the acceptance tests | Mohamad | Completed |
 
-Status: In review (PR #207). Tasks 6.6 to 6.8 were added to #11 on November 17, when we realized someone had to be able to review the suggestions. While adding the admin role we found that anyone could change their own role through Better Auth's API, so the PR fixes that too. Acceptance tests: #209, #210.
+Status: Completed. Kimia reviewed and merged PR #207 on November 19. Tasks 6.6 to 6.8 were added to #11 on November 17, when we realized someone had to be able to review the suggestions. While adding the admin role we found that anyone could change their own role through Better Auth's API, so the PR fixes that too. Acceptance tests: #209, #210.
 
 ### US-29: Personalized Home Dashboard (#184) - No priority yet - Maher - Sprint 4
 | Task | Description | Owner | Status |
@@ -443,12 +443,31 @@ Status: Not started. It can reuse the admin role from US-06 for approving reques
 ### US-09: Company Reviews (#14) - Low - Mohamad - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 9.1 | Create a company reviews table in the database | Mohamad | Not Started |
-| 9.2 | Create a form for submitting reviews | Mohamad | Not Started |
-| 9.3 | Display reviews on the company page | Mohamad | Not Started |
-| 9.4 | Calculate and display the average rating | Mohamad | Not Started |
-| 9.5 | Allow users to edit or delete their own reviews | Mohamad | Not Started |
-| 9.6 | Test review submission, ownership, and validation | Mohamad | Not Started |
+| 9.1 | Create a company reviews table in the database | Mohamad | In Review |
+| 9.2 | Create a form for submitting reviews | Mohamad | In Review |
+| 9.3 | Display reviews on the company page | Mohamad | In Review |
+| 9.4 | Calculate and display the average rating | Mohamad | In Review |
+| 9.5 | Allow users to edit or delete their own reviews | Mohamad | In Review |
+| 9.6 | Test review submission, ownership, and validation | Mohamad | In Review |
+| 9.7 | Show the company's stars on job postings, half stars included | Mohamad | In Review |
+| 9.8 | Add a My reviews page where job seekers can edit or delete their reviews | Mohamad | In Review |
+| 9.9 | Write the acceptance tests | Mohamad | Completed |
+| 9.10 | Let recruiters see only their own companies' reviews on a Company reviews page | Mohamad | In Review |
+| 9.11 | Save reviews under the company on the job, not the recruiter's profile | Mohamad | In Review |
+
+Status: In review, in PR #215 with US-34. Tasks 9.7 to 9.11 were added after testing it. Ratings go from 0 to 5 in half stars, and only job seekers can write reviews. Acceptance tests: #208, #216.
+
+### US-34: Recruiters with Several Companies (#214) - Low - Mohamad - Sprint 4
+| Task | Description | Owner | Status |
+|---|---|---|---|
+| 34.1 | Allow several company profiles per recruiter | Mohamad | In Review |
+| 34.2 | Create profiles for the companies on old jobs | Mohamad | In Review |
+| 34.3 | Show all your companies on Company Profile, with Add and Edit | Mohamad | In Review |
+| 34.4 | Pick the company from a list of your companies when posting a job | Mohamad | In Review |
+| 34.5 | Rename the company on your jobs and fix the About box | Mohamad | In Review |
+| 34.6 | Test adding, duplicate names, posting and renaming | Mohamad | In Review |
+
+Status: In review (PR #215). Mohamad wrote it on November 19. Testing US-09 showed that recruiters only had one company profile but could post jobs for any company, so those jobs showed the wrong reviews and About box. This also changes the US-07 company profile pages and the job posting form. Acceptance tests: #217, #218.
 
 ## Not Planned Yet - Remaining User Stories
 
