@@ -110,3 +110,66 @@ test('US-23: recruiter search trims and caps each text filter', async () => {
 	assert.equal(result.desiredRole.length, 100);
 	assert.equal(result.location.length, 100);
 });
+
+test('US-23 acceptance: recruiter finds open job seekers by profile details', async () => {
+	const candidate = {
+		id: 'seeker-1',
+		name: 'Alex Rivera',
+		image: null,
+		headline: 'UI Developer',
+		jobTitle: null,
+		company: null,
+		location: 'Montreal',
+		topSkills: ['Svelte'],
+		followingSince: null
+	};
+	const searches = [
+		{ query: 'keyword=Alex+Rivera', filter: /"user"\."name" ilike/ },
+		{ query: 'keyword=UI+Developer', filter: /"profile"\."headline" ilike/ },
+		{ query: 'keyword=Svelte', filter: /array_to_string\("profile"\."skills", ' '\) ilike/ },
+		{
+			query: 'desiredRole=Frontend+Developer&location=Montreal',
+			filter: /array_to_string\("profile"\."desired_roles", ' '\) ilike/
+		}
+	];
+
+	for (const { query, filter } of searches) {
+		fake.db.reset();
+		fake.db.results.push([candidate]);
+
+		const result = await search(recruiter, query);
+		const where = querySql();
+
+		assert.deepEqual(result.people, [candidate]);
+		assert.match(where.sql, filter);
+		assert.match(where.sql, /"user"\."role" = \$/);
+		assert.match(where.sql, /"user"\."email_verified" = \$/);
+		assert.match(where.sql, /"profile"\."open_to_work" = \$/);
+		if (query.includes('desiredRole')) {
+			assert.match(where.sql, /"profile"\."location" ilike/);
+		}
+	}
+});
+
+test('US-23 acceptance: recruiter gets no candidates when no profiles match all filters', async () => {
+	fake.db.results.push([]);
+
+	const result = await search(
+		recruiter,
+		'keyword=Rare+Specialty&desiredRole=Data+Scientist&location=Toronto'
+	);
+	const where = querySql();
+
+	assert.deepEqual(result.people, []);
+	assert.equal(result.search, 'Rare Specialty');
+	assert.equal(result.desiredRole, 'Data Scientist');
+	assert.equal(result.location, 'Toronto');
+	assert.match(where.sql, /"user"\."role" = \$/);
+	assert.match(where.sql, /"profile"\."open_to_work" = \$/);
+	assert.match(where.sql, /array_to_string\("profile"\."skills", ' '\) ilike/);
+	assert.match(where.sql, /array_to_string\("profile"\."desired_roles", ' '\) ilike/);
+	assert.match(where.sql, /"profile"\."location" ilike/);
+	assert.ok(where.params.includes('%Rare Specialty%'));
+	assert.ok(where.params.includes('%Data Scientist%'));
+	assert.ok(where.params.includes('%Toronto%'));
+});
