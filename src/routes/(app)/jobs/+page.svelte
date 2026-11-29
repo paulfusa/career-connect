@@ -120,7 +120,7 @@
 		{#if searching}
 			<a
 				href={data.mine
-					? `/jobs?mine${data.archivedView ? '&archived=1' : ''}${data.appStatus ? `&appStatus=${data.appStatus}` : ''}`
+					? `/jobs?mine${data.archivedView ? '&archived=1' : ''}${data.appStatus ? `&appStatus=${data.appStatus}` : ''}${data.activeOnly ? '&activeOnly=1' : ''}`
 					: '/jobs'}
 				class="self-center text-sm font-semibold text-tide-deep underline underline-offset-4 hover:text-tide dark:text-tide"
 			>
