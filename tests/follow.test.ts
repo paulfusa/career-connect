@@ -207,9 +207,10 @@ test('people page: a job seeker only sees recruiters who verified their email', 
     assert.deepEqual(where.params, ['recruiter', true]);
 });
 
-test('people page: a recruiter only sees job seekers', async () => {
+test('people page: a recruiter only sees verified job seekers who are open to work', async () => {
     const { where } = await openPeople(recruiter);
-    assert.deepEqual(where.params, ['job_seeker', true]);
+    assert.match(where.sql, /"profile"\."open_to_work" = \$\d+/);
+    assert.deepEqual(where.params, ['job_seeker', true, true]);
 });
 
 test('people page: search looks at the name, headline, job title and company', async () => {
