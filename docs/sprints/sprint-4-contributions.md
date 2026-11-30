@@ -8,7 +8,7 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 | ------------------- | -------------------- | ------- | ---------------------------------- | -------- | -------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
 | Mohamad Alosta      | @MAlos616            | 39      | 3 (#207, #215, #246)               | 1 (#272) | 7 (#206, #231, #245, #257, #265, #270, #271) | 7 (#206, #231, #245, #257, #265, #270, #271) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
 | Paul Fourment       | @paulfusa            | 12      | 6 (#206, #211 to #213, #219, #242) | 0        | 2 (#230, #243)                               | 2 (#230, #243)                               | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | ? h        |
-| Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)               | 0        | 7 (#211 to #213, #215, #219, #246, #249)     | 7 (#211 to #213, #215, #219, #246, #249)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | ? h        |
+| Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)               | 0        | 7 (#211 to #213, #215, #219, #246, #249)     | 7 (#211 to #213, #215, #219, #246, #249)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h        |
 | Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                           | 0        | 2 (#246, #250)                               | 0                                            | 2 (#247, #248)                                                    | Present        | Present        | ? h        |
 | Kimia Karimiyeganeh | @kimiakarimiy        | 7       | 5 (#231, #245, #265, #270, #271)   | 0        | 2 (#207, #242)                               | 2 (#207, #242)                               | 3 (#232, #233, #244)                                              | Present        | Present        | ? h        |
 
@@ -51,17 +51,18 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 
 ## Maher Waez
 
-- **Implemented US-29 (home dashboard)** in PR #230, which Paul merged on November 26 (Kimia left comments on it too). The Home page shows a different dashboard for each role. Job seekers see their application numbers and latest applications, and recruiters see their postings, new applicants and upcoming deadlines. Both get an Attention required section and quick actions. Unit tests, acceptance tests #222 to #227 and an AI log. #220 and #221 were earlier versions of this PR. (? h)
-- Wrote **US-35 (mobile UI, #228)** on November 23 and did it in the same PR, so the dashboard and the notification dropdown work on phones in both themes. Acceptance test #229. (? h)
-- **Maintenance:** the dashboard's latest applicants list was still showing archived postings, and the layout was a bit off on tablets. Fixed both in #243 (merged November 26), after Kimia brought up the first one while reviewing #230. (? h)
-- **Maintenance (#251):** UI cleanup in PR #257: the light theme, more consistent pages, mobile fixes, the application progress bar, the profile strength checklist, a greeting on the dashboard, and the Active jobs filter. Mohamad merged it on November 29 (#250 and #254 were earlier versions). The next three items are in #257 too. (? h)
-- **Maintenance (#252):** recruiters can delete a company if it has no jobs. Acceptance test #253. (? h)
-- **Maintenance (#255):** bold, italic, underline, headings and lists in job descriptions and requirements. Acceptance test #256. (? h)
-- **Maintenance (#258):** company logos broke after US-34, so fixed them, with an icon when a company has no logo. (? h)
-- Reviewed and merged 7 PRs: Paul's #211 to #213 and #219, Mohamad's #215 and #246, and Michael's #249. (? h)
-- AI logs for US-29 and US-35, and for the UI work and company deletion. (? h)
+- **Implemented US-29** (home dashboard) in PR #230, which Paul merged on November 26. The Home page displays a personalized dashboard for each role, including application statistics, recent applications, active job postings, upcoming deadlines, items requiring attention and quick actions. Added unit tests and acceptance tests #222 to #227. #220 and #221 were earlier versions of this PR. (15 h)
+- **Wrote and implemented US-35** (mobile UI, #228) on November 23. Improved mobile navigation, dashboard layouts, job search controls, notification dropdowns and responsiveness across both light and dark themes. Acceptance test #229. (9 h)
+- **Maintenance:** fixed archived job postings appearing in the dashboard's latest applicants list and improved tablet layouts in PR #243, merged November 26. (3 h)
+- **Maintenance** (#251): improved the overall user interface in PR #257, including light theme readability, visual consistency across pages, mobile layouts, application progress indicators, profile strength and checklist, personalized dashboard greeting, and Active jobs filtering. Mohamad merged it on November 29. #250 and #254 were earlier versions. (14 h)
+- **Maintenance** (#252): implemented company profile deletion with ownership validation, deletion confirmation, protection for companies with associated job postings, and automated tests. Acceptance test #253. (4 h)
+- **Maintenance** (#255): implemented visual formatting for job descriptions and requirements, supporting bold, italic, underline, headings and lists without introducing additional dependencies. Acceptance test #256. (5 h)
+- **Maintenance** (#258): restored company logos following US-34, improved company profile appearance, corrected logo fallback behavior and updated the relevant automated tests. (3 h)
+- Reviewed and merged seven PRs: Paul's #211 to #213 and #219, Mohamad's #215 and #246, and Michael's #249. (2 h)
+- Prepared AI logs for US-29, US-35 and maintenance tasks, including UI optimization, company deletion, job posting formatting and company logo improvements. (3 h)
+- Performed final integration and regression testing on main, tested authentication and email functionality, and improved demonstration data, including company profiles, job postings, company logos and application rejection messages. Archived an unnecessary test job posting while preserving its associated application. (4 h)
 
-**Total time spent: ? h**
+**Total time spent: 62 h**
 
 ## Michael Derocher
 
