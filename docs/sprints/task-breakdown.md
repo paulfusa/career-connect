@@ -347,12 +347,12 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 | T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports (#268) | Task | Mohamad, Paul, Maher, Michael | High | Nov 29 | Completed |
 | T31 | Turn on branch protection for `main`, with required checks and one review (#267) | Task | Paul | High | Nov 20 | In Progress |
 | T32 | Clean up the repo and write the coding standards (#266) | Task | Kimia | Medium | Nov 29 | Completed |
-| T33 | AI feature validation docs for US-24 and US-31 (#264) | Task | Paul | High | Nov 29 | In Progress |
+| T33 | AI feature validation docs for US-24 and US-31 (#264) | Task | Paul | High | Nov 29 | Completed |
 | T34 | GitHub project board for Sprint 4 (#263) | Task | Paul | High | Nov 18 | Completed |
 | T35 | Sprint 4 AI usage logs (#260) | Task | Everyone | High | Nov 30 | Completed |
 | T36 | Sprint 4 summary report (#261) | Task | Mohamad | High | Nov 30 | Completed |
 
-Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` is protected, but the CI checks still aren't required (T31). `docs/ai-setup.md` covers part of T33, but not the expected output, test results or limits. All five Sprint 4 AI logs are on `main` now (Kimia's went in last, in PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269). T32 was assigned to Mohamad and Kimia, and Kimia ended up doing it in PR #271, moving the last 17 tests from `src/` to `tests/unit/` and writing `docs/coding-standards.md`. For T30, Mohamad wrote `docs/static-analysis.md` with what ESLint found and the commits that fixed it. CodeQL never raised an alert.
+Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` needs a PR with one approval now, and it has a required checks rule, but no checks are picked in it yet, so T31 isn't done. Paul finished T33 in PR #273 with a Validation section in `docs/ai-setup.md` for both AI features. All five Sprint 4 AI logs are on `main` now (Kimia's went in last, in PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269). T32 was assigned to Mohamad and Kimia, and Kimia ended up doing it in PR #271, moving the last 17 tests from `src/` to `tests/unit/` and writing `docs/coding-standards.md`. For T30, Mohamad wrote `docs/static-analysis.md` with what ESLint found and the commits that fixed it. CodeQL never raised an alert.
 
 ## Sprint 4 - Maintenance
 

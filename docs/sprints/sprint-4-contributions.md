@@ -4,13 +4,13 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 
 ## Summary
 
-| Member              | GitHub               | Commits | Merged PRs                         | Open PRs | Reviews approved                             | PRs merged for others                        | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
-| ------------------- | -------------------- | ------- | ---------------------------------- | -------- | -------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
-| Mohamad Alosta      | @MAlos616            | 39      | 3 (#207, #215, #246)               | 1 (#272) | 7 (#206, #231, #245, #257, #265, #270, #271) | 7 (#206, #231, #245, #257, #265, #270, #271) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
-| Paul Fourment       | @paulfusa            | 12      | 6 (#206, #211 to #213, #219, #242) | 0        | 2 (#230, #243)                               | 2 (#230, #243)                               | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h        |
-| Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)               | 0        | 7 (#211 to #213, #215, #219, #246, #249)     | 7 (#211 to #213, #215, #219, #246, #249)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h        |
-| Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                           | 0        | 2 (#246, #250)                               | 0                                            | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h        |
-| Kimia Karimiyeganeh | @kimiakarimiy | 10 | 5 (#231, #245, #265, #270, #271) | 1 (#275) | 2 (#207, #242) | 2 (#207, #242) | 4 (#232, #233, #244, #274) | Present | Present | 7 h |
+| Member              | GitHub               | Commits | Merged PRs                               | Open PRs | Reviews approved                               | PRs merged for others                          | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
+| ------------------- | -------------------- | ------- | ---------------------------------------- | -------- | ---------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
+| Mohamad Alosta      | @MAlos616            | 40      | 3 (#207, #215, #246)                     | 1 (#272) | 7 (#206, #231, #245, #257, #265, #270, #271)   | 7 (#206, #231, #245, #257, #265, #270, #271)   | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
+| Paul Fourment       | @paulfusa            | 13      | 7 (#206, #211 to #213, #219, #242, #273) | 0        | 2 (#230, #243)                                 | 2 (#230, #243)                                 | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h       |
+| Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)                     | 0        | 8 (#211 to #213, #215, #219, #246, #249, #273) | 8 (#211 to #213, #215, #219, #246, #249, #273) | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h       |
+| Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                                 | 0        | 2 (#246, #250)                                 | 0                                              | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h      |
+| Kimia Karimiyeganeh | @kimiakarimiy        | 10      | 5 (#231, #245, #265, #270, #271)         | 1 (#275) | 2 (#207, #242)                                 | 2 (#207, #242)                                 | 4 (#232, #233, #244, #274)                                        | Present        | Present        | 7 h        |
 
 Note: The counts go from November 17 to November 30. Merge commits aren't counted, but commits on branches that aren't merged yet are. "PRs merged for others" means a teammate's PR that the member merged. Maher closed #220, #221, #250 and #254 and redid them as #230 and #257, so those four don't count as merged. Everyone fills in their own hours, here and next to each item below. **Maintenance** means fixing or improving something we already had, not a new story.
 
@@ -46,8 +46,9 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 - Wrote acceptance tests #234 to #241, two each for US-16, US-31, US-32 and US-33. (2 h)
 - Reviewed and merged Maher's dashboard PRs (#230 and #243) on November 26. (1 h)
 - Sprint 4 AI log, in PR #242. (1 h)
+- Added a Validation section to `docs/ai-setup.md` for both AI features: purpose, inputs, prompts, expected output, testing, limits, privacy and failures (#264, PR #273, merged November 30). (? h)
 
-**Total time spent: 24h**
+**Total time spent: 24 h**
 
 ## Maher Waez
 
@@ -59,6 +60,7 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 - **Maintenance** (#255): implemented visual formatting for job descriptions and requirements, supporting bold, italic, underline, headings and lists without introducing additional dependencies. Acceptance test #256. (5 h)
 - **Maintenance** (#258): restored company logos following US-34, improved company profile appearance, corrected logo fallback behavior and updated the relevant automated tests. (3 h)
 - Reviewed and merged seven PRs: Paul's #211 to #213 and #219, Mohamad's #215 and #246, and Michael's #249. (2 h)
+- Reviewed and merged Paul's AI validation docs (#273) on November 30. (? h)
 - Prepared AI logs for US-29, US-35 and maintenance tasks, including UI optimization, company deletion, job posting formatting and company logo improvements. (3 h)
 - Performed final integration and regression testing on main, tested authentication and email functionality, and improved demonstration data, including company profiles, job postings, company logos and application rejection messages. Archived an unnecessary test job posting while preserving its associated application. (4 h)
 
