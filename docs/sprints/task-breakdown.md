@@ -12,9 +12,9 @@ Whoever owns a story owns its tasks, unless a task names someone else.
 | Member | GitHub | Sprint 1 Stories | Sprint 2 Stories | Sprint 3 Stories | Sprint 4 Stories | Sprint 1 Tasks | Sprint 2 Tasks | Sprint 3 Tasks | Sprint 4 Tasks |
 |---|---|---|---|---|---|---|---|---|---|
 | Paul Fourment | @paulfusa | US-01, US-02, US-16, US-04 | US-10, US-11 | US-24 | US-31, US-32, US-33 | T4, T5 | T12, T14 | T19, T20, T21, T24 | T29, T30, T31, T33, T34, T35 |
-| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09, US-34 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26 to T30, T35, T36 |
-| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
-| Maher Waez | @Maherwaez01 | - | US-07, US-08, US-17, US-15 (15.2 to 15.5) | US-27, US-21 | US-29, US-18 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
+| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09, US-34 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26, T27, T29, T30, T32, T35, T36 |
+| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T28, T29, T30, T32, T35 |
+| Maher Waez | @Maherwaez01 | - | US-07, US-08, US-17, US-15 (15.2 to 15.5) | US-27, US-21 | US-29, US-35, US-18 (dropped) | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Michael Derocher | @MichaelDerocher1551 | - | US-12, US-13 | US-25, US-30 | US-23 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Andrew Rowe (dropped the course) | @an-rowe54 | - | - | - | - | T5 | - | - | - |
 
@@ -340,17 +340,38 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 
 | ID | Task | Type | Owner | Priority | Due | Status |
 |---|---|---|---|---|---|---|
-| T26 | Sprint 4 plan, task breakdown and contribution log | Task | Mohamad | High | Nov 22 | In Progress |
-| T27 | Update the README for Sprint 4 | Task | Mohamad | Medium | Nov 22 | In Progress |
-| T28 | Sprint 4 meeting minutes | Task | Mohamad | Medium | Every meeting | Not Started |
-| T29 | Acceptance tests, at least one per Sprint 4 story | Task | Everyone | High | Nov 29 | In Progress |
-| T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports | Task | Everyone | High | Nov 29 | Not Started |
-| T31 | Turn on branch protection for `main` (required checks and one review) | Task | Paul | High | Nov 20 | Not Started |
-| T32 | Clean up the repo and write the coding standards | Task | Not assigned | Medium | Nov 29 | Not Started |
-| T33 | AI feature validation docs for US-24 and US-31 | Task | Paul | High | Nov 29 | Not Started |
-| T34 | GitHub project board for Sprint 4 | Task | Paul | High | Nov 18 | In Progress |
-| T35 | Sprint 4 AI usage logs | Task | Everyone | High | Nov 30 | In Progress |
-| T36 | Sprint 4 summary report | Task | Mohamad | High | Nov 30 | Not Started |
+| T26 | Sprint 4 plan, task breakdown and contribution log (#259) | Task | Mohamad | High | Nov 22 | Completed |
+| T27 | Update the README for Sprint 4 (#262) | Task | Mohamad | Medium | Nov 22 | Completed |
+| T28 | Sprint 4 meeting minutes, November 19 (#232) and November 26 (#244) | Task | Kimia | Medium | Every meeting | Completed |
+| T29 | Acceptance tests, at least one per Sprint 4 story (#269) | Task | Everyone | High | Nov 29 | Completed |
+| T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports (#268) | Task | Everyone | High | Nov 29 | In Progress |
+| T31 | Turn on branch protection for `main`, with required checks and one review (#267) | Task | Paul | High | Nov 20 | In Progress |
+| T32 | Clean up the repo and write the coding standards (#266) | Task | Mohamad, Kimia | Medium | Nov 29 | Not Started |
+| T33 | AI feature validation docs for US-24 and US-31 (#264) | Task | Paul | High | Nov 29 | In Progress |
+| T34 | GitHub project board for Sprint 4 (#263) | Task | Paul | High | Nov 18 | Completed |
+| T35 | Sprint 4 AI usage logs (#260) | Task | Everyone | High | Nov 30 | In Progress |
+| T36 | Sprint 4 summary report (#261) | Task | Mohamad | High | Nov 30 | Completed |
+
+Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` is protected, but the CI checks still aren't required (T31). `docs/ai-setup.md` covers part of T33, but not the expected output, test results or limits. For T35, Kimia's AI log is the last one left, and it's in review (PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269), and Mohamad and Kimia picked up T32.
+
+## Sprint 4 - Maintenance
+
+Fixes and improvements to things we already had. Most of them have their own issue.
+
+| Issue | Task | Owner | PR | Status |
+|---|---|---|---|---|
+| - | Recruiter dashboard still listed applicants from archived postings, and the tablet layout was off | Maher | #243 | Completed |
+| #251 | UI cleanup: light theme, more consistent pages, mobile fixes, progress bar, profile strength checklist, dashboard greeting, Active jobs filter | Maher | #257 | Completed |
+| #252 | Delete a company that has no jobs (acceptance test #253) | Maher | #257 | Completed |
+| #255 | Formatting in job descriptions and requirements (acceptance test #256) | Maher | #257 | Completed |
+| #258 | Company logos after US-34 | Maher | #257 | Completed |
+| #233 | All, Unread and Reminders filters in the notification inbox | Kimia | #265 | In Review |
+| - | Users could change their own role through Better Auth's API | Mohamad | #207 | Completed |
+| - | ESLint errors from the new pipeline, and the build failing without a `.env` | Paul | #206 | Completed |
+| - | Button icons and spacing | Paul | #213 | Completed |
+| - | 4 tests from #211 that expected one company per recruiter | Mohamad | #215 | Completed |
+
+Kimia put the filters up in PR #265 on November 30. It's still in review.
 
 ## Sprint 4 - User Stories
 
@@ -360,10 +381,10 @@ Each heading is written as **Title - Priority - Assignee - Sprint**.
 | Task | Description | Owner | Status |
 |---|---|---|---|
 | 33.1 | Add the lint, coverage and build steps to the CI workflow | Paul | Completed |
-| 33.2 | Turn on branch protection for `main` with the required checks | Paul | Not Started |
+| 33.2 | Turn on branch protection for `main` with the required checks | Paul | In Progress |
 | 33.3 | Deploy every merge to `main` automatically, with a preview for each pull request | Paul | Not planned |
 
-Status: Completed. PR #206 was merged on November 17, and now every pull request runs ESLint, the type check, the tests with at least 80% coverage, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of a real deploy, each merge to `main` uploads the built app as a download. The checks still aren't required on `main` (T31). The issue numbers these tasks 34.1 to 34.3 by mistake.
+Status: Completed. PR #206 was merged on November 17, and now every pull request runs ESLint, the type check, the tests with at least 80% coverage, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of a real deploy, each merge to `main` uploads the built app as a download. `main` is protected now, but the checks still aren't required (T31). The issue numbers these tasks 34.1 to 34.3 by mistake. Acceptance tests: #240, #241.
 
 ### US-32: Unit Test Coverage for All Code (#203) - High - Paul - Sprint 4
 | Task | Description | Owner | Status |
@@ -373,18 +394,18 @@ Status: Completed. PR #206 was merged on November 17, and now every pull request
 | 32.3 | Add unit tests for the server code and form actions that don't have any | Paul | Completed |
 | 32.4 | Agree on a coverage target and reach it | Paul | Completed |
 
-Status: Completed. PR #206 added `pnpm test:coverage`, and CI fails if lines or branches go under 80%. Paul's PR #211, merged November 19, added tests for everything that didn't have any, made `pnpm test` also run the tests in `src/`, and added `docs/testing.md`. The issue numbers these tasks 33.1 to 33.4 by mistake.
+Status: Completed. PR #206 added `pnpm test:coverage`, and CI fails if lines or branches go under 80%. Paul's PR #211, merged November 19, added tests for everything that didn't have any, made `pnpm test` also run the tests in `src/`, and added `docs/testing.md`. The issue numbers these tasks 33.1 to 33.4 by mistake. Acceptance tests: #238, #239.
 
 ### US-31: AI Job Matching Suggestions (#202) - High - Paul - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 31.1 | Get the job seeker's profile and chosen resume, and the open job postings to match against | Paul | Not Started |
-| 31.2 | Do the matching with the AI client from US-24, and check its answer (only real job ids, levels from a fixed list) | Paul | Not Started |
-| 31.3 | Save the suggestions for each job seeker and let them refresh | Paul | Not Started |
-| 31.4 | Build the suggestions page with match levels, reasons, missing skills and links to each job | Paul | Not Started |
-| 31.5 | Write the acceptance tests and unit tests | Paul | Not Started |
+| 31.1 | Get the job seeker's profile and chosen resume, and the open job postings to match against | Paul | Completed |
+| 31.2 | Do the matching with the AI client from US-24, and check its answer (only real job ids, levels from a fixed list) | Paul | Completed |
+| 31.3 | Save the suggestions for each job seeker and let them refresh | Paul | Completed |
+| 31.4 | Build the suggestions page with match levels, reasons, missing skills and links to each job | Paul | Completed |
+| 31.5 | Write the acceptance tests and unit tests | Paul | Completed |
 
-This is our second AI feature. Sprint 4 needs at least two.
+This is our second AI feature. Sprint 4 needs at least two. Status: Completed in PR #219 (merged November 23). It's a new Job matches page. The AI only sees open jobs you haven't applied to, and never your name, email or phone. Matches get checked again when you open the page, so closed jobs drop off. Acceptance tests: #236, #237.
 
 ### US-06: Submit Feature Suggestion (#11) - Low - Mohamad - Sprint 4
 | Task | Description | Owner | Status |
@@ -404,70 +425,83 @@ Status: Completed. Kimia reviewed and merged PR #207 on November 19. Tasks 6.6 t
 ### US-29: Personalized Home Dashboard (#184) - No priority yet - Maher - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 29.1 | Show a dashboard on the Home page that depends on the user's role | Maher | Not Started |
-| 29.2 | Get the dashboard numbers and recent activity from the database | Maher | Not Started |
-| 29.3 | Build shared pieces for the stat cards, recent applications and quick actions | Maher | Not Started |
-| 29.4 | Build the job seeker dashboard: application numbers, recent applications and links | Maher | Not Started |
-| 29.5 | Build the recruiter dashboard: posting numbers, new applicants and applications waiting for review | Maher | Not Started |
-| 29.6 | Add a section for things that need attention, like waiting applications and close deadlines | Maher | Not Started |
-| 29.7 | Add quick-action buttons that lead to the rest of the site | Maher | Not Started |
-| 29.8 | Show messages for empty, loading and error states | Maher | Not Started |
-| 29.9 | Make it work in light and dark mode and on small screens | Maher | Not Started |
-| 29.10 | Keep onboarding working, and only show each user their own data | Maher | Not Started |
-| 29.11 | Test the numbers, recent activity, links, access rules, empty states, screen sizes and themes | Maher | Not Started |
+| 29.1 | Show a dashboard on the Home page that depends on the user's role | Maher | Completed |
+| 29.2 | Get the dashboard numbers and recent activity from the database | Maher | Completed |
+| 29.3 | Build shared pieces for the stat cards, recent applications and quick actions | Maher | Completed |
+| 29.4 | Build the job seeker dashboard: application numbers, recent applications and links | Maher | Completed |
+| 29.5 | Build the recruiter dashboard: posting numbers, new applicants and applications waiting for review | Maher | Completed |
+| 29.6 | Add a section for things that need attention, like waiting applications and close deadlines | Maher | Completed |
+| 29.7 | Add quick-action buttons that lead to the rest of the site | Maher | Completed |
+| 29.8 | Show messages for empty, loading and error states | Maher | Completed |
+| 29.9 | Make it work in light and dark mode and on small screens | Maher | Completed |
+| 29.10 | Keep onboarding working, and only show each user their own data | Maher | Completed |
+| 29.11 | Test the numbers, recent activity, links, access rules, empty states, screen sizes and themes | Maher | Completed |
 
-Maher wrote this story on November 15 and has started on it, but there's no PR yet.
+Status: Completed in PR #230, merged November 26 (#220 and #221 were earlier versions). Kimia spotted in a review that the latest applicants list still showed archived postings, and Maher fixed it right after in #243. Acceptance tests: #222 to #227.
+
+### US-35: Mobile UI Optimization (#228) - No priority yet - Maher - Sprint 4
+| Task | Description | Owner | Status |
+|---|---|---|---|
+| 35.1 | Make the dashboard and its stat cards fit on a phone | Maher | Completed |
+| 35.2 | Fix the latest applications list on mobile | Maher | Completed |
+| 35.3 | Make Attention required and Quick actions fit small screens | Maher | Completed |
+| 35.4 | Check the dashboard buttons and links work on mobile | Maher | Completed |
+| 35.5 | Check it in light and dark mode, and keep the desktop layout the same | Maher | Completed |
+
+Status: Completed. Maher wrote it on November 23 and did it in the US-29 PR (#230). On the issue the tasks are just called Task 1 to 5. Acceptance test: #229.
 
 ### US-18: Recruiter Verification and Approval (#97) - Medium - Maher - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 18.1 | Create a database table to store recruiter verification requests and their status | Maher | Not Started |
-| 18.2 | Add a Request Verification button to recruiter profiles | Maher | Not Started |
-| 18.3 | Create an admin-only Verification Requests section with a pending request counter | Maher | Not Started |
-| 18.4 | Allow admins to open and review recruiter profiles from the requests list | Maher | Not Started |
-| 18.5 | Implement Approve and Reject functionality with appropriate access restrictions | Maher | Not Started |
-| 18.6 | Display a blue verified badge on approved recruiter profiles | Maher | Not Started |
-| 18.7 | Allow recruiters to view their status and resubmit rejected requests | Maher | Not Started |
-| 18.8 | Test verification requests, approval, rejection, database updates, and authorization | Maher | Not Started |
+| 18.1 | Create a database table to store recruiter verification requests and their status | Maher | Dropped |
+| 18.2 | Add a Request Verification button to recruiter profiles | Maher | Dropped |
+| 18.3 | Create an admin-only Verification Requests section with a pending request counter | Maher | Dropped |
+| 18.4 | Allow admins to open and review recruiter profiles from the requests list | Maher | Dropped |
+| 18.5 | Implement Approve and Reject functionality with appropriate access restrictions | Maher | Dropped |
+| 18.6 | Display a blue verified badge on approved recruiter profiles | Maher | Dropped |
+| 18.7 | Allow recruiters to view their status and resubmit rejected requests | Maher | Dropped |
+| 18.8 | Test verification requests, approval, rejection, database updates, and authorization | Maher | Dropped |
 
-Status: Not started. It can reuse the admin role from US-06 for approving requests.
+Status: Dropped. We didn't get to it in Sprint 4, and we're not going to build it later either. It needs a new table for the requests, and we don't want to keep changing the database everyone uses.
 
 ### US-23: Search Job Seekers as Recruiter (#79) - Low - Michael - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 23.1 | Write the search query over job seeker profiles | Michael | Not Started |
-| 23.2 | Build the candidate search page and form | Michael | Not Started |
-| 23.3 | Restrict the page to recruiters | Michael | Not Started |
-| 23.4 | Test the filters, the Open to work rule, and access control | Michael | Not Started |
+| 23.1 | Write the search query over job seeker profiles | Michael | Completed |
+| 23.2 | Build the candidate search page and form | Michael | Completed |
+| 23.3 | Restrict the page to recruiters | Michael | Completed |
+| 23.4 | Test the filters, the Open to work rule, and access control | Michael | Completed |
+
+Status: Completed in PR #249 (merged November 29). Michael put the search on the Recruiters / Job seekers page from US-19 instead of making a new page. Recruiters search by keyword, desired role and location, and only people with Open to work turned on show up. Acceptance tests: #247, #248.
 
 ### US-09: Company Reviews (#14) - Low - Mohamad - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 9.1 | Create a company reviews table in the database | Mohamad | In Review |
-| 9.2 | Create a form for submitting reviews | Mohamad | In Review |
-| 9.3 | Display reviews on the company page | Mohamad | In Review |
-| 9.4 | Calculate and display the average rating | Mohamad | In Review |
-| 9.5 | Allow users to edit or delete their own reviews | Mohamad | In Review |
-| 9.6 | Test review submission, ownership, and validation | Mohamad | In Review |
-| 9.7 | Show the company's stars on job postings, half stars included | Mohamad | In Review |
-| 9.8 | Add a My reviews page where job seekers can edit or delete their reviews | Mohamad | In Review |
+| 9.1 | Create a company reviews table in the database | Mohamad | Completed |
+| 9.2 | Create a form for submitting reviews | Mohamad | Completed |
+| 9.3 | Display reviews on the company page | Mohamad | Completed |
+| 9.4 | Calculate and display the average rating | Mohamad | Completed |
+| 9.5 | Allow users to edit or delete their own reviews | Mohamad | Completed |
+| 9.6 | Test review submission, ownership, and validation | Mohamad | Completed |
+| 9.7 | Show the company's stars on job postings, half stars included | Mohamad | Completed |
+| 9.8 | Add a My reviews page where job seekers can edit or delete their reviews | Mohamad | Completed |
 | 9.9 | Write the acceptance tests | Mohamad | Completed |
-| 9.10 | Let recruiters see only their own companies' reviews on a Company reviews page | Mohamad | In Review |
-| 9.11 | Save reviews under the company on the job, not the recruiter's profile | Mohamad | In Review |
+| 9.10 | Let recruiters see only their own companies' reviews on a Company reviews page | Mohamad | Completed |
+| 9.11 | Save reviews under the company on the job, not the recruiter's profile | Mohamad | Completed |
 
-Status: In review, in PR #215 with US-34. Tasks 9.7 to 9.11 were added after testing it. Ratings go from 0 to 5 in half stars, and only job seekers can write reviews. Acceptance tests: #208, #216.
+Status: Completed in PR #215 with US-34, merged November 22. Tasks 9.7 to 9.11 were added after testing it. Ratings go from 0 to 5 in half stars, and only job seekers can write reviews. Acceptance tests: #208, #216.
 
 ### US-34: Recruiters with Several Companies (#214) - Low - Mohamad - Sprint 4
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 34.1 | Allow several company profiles per recruiter | Mohamad | In Review |
-| 34.2 | Create profiles for the companies on old jobs | Mohamad | In Review |
-| 34.3 | Show all your companies on Company Profile, with Add and Edit | Mohamad | In Review |
-| 34.4 | Pick the company from a list of your companies when posting a job | Mohamad | In Review |
-| 34.5 | Rename the company on your jobs and fix the About box | Mohamad | In Review |
-| 34.6 | Test adding, duplicate names, posting and renaming | Mohamad | In Review |
+| 34.1 | Allow several company profiles per recruiter | Mohamad | Completed |
+| 34.2 | Create profiles for the companies on old jobs | Mohamad | Completed |
+| 34.3 | Show all your companies on Company Profile, with Add and Edit | Mohamad | Completed |
+| 34.4 | Pick the company from a list of your companies when posting a job | Mohamad | Completed |
+| 34.5 | Rename the company on your jobs and fix the About box | Mohamad | Completed |
+| 34.6 | Test adding, duplicate names, posting and renaming | Mohamad | Completed |
 
-Status: In review (PR #215). Mohamad wrote it on November 19. Testing US-09 showed that recruiters only had one company profile but could post jobs for any company, so those jobs showed the wrong reviews and About box. This also changes the US-07 company profile pages and the job posting form. Acceptance tests: #217, #218.
+Status: Completed in PR #215, merged November 22. Mohamad wrote it on November 19. Testing US-09 showed that recruiters only had one company profile but could post jobs for any company, so those jobs showed the wrong reviews and About box. This also changes the US-07 company profile pages and the job posting form. Later on, Maher added a way to delete a company (#252) and fixed the logos (#258) in PR #257. Acceptance tests: #217, #218.
 
 ## Not Planned Yet - Remaining User Stories
 

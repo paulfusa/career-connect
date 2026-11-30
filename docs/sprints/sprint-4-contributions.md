@@ -1,60 +1,79 @@
 # Sprint 4 - Team Member Contributions
 
-This log is based on our GitHub history (commits, pull requests, reviews and issues) since November 17, and on the Sprint 4 meeting minutes.
+This log is based on our GitHub history (commits, pull requests, reviews and issues) since November 17, and the minutes from our November 19 and November 26 meetings.
 
 ## Summary
 
-| Member              | GitHub               | Commits | Merged PRs             | Open PRs | Reviews approved | PRs merged for others | Issues created                       | Time spent |
-| ------------------- | -------------------- | ------- | ---------------------- | -------- | ---------------- | --------------------- | ------------------------------------ | ---------- |
-| Mohamad Alosta      | @MAlos616            | 37      | 1 (#207)               | 1 (#215) | 1 (#206)         | 1 (#206)              | 7 (#208 to #210, #214, #216 to #218) | ? h        |
-| Paul Fourment       | @paulfusa            | 8       | 4 (#206, #211 to #213) | 0        | 0                | 0                     | 3 (#202 to #204)                     | ? h        |
-| Maher Waez          | @Maherwaez01         | 0       | 0                      | 0        | 3 (#211 to #213) | 3 (#211 to #213)      | 0                                    | ? h        |
-| Michael Derocher    | @MichaelDerocher1551 | 0       | 0                      | 0        | 0                | 0                     | 0                                    | ? h        |
-| Kimia Karimiyeganeh | @kimiakarimiy        | 0       | 0                      | 0        | 1 (#207)         | 1 (#207)              | 0                                    | ? h        |
+| Member              | GitHub               | Commits | Merged PRs                         | Open PRs       | Reviews approved                         | PRs merged for others                    | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
+| ------------------- | -------------------- | ------- | ---------------------------------- | -------------- | ---------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
+| Mohamad Alosta      | @MAlos616            | 38      | 3 (#207, #215, #246)               | 1 (#271)       | 4 (#206, #231, #245, #257)               | 4 (#206, #231, #245, #257)               | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | ? h        |
+| Paul Fourment       | @paulfusa            | 12      | 6 (#206, #211 to #213, #219, #242) | 0              | 2 (#230, #243)                           | 2 (#230, #243)                           | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | ? h        |
+| Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)               | 0              | 7 (#211 to #213, #215, #219, #246, #249) | 7 (#211 to #213, #215, #219, #246, #249) | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | ? h        |
+| Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                           | 0              | 2 (#246, #250)                           | 0                                        | 2 (#247, #248)                                                    | Present        | Present        | ? h        |
+| Kimia Karimiyeganeh | @kimiakarimiy        | 4       | 2 (#231, #245)                     | 2 (#265, #270) | 2 (#207, #242)                           | 2 (#207, #242)                           | 3 (#232, #233, #244)                                              | Present        | Present        | ? h        |
 
-Note: The counts are from November 17 to November 20. Commit counts don't include merge commits, and include commits on branches that are still in review. "PRs merged for others" counts teammates' pull requests that the member merged. Each member fills in their own time spent, in hours, here and next to each activity below. We'll add meeting attendance once we have the first Sprint 4 minutes.
+Note: The counts go from November 17 to November 30. Merge commits aren't counted, but commits on branches that aren't merged yet are. "PRs merged for others" means a teammate's PR that the member merged. Maher closed #220, #221, #250 and #254 and redid them as #230 and #257, so those four don't count as merged. Everyone fills in their own hours, here and next to each item below. **Maintenance** means fixing or improving something we already had, not a new story.
 
 ## Mohamad Alosta
 
-- Made the Sprint 4 milestone on November 17 and added US-06, US-09, US-18, US-23 and US-29 to it. Took US-09 (company reviews) over from Maher. (? h)
-- **Implemented US-06 (feature suggestions)** in PR #207, which Kimia reviewed and merged on November 19. Job seekers and recruiters can send an idea for a feature, see its status, and delete it as long as it's still New. Also added an admin role, which can only be set from Supabase. Admins get a page to go through the suggestions and change their status or delete them, plus a switch to see the site as a job seeker or as a recruiter. Added 34 unit tests. Wrote acceptance tests #209 and #210. (? h)
-- While building US-06, found that anyone could change their own role through Better Auth's update-user API. Fixed it in PR #207, so sign-up only accepts job seeker or recruiter, and the API ignores any role change. (? h)
-- **Implemented US-09 (company reviews)** in PR #215, still in review. Job seekers can rate a company from 0 to 5 stars (half stars too) and write one review per company, then edit or delete it on the company page or on a new My reviews page. Jobs show the company's average stars. Recruiters can't write reviews, and only see the ones about their own companies, on a Company reviews page. Added 38 unit tests and wrote acceptance tests #208 and #216. (? h)
-- While testing US-09, noticed reviews were going to the recruiter's one company profile instead of the company on the job. Wrote **US-34 (recruiters with several companies, #214)** on November 19 to fix it, and built it in the same PR. Recruiters can now have more than one company, can only post jobs for their own, and renaming a company updates their jobs too. Wrote acceptance tests #217 and #218. (? h)
-- Brought the PR #215 branch up to date with `main` and fixed 4 tests from #211 that assumed one company per recruiter. (? h)
-- Added the new criteria and tasks to US-06 (#11) and US-09 (#14), and fixed the priority of US-16 (#29). (? h)
-- Reviewed, approved and merged Paul's CI/CD pull request (#206) after the production build was fixed. (? h)
-- Wrote the Sprint 4 plan, the Sprint 4 task breakdown and this contribution log, and updated the README for Sprint 4. (? h)
-- Wrote my Sprint 4 AI log for US-06, US-09 and US-34 (prompts 10 to 12 in `AI_Log/Mohamad_Alosta/`). (? h)
+- Made the Sprint 4 milestone on November 17 and put US-06, US-09, US-18, US-23 and US-29 in it. Took US-09 (company reviews) over from Maher. (? h)
+- **Implemented US-06 (feature suggestions)** in PR #207, which Kimia merged on November 19. Job seekers and recruiters can suggest a feature, see what happened to it, and delete it while it's still New. Also added an admin role (only set from Supabase) with a page to review the suggestions, and a switch to see the site as a job seeker or a recruiter. 34 unit tests, and acceptance tests #209 and #210. (? h)
+- **Maintenance:** while working on US-06, found that anyone could change their own role through Better Auth's update-user API. Fixed it in the same PR, so sign-up only takes job seeker or recruiter and the API ignores role changes. (? h)
+- **Implemented US-09 (company reviews)** in PR #215, which Maher merged on November 22. Job seekers can rate a company out of 5 (half stars and 0 work too), and edit or delete their review from the company page or from My reviews. Jobs show the company's stars. Recruiters can't write reviews, and only see the ones about their own companies, on Company reviews. 38 unit tests, and acceptance tests #208 and #216. (? h)
+- Testing US-09 showed reviews landing on the recruiter's one company profile instead of the company on the job. Wrote **US-34 (recruiters with several companies, #214)** on November 19 to fix that, and did it in the same PR. Recruiters can have more than one company now, and can only post jobs for their own. Acceptance tests #217 and #218. (? h)
+- **Maintenance:** caught the #215 branch up with `main` and fixed 4 tests from #211 that expected one company per recruiter. (? h)
+- Added the new criteria and tasks to #11 and #14, and fixed the priority on US-16 (#29). (? h)
+- Reviewed and merged Paul's CI/CD PR (#206) once the build was fixed. (? h)
+- Reviewed and merged Kimia's two sets of minutes (#231 and #245) and Maher's UI changes (#257). (? h)
+- Opened #259 for the Sprint 4 docs and #260 for everyone's AI logs. On November 30, also opened issues for the tasks that didn't have one yet, like the summary report, static analysis and the coding standards (#261 to #264 and #266 to #269). (? h)
+- Wrote the Sprint 4 plan, task breakdown and this log, and updated the README (#259 and #262). Went back through all of them on November 30 to add everything merged after November 20. (? h)
+- Sprint 4 AI log for US-06, US-09 and US-34, merged in PR #246. (? h)
+- Wrote the Sprint 4 summary report (#261). It's in `docs/submissions/submission-4/`. (? h)
 
 **Total time spent: ? h**
 
 ## Paul Fourment
 
-- Wrote US-31 (AI job matching), US-32 (unit test coverage) and US-33 (CI/CD pipeline) on November 17 (#202 to #204). (? h)
-- **Implemented US-33 (CI/CD pipeline)** in PR #206, merged November 17. Every pull request now goes through ESLint, the type check, the tests (with at least 80% coverage), a production build and CodeQL, and each merge to `main` uploads the built app. The same PR fixes the ESLint errors the pipeline found and the build failing when there's no `.env`, and adds `docs/ci-cd.md`. (? h)
-- **Implemented US-32 (unit test coverage)** in PR #211, merged November 19. It adds tests for the code that had none and `docs/testing.md`. (? h)
-- Added a script that fills the database with demo data and wrote `docs/seed-data.md` (PR #212), and added icons and fixed spacing on the buttons and sidebar (PR #213). Both were merged November 19. (? h)
-- Started the Sprint 4 AI logs on the `docs/ai-log-pf` branch. (? h)
+- Wrote US-31, US-32 and US-33 on November 17 (#202 to #204). (? h)
+- **Implemented US-33 (CI/CD pipeline)** in PR #206, merged November 17. Every PR now runs ESLint, the type check, the tests with at least 80% coverage, a production build and CodeQL, and each merge to `main` uploads the built app. Also wrote `docs/ci-cd.md`. (? h)
+- **Maintenance:** in the same PR, fixed the ESLint errors the pipeline found and the build failing without a `.env` file. (? h)
+- **Implemented US-32 (unit test coverage)** in PR #211, merged November 19. Added tests for the code that didn't have any, and `docs/testing.md`. (? h)
+- Added the demo data script and `docs/seed-data.md` (#212). (? h)
+- **Maintenance:** icons and spacing fixes for the buttons and sidebar (#213). (? h)
+- **Implemented US-31 (AI job matching)**, our second AI feature, in PR #219, which Maher merged on November 23. The new Job matches page suggests open jobs that fit the job seeker's profile (or a resume they pick), says why, and lists the skills they're missing. It uses the AI client from US-24. The same PR updated `docs/ai-setup.md` and moved the sidebar and buttons around. (? h)
+- Wrote acceptance tests #234 to #241, two each for US-16, US-31, US-32 and US-33. (? h)
+- Reviewed and merged Maher's dashboard PRs (#230 and #243) on November 26. (? h)
+- Sprint 4 AI log, in PR #242. (? h)
 
 **Total time spent: ? h**
 
 ## Maher Waez
 
-- Reviewed, approved and merged Paul's PRs #211, #212 and #213 on November 19. (? h)
-- Started US-29 (personalized home dashboard). No pull request yet. (? h)
+- **Implemented US-29 (home dashboard)** in PR #230, which Paul merged on November 26 (Kimia left comments on it too). The Home page shows a different dashboard for each role. Job seekers see their application numbers and latest applications, and recruiters see their postings, new applicants and upcoming deadlines. Both get an Attention required section and quick actions. Unit tests, acceptance tests #222 to #227 and an AI log. #220 and #221 were earlier versions of this PR. (? h)
+- Wrote **US-35 (mobile UI, #228)** on November 23 and did it in the same PR, so the dashboard and the notification dropdown work on phones in both themes. Acceptance test #229. (? h)
+- **Maintenance:** the dashboard's latest applicants list was still showing archived postings, and the layout was a bit off on tablets. Fixed both in #243 (merged November 26), after Kimia brought up the first one while reviewing #230. (? h)
+- **Maintenance (#251):** UI cleanup in PR #257: the light theme, more consistent pages, mobile fixes, the application progress bar, the profile strength checklist, a greeting on the dashboard, and the Active jobs filter. Mohamad merged it on November 29 (#250 and #254 were earlier versions). The next three items are in #257 too. (? h)
+- **Maintenance (#252):** recruiters can delete a company if it has no jobs. Acceptance test #253. (? h)
+- **Maintenance (#255):** bold, italic, underline, headings and lists in job descriptions and requirements. Acceptance test #256. (? h)
+- **Maintenance (#258):** company logos broke after US-34, so fixed them, with an icon when a company has no logo. (? h)
+- Reviewed and merged 7 PRs: Paul's #211 to #213 and #219, Mohamad's #215 and #246, and Michael's #249. (? h)
+- AI logs for US-29 and US-35, and for the UI work and company deletion. (? h)
 
 **Total time spent: ? h**
 
 ## Michael Derocher
 
-- Nothing on GitHub for Sprint 4 yet. Has US-23 (#79, searching job seekers). (? h)
+- **Implemented US-23 (searching job seekers)** in PR #249, which Maher merged on November 29. It's on the Recruiters / Job seekers page from US-19: recruiters can search by keyword, desired role and location, and only job seekers with Open to work turned on show up. Unit tests (plus a lint fix that CI caught), acceptance tests #247 and #248, and an AI log. (? h)
+- Approved Mohamad's AI log (#246) and Maher's first UI PR (#250). (? h)
 
 **Total time spent: ? h**
 
 ## Kimia Karimiyeganeh
 
-- Reviewed, approved and merged Mohamad's US-06 pull request (#207) on November 19. (? h)
-- No Sprint 4 story assigned yet. (? h)
+- Took the minutes at both Sprint 4 meetings, November 19 (#232, PR #231) and November 26 (#244, PR #245). (? h)
+- **Maintenance (#233):** added All, Unread and Reminders filters to the notification inbox, with tests. The PR for it (#265) went up on November 30 and is still in review. (? h)
+- Reviewed and merged US-06 (#207) and Paul's AI log (#242). (? h)
+- Reviewed Maher's dashboard PR (#230) and noticed the latest applicants list was still showing archived postings. Maher fixed that in #243. (? h)
+- Sprint 4 AI log (PR #270, still in review). (? h)
 
 **Total time spent: ? h**

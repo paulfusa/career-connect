@@ -54,15 +54,17 @@ Acceptance tests are GitHub issues with the `Acceptance Test` label, linked to t
 
 # Current Sprint 4 Scope
 Sprint 4 runs from November 16 to November 30, 2026. It's our last sprint, so it's mostly tests, static analysis, code reviews and cleaning up the repo. The status of each story is in the [Sprint 4 plan](docs/sprints/sprint-4.md).
-- US-31: AI job matching suggestions (our second generative AI feature)
+- US-31: AI job matching suggestions, our second AI feature (done)
 - US-32: Unit test coverage for all code (done)
 - US-33: CI/CD pipeline (done)
 - US-06: Feature suggestions, with an admin role to review them (done)
-- US-29: Personalized home dashboard
-- US-18: Recruiter verification and approval
-- US-23: Search job seekers as a recruiter
-- US-09: Company reviews (in review)
-- US-34: Recruiters with several companies (in review, added on November 19)
+- US-29: Personalized home dashboard (done)
+- US-35: The home dashboard on phones (done, added on November 23)
+- US-23: Search job seekers as a recruiter (done)
+- US-09: Company reviews (done)
+- US-34: Recruiters with several companies (done, added on November 19)
+- US-18: Recruiter verification and approval (dropped, so we don't have to add more tables to the shared database)
+- Some maintenance too: UI cleanup, deleting companies, formatting in job posts, company logos, and notification filters (not merged yet)
 
 Completed in Sprint 1: US-01 (account registration), US-02 (login and logout), US-16 (first-login onboarding) and US-04 (profile management).
 
@@ -94,11 +96,17 @@ Completed in Sprint 3: US-24 (AI resume review and autofill), US-25 (application
 - Unit tests across the app, with at least 80% coverage checked in CI, and a script that fills the database with demo data.
 - Feature suggestions: job seekers and recruiters can suggest a feature and see its status, and admins review them. Admins can also switch between the job seeker and recruiter views.
 - Following: job seekers and recruiters can follow each other and find people on the Recruiters / Job seekers page, and job seekers can show only the jobs of people they follow. Job postings and the applicants list show a profile photo that links to the person's profile.
+- AI job matching: the Job matches page suggests open jobs that fit your profile (or a resume you pick), says why, and lists the skills you're missing.
+- A home dashboard with your numbers, your latest applications or applicants, what needs your attention, and quick links. It works on phones too.
+- Company reviews: job seekers can rate a company out of 5 (half stars too) and write a review. Jobs show the company's stars, and recruiters can read the reviews of their own companies.
+- Recruiters can have more than one company, and can delete one if it has no jobs.
+- Recruiters can search for job seekers who are open to work, by keyword, role and location.
+- Basic formatting like bold, headings and lists in job descriptions and requirements.
 
 # Still to Do
 - Putting the reminders for applications that waited too long into the notification inbox. Right now recruiters only see them on the applicants page.
-- Finishing the Sprint 4 stories above, with AI job matching (US-31) first.
-- Writing up what the static analysis finds, cleaning up the folder structure and writing our coding standards.
+- Getting Kimia's notification filters (#233) merged. They're in review in PR #265.
+- Writing up what the static analysis finds (#268), cleaning up the folder structure and writing our coding standards (#266).
 - Not planned yet: messaging (US-22).
 
 # Technologies
