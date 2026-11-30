@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getApplicationAnalytics } from './application-analytics.ts';
+import { getApplicationAnalytics } from '../../../../src/lib/server/application-analytics.ts';
 
 const now = new Date('2026-05-15T12:00:00.000Z');
 

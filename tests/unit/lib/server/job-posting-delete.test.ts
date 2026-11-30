@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deleteJobPosting } from './job-posting-delete.ts';
+import { deleteJobPosting } from '../../../../src/lib/server/job-posting-delete.ts';
 
 const postingId = 'd2719f0a-98a7-4a21-8b67-123456789abc';
 

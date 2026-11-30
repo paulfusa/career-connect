@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseJobSearch, postedAfter } from './job-search.ts';
+import { parseJobSearch, postedAfter } from '../../../../src/lib/server/job-search.ts';
 
 test('job search: trims the text fields', () => {
     const search = parseJobSearch(new URLSearchParams({ keyword: '  developer  ', company: ' Acme ', location: ' Montreal ' }));

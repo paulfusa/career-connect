@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canSeeProfile, followProblem, roleToFind } from './follow.ts';
+import { canSeeProfile, followProblem, roleToFind } from '../../../../src/lib/server/follow.ts';
 
 const seeker = { id: 'seeker-1', role: 'job_seeker' };
 const recruiter = { id: 'recruiter-1', role: 'recruiter' };

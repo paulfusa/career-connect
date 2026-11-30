@@ -1,7 +1,7 @@
 // Run with: pnpm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEducation, parseExperience, parseIntro, parsePreferences, parseSkills } from './profile.ts';
+import { parseEducation, parseExperience, parseIntro, parsePreferences, parseSkills } from '../../../../src/lib/server/profile.ts';
 
 const form = (fields: Record<string, string | string[]>) => {
 	const data = new FormData();

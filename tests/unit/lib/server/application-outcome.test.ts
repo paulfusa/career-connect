@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseOutcome } from './application-outcome.ts';
+import { parseOutcome } from '../../../../src/lib/server/application-outcome.ts';
 
 const form = (fields: Record<string, string>) => {
 	const data = new FormData();
