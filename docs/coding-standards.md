@@ -83,5 +83,7 @@ These locations satisfy section 5.1 without introducing separate frontend or bac
 - Address review feedback and ensure required CI checks pass before merging.
 - Close the associated issue only when all its required work is completed.
 
+See the [code review guide](code-review.md) for the detailed workflow, six review criteria, independent human approval requirement, and Sprint 4 review history.
+
 ## 9. Maintenance
 Coding standards should be updated when the team adopts new tools or workflows. Significant changes should be reviewed and agreed upon through the team's GitHub pull request process.
