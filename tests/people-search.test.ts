@@ -8,10 +8,12 @@ const { load } = await import('../src/routes/(app)/people/+page.server.ts');
 beforeEach(resetFakes);
 
 async function search(user: typeof recruiter | typeof seeker, query = '') {
-	return load({
+	const result = await load({
 		url: new URL(`http://localhost/people${query ? `?${query}` : ''}`),
 		locals: { user }
 	} as never);
+	assert.ok(result, 'Expected the people search loader to return data.');
+	return result;
 }
 
 function querySql() {
