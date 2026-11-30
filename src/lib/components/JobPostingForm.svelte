@@ -8,6 +8,7 @@
 	import { withPending } from '$lib/forms';
 	import type { JobPostingInput } from '$lib/server/job-posting';
 	import { errorBox, field, label, primaryButton, secondaryButton } from '$lib/ui';
+	import FormattedTextarea from '$lib/components/FormattedTextarea.svelte';
 
 	let {
 		action,
@@ -87,17 +88,31 @@
 		</label>
 	</div>
 
-	<label class="block">
+	<div class="block">
 		<span class={label}>Description</span>
-		<textarea name="description" required rows="9" maxlength="5000" placeholder="Describe the role, responsibilities, and qualifications." aria-invalid={!!errors?.description} aria-describedby="description-error" class={field}>{values.description ?? ''}</textarea>
+		<FormattedTextarea
+			name="description"
+			value={values.description ?? ''}
+			rows={9}
+			placeholder="Describe the role, responsibilities, and qualifications."
+			invalid={!!errors?.description}
+			required
+		/>
 		<FieldError id="description-error" message={errors?.description} />
-	</label>
+	</div>
 
-	<label class="block">
+	<div class="block">
 		<span class={label}>Requirements</span>
-		<textarea name="requirements" required rows="5" maxlength="5000" placeholder="List the skills, experience, and qualifications." aria-invalid={!!errors?.requirements} aria-describedby="requirements-error" class={field}>{values.requirements ?? ''}</textarea>
+		<FormattedTextarea
+			name="requirements"
+			value={values.requirements ?? ''}
+			rows={5}
+			placeholder="List the skills, experience, and qualifications."
+			invalid={!!errors?.requirements}
+			required
+		/>
 		<FieldError id="requirements-error" message={errors?.requirements} />
-	</label>
+	</div>
 
 	<label class="block">
 		<span class={label}>Application deadline</span>
