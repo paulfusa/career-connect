@@ -7,7 +7,7 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 | Member              | GitHub               | Commits | Merged PRs                         | Open PRs | Reviews approved                             | PRs merged for others                        | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
 | ------------------- | -------------------- | ------- | ---------------------------------- | -------- | -------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
 | Mohamad Alosta      | @MAlos616            | 39      | 3 (#207, #215, #246)               | 1 (#272) | 7 (#206, #231, #245, #257, #265, #270, #271) | 7 (#206, #231, #245, #257, #265, #270, #271) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
-| Paul Fourment       | @paulfusa            | 12      | 6 (#206, #211 to #213, #219, #242) | 0        | 2 (#230, #243)                               | 2 (#230, #243)                               | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | ? h        |
+| Paul Fourment       | @paulfusa            | 12      | 6 (#206, #211 to #213, #219, #242) | 0        | 2 (#230, #243)                               | 2 (#230, #243)                               | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h        |
 | Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)               | 0        | 7 (#211 to #213, #215, #219, #246, #249)     | 7 (#211 to #213, #215, #219, #246, #249)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h        |
 | Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                           | 0        | 2 (#246, #250)                               | 0                                            | 2 (#247, #248)                                                    | Present        | Present        | ? h        |
 | Kimia Karimiyeganeh | @kimiakarimiy        | 7       | 5 (#231, #245, #265, #270, #271)   | 0        | 2 (#207, #242)                               | 2 (#207, #242)                               | 3 (#232, #233, #244)                                              | Present        | Present        | ? h        |
@@ -17,7 +17,7 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 ## Mohamad Alosta
 
 - Made the Sprint 4 milestone on November 17 and put US-06, US-09, US-18, US-23 and US-29 in it. Took US-09 (company reviews) over from Maher. (0.5 h)
-- **Implemented US-06 (feature suggestions)** in PR #207, which Kimia merged on November 19. Job seekers and recruiters can suggest a feature, see what happened to it, and delete it while it's still New. Also added an admin role (only set from Supabase) with a page to review the suggestions, and a switch to see the site as a job seeker or a recruiter. 34 unit tests, and acceptance tests #209 and #210. (11 h)
+- **Implemented US-06 (feature suggestions)** in PR #207, which Kimia merged on November 19. Job seekers and recruiters can suggest a feature, see what happened to it, and delete it while it's still New. Also added an admin role (only set from Supabase) with a page to review the suggestions, and a switch to see the site as a job seeker or a recruiter. 34 unit tests, and acceptance tests #20x9 and #210. (11 h)
 - **Maintenance:** while working on US-06, found that anyone could change their own role through Better Auth's update-user API. Fixed it in the same PR, so sign-up only takes job seeker or recruiter and the API ignores role changes. (2 h)
 - **Implemented US-09 (company reviews)** in PR #215, which Maher merged on November 22. Job seekers can rate a company out of 5 (half stars and 0 work too), and edit or delete their review from the company page or from My reviews. Jobs show the company's stars. Recruiters can't write reviews, and only see the ones about their own companies, on Company reviews. 38 unit tests, and acceptance tests #208 and #216. (14 h)
 - **Implemented US-34 (recruiters with several companies)** in the same PR as US-09 (#215). Wrote the story (#214) on November 19, after testing US-09 showed reviews landing on the recruiter's one company profile instead of the company on the job. Recruiters can have more than one company now, add and edit them on Company Profile, and pick one of their own when posting a job. Old jobs got their own company profiles, and renaming a company updates its jobs too. Acceptance tests #217 and #218. (7 h)
@@ -36,18 +36,18 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 
 ## Paul Fourment
 
-- Wrote US-31, US-32 and US-33 on November 17 (#202 to #204). (? h)
-- **Implemented US-33 (CI/CD pipeline)** in PR #206, merged November 17. Every PR now runs ESLint, the type check, the tests with at least 80% coverage, a production build and CodeQL, and each merge to `main` uploads the built app. Also wrote `docs/ci-cd.md`. (? h)
-- **Maintenance:** in the same PR, fixed the ESLint errors the pipeline found and the build failing without a `.env` file. (? h)
-- **Implemented US-32 (unit test coverage)** in PR #211, merged November 19. Added tests for the code that didn't have any, and `docs/testing.md`. (? h)
-- Added the demo data script and `docs/seed-data.md` (#212). (? h)
-- **Maintenance:** icons and spacing fixes for the buttons and sidebar (#213). (? h)
-- **Implemented US-31 (AI job matching)**, our second AI feature, in PR #219, which Maher merged on November 23. The new Job matches page suggests open jobs that fit the job seeker's profile (or a resume they pick), says why, and lists the skills they're missing. It uses the AI client from US-24. The same PR updated `docs/ai-setup.md` and moved the sidebar and buttons around. (? h)
-- Wrote acceptance tests #234 to #241, two each for US-16, US-31, US-32 and US-33. (? h)
-- Reviewed and merged Maher's dashboard PRs (#230 and #243) on November 26. (? h)
-- Sprint 4 AI log, in PR #242. (? h)
+- Wrote US-31, US-32 and US-33 on November 17 (#202 to #204). (1 h)
+- **Implemented US-33 (CI/CD pipeline)** in PR #206, merged November 17. Every PR now runs ESLint, the type check, the tests with at least 80% coverage, a production build and CodeQL, and each merge to `main` uploads the built app. Also wrote `docs/ci-cd.md`. (5 h)
+- **Maintenance:** in the same PR, fixed the ESLint errors the pipeline found and the build failing without a `.env` file. (1 h)
+- **Implemented US-32 (unit test coverage)** in PR #211, merged November 19. Added tests for the code that didn't have any, and `docs/testing.md`. (2 h)
+- Added the demo data script and `docs/seed-data.md` (#212). (2 h)
+- **Maintenance:** icons and spacing fixes for the buttons and sidebar (#213). (1 h)
+- **Implemented US-31 (AI job matching)**, our second AI feature, in PR #219, which Maher merged on November 23. The new Job matches page suggests open jobs that fit the job seeker's profile (or a resume they pick), says why, and lists the skills they're missing. It uses the AI client from US-24. The same PR updated `docs/ai-setup.md` and moved the sidebar and buttons around. (8 h)
+- Wrote acceptance tests #234 to #241, two each for US-16, US-31, US-32 and US-33. (2 h)
+- Reviewed and merged Maher's dashboard PRs (#230 and #243) on November 26. (1 h)
+- Sprint 4 AI log, in PR #242. (1 h)
 
-**Total time spent: ? h**
+**Total time spent: 24h**
 
 ## Maher Waez
 
