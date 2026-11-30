@@ -1,5 +1,6 @@
 
 <script lang="ts">
+import { glassPanel } from '$lib/ui';
 
 type Application = {
 	id: string;
@@ -50,7 +51,7 @@ type Application = {
 	}
 </script>
 
-<section class="overflow-hidden rounded-2xl border border-ink/10 bg-white/70 shadow-sm dark:bg-white/5">
+<section class="{glassPanel} overflow-hidden">
 	<div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 p-5 sm:p-6">
 		<div>
 			<h2 class="text-xl font-semibold text-ink">Recent Applications</h2>
@@ -158,7 +159,7 @@ type Application = {
 
 		<div class="hidden overflow-x-auto sm:block">
 			<table class="w-full text-left">
-				<thead class="bg-ink/5 text-xs uppercase tracking-wide text-ink/60">
+				<thead class="border-b border-ink/10 bg-white/10 text-sm text-ink/80 dark:bg-white/5">
 					<tr>
 						<th class="px-3 py-3 sm:px-4 font-semibold">Job Position</th>
 						<th class="hidden px-3 py-3 font-semibold sm:table-cell sm:px-4">

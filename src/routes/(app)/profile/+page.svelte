@@ -14,6 +14,7 @@
 	import PreferencesForm from './PreferencesForm.svelte';
 	import SkillsForm from './SkillsForm.svelte';
 	import type { PageProps } from './$types';
+	import ProfileStrength from '$lib/components/ProfileStrength.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -47,17 +48,8 @@
 <svelte:head><title>Profile · CareerConnect</title></svelte:head>
 
 {#snippet below()}
-	{#if score.percent < 100}
-		<div class="mt-6 border-t border-white/60 pt-5 dark:border-white/15">
-			<div class="flex items-center justify-between text-sm">
-				<span class="font-medium">Profile {score.percent}% complete</span>
-				{#if score.next}<span class="text-ink/55">Next: {score.next}</span>{/if}
-			</div>
-			<div class="mt-2 h-2 overflow-hidden rounded-full bg-white/60 dark:bg-white/10" role="progressbar" aria-valuenow={score.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Profile completeness">
-				<div class="h-full rounded-full bg-tide transition-[width] duration-500" style="width: {score.percent}%"></div>
-			</div>
-		</div>
-	{/if}
+    <ProfileStrength {score} />
+
 	<!-- US-19: follower and following counts -->
 		<p class="mt-5 text-sm text-ink/70">
 			<span class="font-semibold text-ink">{data.followers}</span>

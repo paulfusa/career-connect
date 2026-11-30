@@ -51,12 +51,12 @@
 
 	// one style for every sidebar row; the current page gets a tinted background and a teal icon
 	const navItem =
-		'group flex min-w-0 min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink/70 transition ' +
+		'group flex min-w-0 min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink/80 dark:text-ink/70 transition ' +
 		'hover:bg-white/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-tide ' +
 		'aria-[current=page]:bg-white/80 aria-[current=page]:text-ink aria-[current=page]:shadow-sm aria-[current=page]:shadow-ink/5 ' +
 		'dark:hover:bg-white/10 dark:hover:text-white dark:aria-[current=page]:bg-white/12 dark:aria-[current=page]:text-white';
 	const navIcon =
-		'size-[18px] text-ink/45 transition group-hover:text-ink/70 group-aria-[current=page]:text-tide ' +
+		'size-[18px] text-ink/45 transition group-hover:text-ink/60 dark:text-ink/45 group-aria-[current=page]:text-tide ' +
 		'dark:text-white/45 dark:group-hover:text-white/75 dark:group-aria-[current=page]:text-[#7dd3df]';
 
 	let tagline = $derived(
@@ -69,7 +69,7 @@
 <Backdrop />
 
 {#key data.user.id}
-<div class="mx-auto grid max-w-6xl gap-6 px-4 py-6 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-8 md:py-10">
+<div class="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[17rem_minmax(0,1fr)] md:gap-8 md:py-10">
 	<header class="relative z-20 col-span-full flex min-w-0 items-center justify-between gap-3">
 		<a href="/" class="min-w-0 font-display text-2xl font-semibold tracking-tight">
 			Career<span class="text-tide">Connect</span>
@@ -91,7 +91,7 @@
 					border border-ink/10 bg-white/60 text-ink transition
 					hover:bg-white/80 focus-visible:outline-2
 					focus-visible:outline-offset-2 focus-visible:outline-tide
-					dark:bg-white/10 dark:hover:bg-white/15 md:hidden"
+					dark:bg-white/10 dark:hover:bg-white/15 lg:hidden"
 			>
 				{#if mobileMenuOpen}
 					<svg
@@ -124,25 +124,25 @@
 
 	<aside
 		id="mobile-navigation"
-		class={`app-sidebar md:sticky md:top-10 md:self-start ${
-			mobileMenuOpen ? 'block' : 'hidden md:block'
+		class={`app-sidebar lg:sticky lg:top-10 lg:self-start ${
+			mobileMenuOpen ? 'block' : 'hidden lg:block'
 		}`}
 	>
 		<section class="{glassPanel} p-5">
-			<div class="flex items-center gap-4 md:flex-col md:items-start">
+			<div class="flex items-center gap-4 lg:flex-col lg:items-start">
 				<Avatar name={data.user.name} image={data.user.image} />
 				<div class="min-w-0">
 					<p class="truncate font-display text-lg font-semibold">{data.user.name}</p>
-					<p class="text-sm text-ink/60">{tagline || roleLabel[data.user.role]}</p>
+					<p class="text-sm text-ink/75 dark:text-ink/60">{tagline || roleLabel[data.user.role]}</p>
 					{#if data.profile?.location}
-						<p class="mt-0.5 text-sm text-ink/50">{data.profile.location}</p>
+						<p class="mt-0.5 text-sm text-ink/65 dark:text-ink/50">{data.profile.location}</p>
 					{/if}
 				</div>
 			</div>
 
 			<nav
 				aria-label="Main navigation"
-				class="mt-5 grid grid-cols-1 gap-2 min-[390px]:grid-cols-2 md:flex md:flex-col"
+				class="mt-5 grid grid-cols-1 gap-2 min-[390px]:grid-cols-2 lg:flex lg:flex-col"
 			>
 				{#each nav as item (item.href)}
 					

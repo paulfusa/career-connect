@@ -1,7 +1,9 @@
 <script lang="ts">
     import { APPLICATION_STATUSES } from '$lib/profile-options';
+    import ApplicationProgress from '$lib/components/ApplicationProgress.svelte';
     import { glassPanel } from '$lib/ui';
     import type { PageProps } from './$types';
+    
 
     let { data }: PageProps = $props();
     let activeStatusLabel = $derived(
@@ -100,6 +102,9 @@
                         {APPLICATION_STATUSES[application.status]}
                     </span>
                 </p>
+
+                <ApplicationProgress status={application.status} />
+
             </article>
         {/each}
     </section>

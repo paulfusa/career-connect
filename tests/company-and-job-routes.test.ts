@@ -37,7 +37,7 @@ test('company pages: only recruiters, each seeing their own companies', async ()
 
 	// US-34: a recruiter can have several companies
 	fake.db.results.push([{ name: 'Acme' }]);
-	assert.deepEqual(await company.load(event({ user: recruiter })), { companies: [{ name: 'Acme', slug: 'acme', rating: null }] });
+	assert.deepEqual(await company.load(event({ user: recruiter })), { companies: [{ name: 'Acme', slug: 'acme', rating: null, domain: null }] });
 	assert.deepEqual(fake.db.queries[0].params, ['recruiter-1']);
 	assert.deepEqual(await company.load(event({ user: recruiter })), { companies: [] });
 
@@ -78,6 +78,124 @@ test('company save: job seekers and invalid fields are refused without saving', 
 	const badSite = await run(() => companyEdit.actions.save(event({ user: recruiter, form: { ...acme, website: 'javascript:alert(1)' } })));
 	assert.equal(badSite.kind === 'fail' && badSite.data.message, 'Please enter a valid website URL.');
 	assert.equal(fake.db.queries.length, 0);
+});
+// US-34: company profile deletion
+test('company delete: recruiters can delete their own company without job postings', async () => {
+    fake.db.results.push([{ id, name: 'Acme' }], [], [{ id }]);
+
+    const result = await run(() =>
+        company.actions.delete(event({ user: recruiter, form: { id } }))
+    );
+
+    assert.deepEqual(result, {
+        kind: 'ok',
+        data: { success: true, companyId: id }
+    });
+
+    assert.deepEqual(
+        fake.db.queries.map((q) => q.op),
+        ['select', 'select', 'delete']
+    );
+
+    assert.deepEqual(fake.db.queries[0].params, [id, 'recruiter-1']);
+    assert.deepEqual(fake.db.queries[2].params, [id, 'recruiter-1']);
+});
+
+test('company delete: job seekers cannot delete companies', async () => {
+    const result = await run(() =>
+        company.actions.delete(event({ user: seeker, form: { id } }))
+    );
+
+    assert.deepEqual(result, {
+        kind: 'error',
+        status: 403,
+        message: 'Only recruiters can delete company profiles.'
+    });
+
+    assert.equal(fake.db.queries.length, 0);
+});
+
+test('company delete: invalid company IDs are rejected', async () => {
+    const result = await run(() =>
+        company.actions.delete(
+            event({ user: recruiter, form: { id: 'invalid' } })
+        )
+    );
+
+    assert.deepEqual(result, {
+        kind: 'fail',
+        status: 400,
+        data: {
+            companyId: null,
+            error: 'Invalid company ID.'
+        }
+    });
+
+    assert.equal(fake.db.queries.length, 0);
+});
+
+test('company delete: recruiters cannot delete companies they do not own', async () => {
+    fake.db.results.push([]);
+
+    const result = await run(() =>
+        company.actions.delete(event({ user: recruiter, form: { id } }))
+    );
+
+    assert.deepEqual(result, {
+        kind: 'fail',
+        status: 404,
+        data: {
+            companyId: null,
+            error: 'Company not found.'
+        }
+    });
+
+    assert.deepEqual(fake.db.queries[0].params, [id, 'recruiter-1']);
+    assert.equal(fake.db.queries.length, 1);
+    assert.equal(fake.db.queries[0].op, 'select');
+});
+
+test('company delete: companies with associated job postings cannot be deleted', async () => {
+    fake.db.results.push(
+        [{ id, name: 'Acme' }],
+        [{ id: 'posting-1' }]
+    );
+
+    const result = await run(() =>
+        company.actions.delete(event({ user: recruiter, form: { id } }))
+    );
+
+    assert.deepEqual(result, {
+        kind: 'fail',
+        status: 409,
+        data: {
+            companyId: id,
+            error: 'This company cannot be deleted while it has associated job postings.'
+        }
+    });
+
+    assert.deepEqual(fake.db.queries[1].params, ['recruiter-1', 'acme']);
+    assert.equal(fake.db.queries.length, 2);
+    assert.equal(fake.db.queries.some((q) => q.op === 'delete'), false);
+});
+
+test('company delete: handles a company removed before deletion completes', async () => {
+    fake.db.results.push([{ id, name: 'Acme' }], [], []);
+
+    const result = await run(() =>
+        company.actions.delete(event({ user: recruiter, form: { id } }))
+    );
+
+    assert.deepEqual(result, {
+        kind: 'fail',
+        status: 404,
+        data: {
+            companyId: null,
+            error: 'Company not found.'
+        }
+    });
+
+    assert.deepEqual(fake.db.queries[2].params, [id, 'recruiter-1']);
 });
 
 test('new job: recruiters create a posting and land on it; others are refused', async () => {

@@ -1,5 +1,5 @@
-
 <script lang="ts">
+import { glassPanel } from '$lib/ui';
 	let {
 		title,
 		value,
@@ -25,11 +25,12 @@
 
 	<a
 		{href}
-		class="group relative block min-w-0 overflow-hidden rounded-2xl border border-ink/10
-			bg-white/80 p-3 shadow-sm transition-all duration-200
-			hover:-translate-y-1 hover:border-tide/30 hover:shadow-lg
+		class="{glassPanel} group relative block min-w-0 overflow-hidden
+			p-3 transition-all duration-200
+			hover:-translate-y-1 hover:border-tide/30
+			hover:bg-white/50 dark:hover:bg-[#242427]
 			focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tide
-			active:scale-[0.98] dark:bg-white/5 sm:p-5"
+			active:scale-[0.98] sm:p-5"
 	>
 	<div class="flex items-center justify-between gap-3">
 		<p class="min-w-0 text-xs font-medium leading-snug text-ink/65 sm:text-sm">
@@ -68,12 +69,12 @@
 
 	</div>
 
-	<p class="mt-3 text-2xl font-bold tracking-tight text-ink tabular-nums sm:text-3xl">
+	<p class="mt-3 text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
 		{value}
 	</p>
 
 	{#if description}
-		<p class="mt-2 text-xs font-medium text-ink/55">
+		<p class="mt-2 text-xs font-medium text-ink/75 dark:text-ink/60">
 			{description}
 		</p>
 	{/if}

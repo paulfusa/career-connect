@@ -1,5 +1,6 @@
 
 <script lang="ts">
+import { glassPanel } from '$lib/ui';
 	type Deadline = {
 		id: string;
 		title: string;
@@ -31,7 +32,7 @@
 	};
 </script>
 
-<section class="overflow-hidden rounded-2xl border border-ink/10 bg-white/70 shadow-sm dark:bg-white/5">
+<section class="{glassPanel} overflow-hidden">
 	<div class="border-b border-ink/10 px-5 py-5 sm:px-6">
 		<h2 class="text-xl font-semibold text-ink">
 			Attention Required
