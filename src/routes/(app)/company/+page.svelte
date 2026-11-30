@@ -1,10 +1,11 @@
 
 <script lang="ts">
+    import { enhance } from '$app/forms';
     import Stars from '$lib/components/Stars.svelte';
     import { glassPanel } from '$lib/ui';
-    import type { PageData } from './$types';
+    import type { PageProps } from './$types';
 
-    let { data }: { data: PageData } = $props();
+    let { data, form }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -21,13 +22,28 @@
         </p>
     </div>
 
+    {#if form?.success}
+        <div
+            role="status"
+            class="fixed right-4 bottom-4 left-4 z-50 rounded-xl border border-green-500/30 bg-green-50 p-4 text-sm text-green-700 shadow-lg sm:left-auto dark:bg-green-950 dark:text-green-400"
+        >
+            Company profile deleted successfully.
+        </div>
+    {:else if form?.error && !form?.companyId}
+        <div
+            role="alert"
+            class="fixed right-4 bottom-4 left-4 z-50 rounded-xl border border-red-500/30 bg-red-50 p-4 text-sm text-red-700 shadow-lg sm:left-auto dark:bg-red-950 dark:text-red-400"
+        >
+            {form.error}
+        </div>
+    {/if}
     <!-- US-34: a recruiter can have several companies -->
     {#if data.companies.length > 0}
         {#each data.companies as company (company.id)}
         <div class="{glassPanel} overflow-hidden">
 
             <!-- Profile cover -->
-            <div class="h-36 bg-gradient-to-r from-sky-200/70 to-teal-200/60"></div>
+            <div class="h-36 bg-linear-to-r from-sky-200/70 to-teal-200/60"></div>
 
             <div class="space-y-6 p-6">
 
@@ -114,7 +130,34 @@
                     >
                         See your company page and reviews
                     </a>
+                    <form
+                        method="POST"
+                        action="?/delete"
+                        use:enhance={({ cancel }) => {
+                            if (!confirm(`Are you sure you want to delete ${company.name}? This action cannot be undone.`)) {
+                                cancel();
+                            }
+                        }}
+                    >
+                        <input type="hidden" name="id" value={company.id} />
+
+                        <button
+                            type="submit"
+                            class="cursor-pointer text-sm font-medium text-red-600 transition hover:underline dark:text-red-400"
+                        >
+                            Delete Company
+                        </button>
+                    </form>
                 </div>
+
+                {#if form?.error && form?.companyId === company.id}
+                    <div
+                        role="alert"
+                        class="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-center text-sm text-red-700 dark:text-red-400"
+                    >
+                        {form.error}
+                    </div>
+                {/if}
 
             </div>
         </div>
