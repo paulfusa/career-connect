@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { editJobPosting } from './job-posting-edit.ts';
+import { editJobPosting } from '../../../../src/lib/server/job-posting-edit.ts';
 
 const form = (fields: Record<string, string>) => {
 	const data = new FormData();

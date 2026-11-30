@@ -1,8 +1,8 @@
 // Run with: pnpm test. The AI provider is faked, so no model is needed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { completeJson, extractJson, LlmError } from './llm.ts';
-import { normalizeParsed, normalizeReview, resumePrompt, RESUME_TEXT_LIMIT } from './resume-ai.ts';
+import { completeJson, extractJson, LlmError } from '../../../../src/lib/server/llm.ts';
+import { normalizeParsed, normalizeReview, resumePrompt, RESUME_TEXT_LIMIT } from '../../../../src/lib/server/resume-ai.ts';
 
 const config = { baseUrl: 'http://ai.test/v1/', model: 'm', apiKey: 'secret' };
 const request = { system: 's', user: 'u', schemaName: 'x', schema: { type: 'object' } };

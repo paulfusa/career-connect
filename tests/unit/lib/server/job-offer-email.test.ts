@@ -1,7 +1,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { jobOfferEmailHtml } from './email-template.ts';
+import { jobOfferEmailHtml } from '../../../../src/lib/server/email-template.ts';
 
 const offerUrl = 'https://careerconnect.example/applications';
 

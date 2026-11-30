@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canViewJobPosting, isClosed, parseJobPosting } from './job-posting.ts';
+import { canViewJobPosting, isClosed, parseJobPosting } from '../../../../src/lib/server/job-posting.ts';
 
 const form = (fields: Record<string, string>) => {
 	const data = new FormData();

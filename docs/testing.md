@@ -3,11 +3,64 @@
 All unit tests use Node's built-in test runner, with no test framework to install.
 
 ```bash
-pnpm test            # every test in tests/ and src/
+pnpm test            # every .test.ts file recursively under tests/
 pnpm test:coverage   # the same, plus line and branch coverage per file
 ```
 
 `pnpm test:coverage` fails if line or branch coverage is under **80%**, and the CI/CD pipeline runs it on every pull request (see [CI/CD pipeline](ci-cd.md)).
+
+## Test structure
+
+Production code stays in `src/`; all automated tests live under `tests/`. Both scripts use the recursive `tests/**/*.test.ts` pattern, with test files and shared helpers excluded from coverage totals.
+
+```text
+tests/
+  *.test.ts                 # 33 existing route, integration-style, and module test files
+  helpers/
+    fakes.ts                # shared fakes and request helpers
+  unit/
+    lib/
+      resume.test.ts        # tests src/lib/resume.ts
+      theme.test.ts         # tests src/lib/theme.ts
+      server/
+        *.test.ts           # 15 tests for src/lib/server/ modules
+```
+
+The 17 files moved for [issue #266](https://github.com/paulfusa/career-connect/issues/266) retain their filenames and test cases:
+
+| Original directory | Destination | Files |
+|---|---|---|
+| `src/lib/` | `tests/unit/lib/` | `resume.test.ts`, `theme.test.ts` |
+| `src/lib/server/` | `tests/unit/lib/server/` | `acceptance-rate.test.ts`, `application-analytics.test.ts`, `application-outcome.test.ts`, `application.test.ts`, `follow.test.ts`, `job-offer-email.test.ts`, `job-posting-create.test.ts`, `job-posting-delete.test.ts`, `job-posting-edit.test.ts`, `job-posting.test.ts`, `job-search.test.ts`, `notifications.test.ts`, `profile.test.ts`, `reminders.test.ts`, `resume-ai.test.ts` |
+
+Relocated imports use `../../../src/lib/` from `tests/unit/lib/` and `../../../../src/lib/server/` from its `server/` subdirectory, including type imports. The existing `tests/application-analytics.test.ts` and `tests/follow.test.ts` remain separate and unchanged. No test files remain in `src/`.
+
+## Issue #266 migration validation (November 30, 2026)
+
+Validation used Node.js v25.8.1 and pnpm 11.28.7 on Windows. The supplied coverage baseline was **94.43% lines, 91.20% branches, and 84.39% functions**. A fresh local run before moving any tests measured the following:
+
+| Metric | Before migration (local) | After migration (local) | Change |
+|---|---|---|---|
+| Test files | 50 (33 in `tests/`, 17 in `src/`) | 50 (all in `tests/`) | 0 |
+| Tests passed | 518 | 518 | 0 |
+| Tests failed | 0 | 0 | 0 |
+| Line coverage | 94.77% | 94.43% | -0.34 percentage points |
+| Branch coverage | 91.20% | 91.20% | 0 |
+| Function coverage | 84.39% | 84.39% | 0 |
+
+The final totals match the supplied baseline exactly. Compared with the fresh local run, the only per-file coverage difference was `src/lib/server/deadline-reminders-db.ts`: reported line coverage changed from 100% to 55.56%, with lines 6–23 and 28–29 reported uncovered. Its branch and function coverage did not change. A repeat of the migrated coverage command again reported 94.43% total lines. The cause of this reporting difference was not established; the production module and its existing tests were unchanged, and all deadline reminder tests passed. No coverage exclusions or thresholds were changed.
+
+| Command | Final result |
+|---|---|
+| `pnpm lint` | Passed. |
+| `pnpm check` | Passed: 0 errors and 0 warnings. |
+| `pnpm test` | Passed: 518 tests, 0 failures, 0 skipped. |
+| `pnpm test:coverage` | Passed: 518 tests; both 80% line and branch thresholds retained and met. |
+| `pnpm build` | Passed with dependency comment-annotation warnings, a Drizzle circular-dependency warning, and a plugin timing notice. |
+
+Initial sandboxed checks failed while reading installed dependencies (`EPERM` and related module-resolution errors). They passed when rerun with approved access outside the sandbox. Commands used the `pnpm.cmd` launcher because PowerShell blocked `pnpm.ps1` under its execution policy. No dependencies were installed, no shared database was accessed, and no secrets were modified.
+
+Content comparisons verified that the 17 relocated tests changed only in import paths, all pre-existing tests and helpers were preserved, and production files were unchanged. The historical US-32 coverage table below is retained as recorded at that time.
 
 ## No real services
 
@@ -43,18 +96,18 @@ test("delete: someone else's resume is treated as missing", async () => {
 
 Each server module and form action has tests for its normal case, invalid input, and who may use it. Access control is checked through the queries: a test asserts that the WHERE clause contains the signed-in user's id.
 
-## Coverage before and after US-32
+## Historical coverage before and after US-32
 
 Before US-32, `pnpm test:coverage` reported 88.7% of lines, but **30 of the 78 source files were never loaded by any test**, and Node leaves those out of its total. They included the login, register and password pages, the profile, resume and company actions, storage, emails and the AI settings.
 
-Now every server file is tested: **421 tests, 94.4% of lines and 90.5% of branches**. Three files are still not loaded:
+At the completion of US-32, every server file was tested: **421 tests, 94.4% of lines and 90.5% of branches**. Three files were still not loaded:
 - `lib/index.ts`: SvelteKit's empty placeholder.
 - `lib/skills.ts`: a fixed list of skill names.
 - `lib/suggest.svelte.ts`: autocomplete code that only runs in the browser.
 
-The outdated `src/routes/auth.test.ts`, which `pnpm test` never ran and which expected the behaviour from before email verification, was replaced by `tests/auth-pages.test.ts`. `pnpm test` now also runs any test file under `src/`.
+The outdated `src/routes/auth.test.ts`, which `pnpm test` never ran and which expected the behaviour from before email verification, was replaced by `tests/auth-pages.test.ts`. At that point, `pnpm test` was expanded to also run test files under `src/`. Issue #266 subsequently moved the remaining source-adjacent tests into `tests/unit/lib/` and restricted discovery to `tests/`.
 
-Line / branch coverage per source file:
+Historical line / branch coverage per source file for US-32:
 
 | File | Before | After |
 |---|---|---|

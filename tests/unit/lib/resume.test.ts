@@ -1,7 +1,7 @@
 // Run with: pnpm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanFileName, formatBytes, RESUME_MAX_BYTES, validateResume } from './resume.ts';
+import { cleanFileName, formatBytes, RESUME_MAX_BYTES, validateResume } from '../../../src/lib/resume.ts';
 
 const pdfHead = new TextEncoder().encode('%PDF-1.7\n');
 const pdf = { name: 'Ada Resume.pdf', type: 'application/pdf', size: 120_000 };
