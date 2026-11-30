@@ -231,7 +231,7 @@
 </form>
 
 {#if recruiterFilterLabel || activePostingFilterLabel}
-	<div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-tide/20 bg-tide/5 px-4 py-3">
+	<div class="{glassPanel} mt-4 flex flex-wrap items-center justify-between gap-3 px-5 py-4">
 		<p class="text-sm font-medium text-ink">
 			Showing:
 			<span class="font-semibold text-tide-deep dark:text-tide">
@@ -241,7 +241,7 @@
 
 		<a
 			href={data.archivedView ? '/jobs?mine&archived=1' : '/jobs?mine'}
-			class="text-sm font-semibold text-tide-deep underline underline-offset-4 dark:text-tide"
+			class="text-sm font-semibold text-tide-deep underline-offset-4 transition hover:underline dark:text-tide"
 		>
 			Show All Postings
 		</a>
