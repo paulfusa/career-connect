@@ -1,9 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { and, asc, count, desc, eq, getTableColumns, gte, ilike, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';
 import { db } from '$lib/server/db';
-import { application, follow, jobPosting, user } from '$lib/server/db/schema';
+import { application, companyReview, follow, jobPosting, user } from '$lib/server/db/schema';
 import type { Actions, PageServerLoad } from './$types';
 import { parseJobSearch, postedAfter } from '$lib/server/job-search';
+import { canSeeReviews, toRating } from '$lib/server/company-reviews';
+import { slugOf, yourCompanySlugs } from '$lib/server/company-reviews-db';
 import { isClosed } from '$lib/server/job-posting';
 import { todayEastern } from '$lib/server/application';
 
@@ -13,7 +15,16 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 	// /jobs?mine shows a recruiter only the postings they created; job seekers always get the full list
 	const mine = locals.user!.role === 'recruiter' && url.searchParams.has('mine');
 	const archivedView = mine && url.searchParams.get('archived') === '1';
+	const activeOnly = mine && !archivedView && url.searchParams.get('activeOnly') === '1';
 	const search = parseJobSearch(url.searchParams);
+	const requestedAppStatus = mine ? url.searchParams.get('appStatus') : null;
+
+	const appStatus =
+		requestedAppStatus === 'all' ||
+		requestedAppStatus === 'applied' ||
+		requestedAppStatus === 'interview'
+			? requestedAppStatus
+			: null;
 	const today = todayEastern();
 	const conditions: (SQL | undefined)[] = [
 		mine
@@ -23,11 +34,32 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 					or(eq(jobPosting.published, true), eq(jobPosting.createdBy, locals.user!.id))
 				)
 	];
+	if (activeOnly) {
+    conditions.push(
+        eq(jobPosting.status, 'open'),
+        eq(jobPosting.published, true)
+    );
+	}
 	if (search.keyword) conditions.push(or(ilike(jobPosting.title, `%${search.keyword}%`), ilike(jobPosting.description, `%${search.keyword}%`)));
 	if (search.company) conditions.push(ilike(jobPosting.company, `%${search.company}%`));
 	if (search.location) conditions.push(ilike(jobPosting.location, `%${search.location}%`));
 	if (search.employmentType) conditions.push(eq(jobPosting.employmentType, search.employmentType));
 	if (search.workMode) conditions.push(eq(jobPosting.workMode, search.workMode));
+	if (appStatus) {
+		const statusCondition =
+			appStatus === 'all'
+				? sql``
+				: sql`and ${application.status} = ${appStatus}`;
+
+		conditions.push(sql`
+			exists (
+				select 1
+				from ${application}
+				where ${application.jobPostingId} = ${jobPosting.id}
+				${statusCondition}
+			)
+		`);
+	}
 
 	// US-28: only jobs whose minimum salary is at least what you typed (no minimum salary = hidden)
 	if (search.minSalary) conditions.push(gte(jobPosting.salaryMin, Number(search.minSalary)));
@@ -53,9 +85,20 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 		sortBy = [sql`coalesce(${jobPosting.salaryMax}, ${jobPosting.salaryMin}) desc nulls last`];
 	}
 
+	// US-09: reviews of the company on the job
+	const company = slugOf(jobPosting.company);
+	const companyReviews = sql`from ${companyReview} where ${companyReview.companySlug} = ${company}`;
+
 	const postings = await db
 		// US-19: also get the name and photo of the recruiter who posted each job
-		.select({ ...getTableColumns(jobPosting), creatorName: user.name, creatorImage: user.image })
+		.select({
+			...getTableColumns(jobPosting),
+			creatorName: user.name,
+			creatorImage: user.image,
+			ratingAverage: sql<string | null>`(select avg(${companyReview.rating}) ${companyReviews})`,
+			ratingCount: sql<number>`(select count(*)::int ${companyReviews})`,
+			yourCompany: sql<boolean>`${company} in (${yourCompanySlugs(locals.user!.id)})`
+		})
 		.from(jobPosting)
 		.innerJoin(user, eq(user.id, jobPosting.createdBy))
 		.where(and(...conditions))
@@ -71,14 +114,18 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 
 	// US-05: past-deadline jobs show as Closed too
 	return {
-		postings: postings.map((posting) => ({
+		postings: postings.map(({ ratingAverage, ratingCount, yourCompany, ...posting }) => ({
 			...posting,
 			closed: isClosed(posting, today),
-			applicationCount: mine ? countsByPosting.get(posting.id) ?? 0 : null
+			applicationCount: mine ? countsByPosting.get(posting.id) ?? 0 : null,
+			// recruiters only see stars for their own companies
+			rating: canSeeReviews(locals.user, yourCompany) ? toRating(ratingAverage, ratingCount) : null
 		})),
 		mine,
 		archivedView,
-		search
+		search,
+		appStatus,
+		activeOnly
 	};
 };
 

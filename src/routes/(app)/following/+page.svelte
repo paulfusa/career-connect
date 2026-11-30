@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SectionTabs from '$lib/components/SectionTabs.svelte';
 	import { enhance } from '$app/forms';
 	import { errorBox, glassPanel, secondaryButton, successBox } from '$lib/ui';
 	import type { PageProps } from './$types';
@@ -11,6 +12,8 @@
 </script>
 
 <svelte:head><title>Following · CareerConnect</title></svelte:head>
+
+<SectionTabs section="people" />
 
 <h1 class="font-display text-3xl font-semibold tracking-tight">Following</h1>
 
@@ -37,9 +40,9 @@
 {:else}
 	<section class="mt-5 space-y-4" aria-label="People you follow">
 		{#each data.following as person (person.id)}
-			<article class="{glassPanel} flex flex-wrap items-center justify-between gap-4 p-6">
+			<article class="{glassPanel} flex flex-wrap items-center justify-between gap-3 p-4 sm:gap-4 sm:p-6">
 				<div class="min-w-0">
-					<h2 class="font-display text-xl font-semibold">
+					<h2 class="font-display text-lg font-semibold sm:text-xl">
 						<a
 							href="/profile/{person.id}"
 							class="text-tide-deep dark:text-tide hover:underline"
@@ -54,7 +57,7 @@
 						{person.role === 'recruiter' ? 'Recruiter' : 'Job seeker'} · Following since {formatDate(person.since)}
 					</p>
 				</div>
-				<form method="POST" action="?/unfollow" use:enhance>
+				<form method="POST" action="?/unfollow" use:enhance class="flex w-full justify-end sm:w-auto">
 					<input type="hidden" name="userId" value={person.id} />
 					<button type="submit" class={secondaryButton}>Unfollow</button>
 				</form>
