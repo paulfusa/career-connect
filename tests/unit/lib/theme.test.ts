@@ -1,7 +1,7 @@
 
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { applyTheme, getTheme, setTheme } from './theme.ts';
+import { applyTheme, getTheme, setTheme } from '../../../src/lib/theme.ts';
 
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');

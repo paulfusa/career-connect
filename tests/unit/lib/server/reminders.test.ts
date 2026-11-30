@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { needsReminder } from './reminders.ts';
+import { needsReminder } from '../../../../src/lib/server/reminders.ts';
 
 const now = new Date('2026-10-22T12:00:00Z');
 const daysAgo = (n: number) => new Date(now.getTime() - n * 24 * 60 * 60 * 1000);

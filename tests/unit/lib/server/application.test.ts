@@ -6,7 +6,7 @@ import {
 	parseApplication,
 	parseApplicationFilters,
 	withdrawProblem
-} from './application.ts';
+} from '../../../../src/lib/server/application.ts';
 
 const form = (fields: Record<string, string>) => {
 	const data = new FormData();

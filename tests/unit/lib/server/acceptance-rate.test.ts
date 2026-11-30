@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { acceptanceRate } from './acceptance-rate.ts';
+import { acceptanceRate } from '../../../../src/lib/server/acceptance-rate.ts';
 
 test('acceptance rate: not shown before any decision is made', () => {
 	assert.equal(acceptanceRate(4, 0, 0), null);

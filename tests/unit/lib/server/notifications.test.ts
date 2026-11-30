@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { Notification } from './db/schema.ts';
+import type { Notification } from '../../../../src/lib/server/db/schema.ts';
 import {
 	createNotificationService,
 	type CreateNotificationInput,
 	type NotificationStore
-} from './notifications.ts';
+} from '../../../../src/lib/server/notifications.ts';
 
 const owner = { id: 'user-1', role: 'job_seeker' };
 const other = { id: 'user-2', role: 'recruiter' };
