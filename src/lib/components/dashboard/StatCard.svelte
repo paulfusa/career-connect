@@ -1,6 +1,5 @@
 <script lang="ts">
 import { glassPanel } from '$lib/ui';
-import { onMount } from 'svelte';
 	let {
 		title,
 		value,
@@ -16,39 +15,6 @@ import { onMount } from 'svelte';
 		icon?: 'briefcase' | 'document' | 'clock' | 'calendar' | 'offer';
 		href: string;
 	} = $props();
-	let displayedValue = $derived(value);
-
-	onMount(() => {
-		if (
-			typeof value !== 'number' ||
-			value === 0 ||
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches
-		) {
-			return;
-		}
-
-		const target = value;
-		const duration = 1000;
-		const start = performance.now();
-
-		let frame: number;
-		displayedValue = 0;
-
-		function animate(now: number) {
-			const progress = Math.min((now - start) / duration, 1);
-			const eased = 1 - Math.pow(1 - progress, 3);
-
-			displayedValue = Math.round(target * eased);
-
-			if (progress < 1) {
-				frame = requestAnimationFrame(animate);
-			}
-		}
-
-		frame = requestAnimationFrame(animate);
-
-		return () => cancelAnimationFrame(frame);
-	});
 
 	const accents = {
 		default: 'bg-tide/10 text-tide-deep',
@@ -104,11 +70,11 @@ import { onMount } from 'svelte';
 	</div>
 
 	<p class="mt-3 text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
-		{displayedValue}
+		{value}
 	</p>
 
 	{#if description}
-		<p class="mt-2 text-xs font-medium text-ink/55">
+		<p class="mt-2 text-xs font-medium text-ink/75 dark:text-ink/60">
 			{description}
 		</p>
 	{/if}

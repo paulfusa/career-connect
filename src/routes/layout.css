@@ -110,11 +110,17 @@ button {
     scrollbar-color: rgb(255 255 255 / 20%) transparent;
 }
 
+/* Theme-aware text selection */
 ::selection {
-    background: rgb(31 122 140 / 20%);
+    background: rgb(31 122 140 / 40%);
     color: var(--color-ink);
 }
 
 :root.dark ::selection {
-    background: rgb(67 169 184 / 30%);
+    background: rgb(67 169 184 / 45%);
+    color: var(--color-ink);
+}
+/* Prevent accidental link dragging */
+a {
+    -webkit-user-drag: none;
 }

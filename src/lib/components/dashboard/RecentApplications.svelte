@@ -159,7 +159,7 @@ type Application = {
 
 		<div class="hidden overflow-x-auto sm:block">
 			<table class="w-full text-left">
-				<thead class="bg-ink/5 text-xs uppercase tracking-wide text-ink/60">
+				<thead class="border-b border-ink/10 bg-white/10 text-sm text-ink/80 dark:bg-white/5">
 					<tr>
 						<th class="px-3 py-3 sm:px-4 font-semibold">Job Position</th>
 						<th class="hidden px-3 py-3 font-semibold sm:table-cell sm:px-4">
