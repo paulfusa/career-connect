@@ -1,4 +1,4 @@
-import { and, asc, eq, ilike, or, type SQL } from 'drizzle-orm';
+import { and, asc, eq, ilike, or, sql, type SQL } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { follow, profile, user } from '$lib/server/db/schema';
 import { roleToFind } from '$lib/server/follow';
@@ -10,14 +10,29 @@ const LIMIT = 50;
 // US-19: job seekers can look through recruiters and recruiters through job seekers, to find people to follow
 export const load: PageServerLoad = async ({ url, locals }) => {
 	const me = locals.user!;
-	const search = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
+	const recruiter = me.role === 'recruiter';
+	const search = (url.searchParams.get(recruiter ? 'keyword' : 'q') ?? '').trim().slice(0, 100);
+	const desiredRole = recruiter ? (url.searchParams.get('desiredRole') ?? '').trim().slice(0, 100) : '';
+	const location = recruiter ? (url.searchParams.get('location') ?? '').trim().slice(0, 100) : '';
 
 	// only people who finished signing up (verified their email)
 	const conditions: (SQL | undefined)[] = [eq(user.role, roleToFind(me.role)), eq(user.emailVerified, true)];
-	if (search) {
+	if (recruiter) conditions.push(eq(profile.openToWork, true));
+	if (search && recruiter) {
+		const text = `%${search}%`;
+		conditions.push(
+			or(
+				ilike(user.name, text),
+				ilike(profile.headline, text),
+				sql`array_to_string(${profile.skills}, ' ') ilike ${text}`
+			)
+		);
+	} else if (search) {
 		const text = `%${search}%`;
 		conditions.push(or(ilike(user.name, text), ilike(profile.headline, text), ilike(profile.jobTitle, text), ilike(profile.company, text)));
 	}
+	if (desiredRole) conditions.push(sql`array_to_string(${profile.desiredRoles}, ' ') ilike ${`%${desiredRole}%`}`);
+	if (location) conditions.push(ilike(profile.location, `%${location}%`));
 
 	const people = await db
 		.select({
@@ -28,6 +43,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 			jobTitle: profile.jobTitle,
 			company: profile.company,
 			location: profile.location,
+			topSkills: profile.topSkills,
 			// null if you don't follow them
 			followingSince: follow.createdAt
 		})
@@ -38,5 +54,5 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 		.orderBy(asc(user.name))
 		.limit(LIMIT);
 
-	return { people, search, more: people.length === LIMIT };
+	return { people, search, desiredRole, location, recruiter, more: people.length === LIMIT };
 };
