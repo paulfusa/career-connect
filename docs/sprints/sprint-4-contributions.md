@@ -9,7 +9,7 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 | Mohamad Alosta      | @MAlos616            | 39      | 3 (#207, #215, #246)               | 1 (#272) | 7 (#206, #231, #245, #257, #265, #270, #271) | 7 (#206, #231, #245, #257, #265, #270, #271) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
 | Paul Fourment       | @paulfusa            | 12      | 6 (#206, #211 to #213, #219, #242) | 0        | 2 (#230, #243)                               | 2 (#230, #243)                               | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h        |
 | Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)               | 0        | 7 (#211 to #213, #215, #219, #246, #249)     | 7 (#211 to #213, #215, #219, #246, #249)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h        |
-| Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                           | 0        | 2 (#246, #250)                               | 0                                            | 2 (#247, #248)                                                    | Present        | Present        | ? h        |
+| Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                           | 0        | 2 (#246, #250)                               | 0                                            | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h        |
 | Kimia Karimiyeganeh | @kimiakarimiy        | 7       | 5 (#231, #245, #265, #270, #271)   | 0        | 2 (#207, #242)                               | 2 (#207, #242)                               | 3 (#232, #233, #244)                                              | Present        | Present        | ? h        |
 
 Note: The counts go from November 17 to November 30. Merge commits aren't counted, but commits on branches that aren't merged yet are. "PRs merged for others" means a teammate's PR that the member merged. Maher closed #220, #221, #250 and #254 and redid them as #230 and #257, so those four don't count as merged. Everyone fills in their own hours, here and next to each item below. **Maintenance** means fixing or improving something we already had, not a new story.
@@ -66,10 +66,10 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 
 ## Michael Derocher
 
-- **Implemented US-23 (searching job seekers)** in PR #249, which Maher merged on November 29. It's on the Recruiters / Job seekers page from US-19: recruiters can search by keyword, desired role and location, and only job seekers with Open to work turned on show up. Unit tests (plus a lint fix that CI caught), acceptance tests #247 and #248, and an AI log. (? h)
-- Approved Mohamad's AI log (#246) and Maher's first UI PR (#250). (? h)
+- **Implemented US-23 (searching job seekers)** in PR #249, which Maher merged on November 29. It's on the Recruiters / Job seekers page from US-19: recruiters can search by keyword, desired role and location, and only job seekers with Open to work turned on show up. Unit tests (plus a lint fix that CI caught), acceptance tests #247 and #248, and an AI log. (9 h)
+- Approved Mohamad's AI log (#246) and Maher's first UI PR (#250). (0.5 h)
 
-**Total time spent: ? h**
+**Total time spent: 9.5 h**
 
 ## Kimia Karimiyeganeh
 
