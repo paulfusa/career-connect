@@ -20,14 +20,17 @@ How our team works on CareerConnect.
 
 ## Pull Request Process
 - Give the PR a clear title and a short description of what you changed.
-- Reference the associated issue: use `Closes #<issue number>` only when all its required work is complete, or `Refs #<issue number>` for a partial contribution.
-- Provide relevant validation results and ask **at least one human teammate other than the author** to review it.
-- Merge only after independent human approval, resolution of all blocking review feedback, and successful required CI checks.
+- Write `Closes #<issue number>` in the description so the issue closes automatically.
+- Ask **at least one teammate** to review it.
+- Merge only after it's approved.
 
 ## Code Review Process
-An independent human reviewer examines the changed files for correctness, maintainability, security, performance, testing, and documentation, providing meaningful, specific feedback. Authors must not approve their own PRs; automated reviews do not replace independent human approval.
+The reviewer checks that:
+- It does what the issue asks for.
+- The app still runs and nothing else broke.
+- No passwords or `.env` files were committed.
 
-Use **Request changes** for blocking issues. The author addresses feedback and requests another review when necessary. We try to review PRs within **2 days**. See the [code review guide](../code-review.md) for the full workflow, review criteria, post-merge review rules, and Sprint 4 review history.
+If something needs fixing, the reviewer leaves a comment and the author updates the PR. We try to review PRs within **2 days**.
 
 ## Definition of Ready
 An issue is ready to start when:
