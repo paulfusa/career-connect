@@ -11,7 +11,7 @@ Project for **SOEN 341 LAB FM** - *Fall 2026*
 | Paul Fourment | 40306274 |
 | Mohamad Alosta | 40312377 |
 | Michael Derocher | 40308662 |
-| Kimia Karimiyeganeh | 40068588  |
+| Kimia Karimiyeganeh | 40068588 |
 | Andrew Rowe (dropped the course) | 40276263 |
 | Maher Waez | 40248191 |
 
@@ -64,7 +64,8 @@ Sprint 4 runs from November 16 to November 30, 2026. It's our last sprint, so it
 - US-09: Company reviews (done)
 - US-34: Recruiters with several companies (done, added on November 19)
 - US-18: Recruiter verification and approval (dropped, so we don't have to add more tables to the shared database)
-- Some maintenance too: UI cleanup, deleting companies, formatting in job posts, company logos, and notification filters (not merged yet)
+- Some maintenance too: UI cleanup, deleting companies, formatting in job posts, company logos and notification filters
+- Quality work: the last tests moved from `src/` into `tests/`, our coding standards, and a write-up of what ESLint and CodeQL found
 
 Completed in Sprint 1: US-01 (account registration), US-02 (login and logout), US-16 (first-login onboarding) and US-04 (profile management).
 
@@ -102,12 +103,10 @@ Completed in Sprint 3: US-24 (AI resume review and autofill), US-25 (application
 - Recruiters can have more than one company, and can delete one if it has no jobs.
 - Recruiters can search for job seekers who are open to work, by keyword, role and location.
 - Basic formatting like bold, headings and lists in job descriptions and requirements.
+- All, Unread and Reminders filters in the notification inbox.
 
 # Still to Do
 - Putting the reminders for applications that waited too long into the notification inbox. Right now recruiters only see them on the applicants page.
-- Getting Kimia's notification filters (#233) merged. They're in review in PR #265.
-- Writing up what the static analysis finds (#268), cleaning up the folder structure and writing our coding standards (#266).
-- Not planned yet: messaging (US-22).
 
 # Technologies
 The repository is set up with SvelteKit, Svelte, TypeScript, Tailwind CSS, PostgreSQL on Supabase, Drizzle ORM, Better Auth, and pnpm. Emails are sent with Resend, and the AI features work with any OpenAI-compatible model, like Ollama on your own computer or Google Gemini. GitHub Actions runs our CI/CD pipeline, with ESLint and CodeQL for static analysis.
@@ -132,5 +131,6 @@ The repository is set up with SvelteKit, Svelte, TypeScript, Tailwind CSS, Postg
 - [CI/CD pipeline](docs/ci-cd.md)
 - [Unit tests](docs/testing.md)
 - [Coding standards](docs/coding-standards.md)
+- [Static analysis](docs/static-analysis.md)
 - [AI usage logs](AI_Log/)
 - User stories and acceptance tests: GitHub Issues

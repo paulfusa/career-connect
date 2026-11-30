@@ -12,8 +12,8 @@ Whoever owns a story owns its tasks, unless a task names someone else.
 | Member | GitHub | Sprint 1 Stories | Sprint 2 Stories | Sprint 3 Stories | Sprint 4 Stories | Sprint 1 Tasks | Sprint 2 Tasks | Sprint 3 Tasks | Sprint 4 Tasks |
 |---|---|---|---|---|---|---|---|---|---|
 | Paul Fourment | @paulfusa | US-01, US-02, US-16, US-04 | US-10, US-11 | US-24 | US-31, US-32, US-33 | T4, T5 | T12, T14 | T19, T20, T21, T24 | T29, T30, T31, T33, T34, T35 |
-| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09, US-34 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26, T27, T29, T30, T32, T35, T36 |
-| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T28, T29, T30, T32, T35 |
+| Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09, US-34 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26, T27, T29, T30, T35, T36 |
+| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T28, T29, T32, T35 |
 | Maher Waez | @Maherwaez01 | - | US-07, US-08, US-17, US-15 (15.2 to 15.5) | US-27, US-21 | US-29, US-35, US-18 (dropped) | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Michael Derocher | @MichaelDerocher1551 | - | US-12, US-13 | US-25, US-30 | US-23 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Andrew Rowe (dropped the course) | @an-rowe54 | - | - | - | - | T5 | - | - | - |
@@ -22,9 +22,9 @@ Some stories changed hands during Sprint 2. US-05 and US-14 went from Michael to
 
 In Sprint 3, US-19 went from Kimia to Mohamad and US-22 from Paul to Kimia. The AI feature (#91) became US-24. US-30 came in on November 15, and Michael took it. Maher's US-29 was briefly in Sprint 3 too.
 
-In Sprint 4, US-09 went from Maher to Mohamad, and Paul wrote US-31, US-32 and US-33 on November 17. Paul did US-32 in PR #211, since nobody had it. Mohamad wrote US-34 on November 19, after testing US-09. Kimia doesn't have a Sprint 4 story yet.
+In Sprint 4, US-09 went from Maher to Mohamad, and Paul wrote US-31, US-32 and US-33 on November 17. Paul did US-32 in PR #211, since nobody had it. Mohamad wrote US-34 on November 19, after testing US-09. Maher wrote US-35 on November 23. Kimia didn't take a Sprint 4 story, and did the minutes, the maintenance work and the repo cleanup instead. US-18 got dropped for good.
 
-Not planned for a sprint yet: US-22 (Kimia).
+US-22 (messaging) was Kimia's, but it got taken out of the backlog at the end of Sprint 4 and its issue (#81) was deleted.
 
 ## Sprint 1 Documentation Tasks
 
@@ -344,15 +344,15 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 | T27 | Update the README for Sprint 4 (#262) | Task | Mohamad | Medium | Nov 22 | Completed |
 | T28 | Sprint 4 meeting minutes, November 19 (#232) and November 26 (#244) | Task | Kimia | Medium | Every meeting | Completed |
 | T29 | Acceptance tests, at least one per Sprint 4 story (#269) | Task | Everyone | High | Nov 29 | Completed |
-| T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports (#268) | Task | Everyone | High | Nov 29 | In Progress |
+| T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports (#268) | Task | Mohamad, Paul, Maher, Michael | High | Nov 29 | Completed |
 | T31 | Turn on branch protection for `main`, with required checks and one review (#267) | Task | Paul | High | Nov 20 | In Progress |
-| T32 | Clean up the repo and write the coding standards (#266) | Task | Mohamad, Kimia | Medium | Nov 29 | Not Started |
+| T32 | Clean up the repo and write the coding standards (#266) | Task | Kimia | Medium | Nov 29 | Completed |
 | T33 | AI feature validation docs for US-24 and US-31 (#264) | Task | Paul | High | Nov 29 | In Progress |
 | T34 | GitHub project board for Sprint 4 (#263) | Task | Paul | High | Nov 18 | Completed |
-| T35 | Sprint 4 AI usage logs (#260) | Task | Everyone | High | Nov 30 | In Progress |
+| T35 | Sprint 4 AI usage logs (#260) | Task | Everyone | High | Nov 30 | Completed |
 | T36 | Sprint 4 summary report (#261) | Task | Mohamad | High | Nov 30 | Completed |
 
-Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` is protected, but the CI checks still aren't required (T31). `docs/ai-setup.md` covers part of T33, but not the expected output, test results or limits. For T35, Kimia's AI log is the last one left, and it's in review (PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269), and Mohamad and Kimia picked up T32.
+Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` is protected, but the CI checks still aren't required (T31). `docs/ai-setup.md` covers part of T33, but not the expected output, test results or limits. All five Sprint 4 AI logs are on `main` now (Kimia's went in last, in PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269). T32 was assigned to Mohamad and Kimia, and Kimia ended up doing it in PR #271, moving the last 17 tests from `src/` to `tests/unit/` and writing `docs/coding-standards.md`. For T30, Mohamad wrote `docs/static-analysis.md` with what ESLint found and the commits that fixed it. CodeQL never raised an alert.
 
 ## Sprint 4 - Maintenance
 
@@ -365,13 +365,13 @@ Fixes and improvements to things we already had. Most of them have their own iss
 | #252 | Delete a company that has no jobs (acceptance test #253) | Maher | #257 | Completed |
 | #255 | Formatting in job descriptions and requirements (acceptance test #256) | Maher | #257 | Completed |
 | #258 | Company logos after US-34 | Maher | #257 | Completed |
-| #233 | All, Unread and Reminders filters in the notification inbox | Kimia | #265 | In Review |
+| #233 | All, Unread and Reminders filters in the notification inbox | Kimia | #265 | Completed |
 | - | Users could change their own role through Better Auth's API | Mohamad | #207 | Completed |
 | - | ESLint errors from the new pipeline, and the build failing without a `.env` | Paul | #206 | Completed |
 | - | Button icons and spacing | Paul | #213 | Completed |
 | - | 4 tests from #211 that expected one company per recruiter | Mohamad | #215 | Completed |
 
-Kimia put the filters up in PR #265 on November 30. It's still in review.
+Kimia's filters were merged in PR #265 on November 30.
 
 ## Sprint 4 - User Stories
 
@@ -503,15 +503,15 @@ Status: Completed in PR #215 with US-34, merged November 22. Tasks 9.7 to 9.11 w
 
 Status: Completed in PR #215, merged November 22. Mohamad wrote it on November 19. Testing US-09 showed that recruiters only had one company profile but could post jobs for any company, so those jobs showed the wrong reviews and About box. This also changes the US-07 company profile pages and the job posting form. Later on, Maher added a way to delete a company (#252) and fixed the logos (#258) in PR #257. Acceptance tests: #217, #218.
 
-## Not Planned Yet - Remaining User Stories
+## Removed User Stories
 
-These stories are in the backlog but haven't been planned for a sprint yet. Their tasks come from each GitHub issue.
+This one sat in the backlog and never made it into a sprint, so we took it out at the end of Sprint 4. Its issue (#81) is gone, and the tasks are just here for the record.
 
-### US-22: Messaging between Job Seekers & Recruiters (#81) - Low - Kimia - Not planned yet
+### US-22: Messaging between Job Seekers & Recruiters (#81) - Low - Kimia - Removed
 | Task | Description | Owner | Status |
 |---|---|---|---|
-| 22.1 | Create the conversation and message tables | Kimia | Not Started |
-| 22.2 | Build the inbox page | Kimia | Not Started |
-| 22.3 | Build the conversation page with a send form | Kimia | Not Started |
-| 22.4 | Restrict conversations to their two participants | Kimia | Not Started |
-| 22.5 | Test sending, privacy, the unread marker, and validation | Kimia | Not Started |
+| 22.1 | Create the conversation and message tables | Kimia | Removed |
+| 22.2 | Build the inbox page | Kimia | Removed |
+| 22.3 | Build the conversation page with a send form | Kimia | Removed |
+| 22.4 | Restrict conversations to their two participants | Kimia | Removed |
+| 22.5 | Test sending, privacy, the unread marker, and validation | Kimia | Removed |
