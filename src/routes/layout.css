@@ -8,7 +8,7 @@
 	--font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
 	--font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
 
-	--color-mist: #eef2f7;
+	--color-mist: #e4e9ef;
 	--color-ink: #1b2638;
 	--color-tide: #1f7a8c;
 	--color-tide-deep: #165e6c;
@@ -98,4 +98,23 @@ button {
 	::view-transition-new(*) {
 		animation: none !important;
 	}
+}
+
+/* Theme-aware scrollbars */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(27 38 56 / 20%) transparent;
+}
+
+:root.dark * {
+    scrollbar-color: rgb(255 255 255 / 20%) transparent;
+}
+
+::selection {
+    background: rgb(31 122 140 / 20%);
+    color: var(--color-ink);
+}
+
+:root.dark ::selection {
+    background: rgb(67 169 184 / 30%);
 }

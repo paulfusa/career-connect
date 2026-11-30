@@ -96,16 +96,78 @@ const emptyProfile = {
 const none = { experience: 0, education: 0, resumes: 0 };
 
 test('completeness: counts what a job seeker has filled in and suggests the next step', () => {
-	assert.deepEqual(completeness('job_seeker', null, null, none), { percent: 0, next: 'Add a headline' });
-	const p = { ...emptyProfile, headline: 'Developer', location: 'Montréal', skills: ['a', 'b', 'c'], about: 'Hi', jobTypes: ['internship'] };
-	const result = completeness('job_seeker', 'photo.png', p as never, { experience: 1, education: 1, resumes: 0 });
-	assert.deepEqual(result, { percent: 89, next: 'Upload a resume' });
-	assert.deepEqual(completeness('job_seeker', 'photo.png', p as never, { experience: 1, education: 1, resumes: 1 }), { percent: 100, next: null });
+    const empty = completeness('job_seeker', null, null, none);
+
+    assert.equal(empty.percent, 0);
+    assert.equal(empty.next, 'Add a headline');
+    assert.equal(empty.completed, 0);
+    assert.equal(empty.total, 9);
+    assert.equal(empty.items.length, 9);
+    assert.ok(empty.items.every((item) => !item.done));
+
+    const p = {
+        ...emptyProfile,
+        headline: 'Developer',
+        location: 'Montréal',
+        skills: ['a', 'b', 'c'],
+        about: 'Hi',
+        jobTypes: ['internship']
+    };
+
+    const result = completeness(
+        'job_seeker',
+        'photo.png',
+        p as never,
+        { experience: 1, education: 1, resumes: 0 }
+    );
+
+    assert.equal(result.percent, 89);
+    assert.equal(result.next, 'Upload a resume');
+    assert.equal(result.completed, 8);
+    assert.equal(result.total, 9);
+
+    assert.deepEqual(
+        result.items.filter((item) => !item.done),
+        [{ done: false, label: 'Upload a resume' }]
+    );
+
+    const full = completeness(
+        'job_seeker',
+        'photo.png',
+        p as never,
+        { experience: 1, education: 1, resumes: 1 }
+    );
+
+    assert.equal(full.percent, 100);
+    assert.equal(full.next, null);
+    assert.equal(full.completed, 9);
+    assert.equal(full.total, 9);
+    assert.equal(full.items.length, 9);
+    assert.ok(full.items.every((item) => item.done));
 });
 
 test('completeness: recruiters are checked on their company details instead', () => {
-	const p = { ...emptyProfile, company: 'Acme', jobTitle: 'Recruiter' };
-	assert.deepEqual(completeness('recruiter', null, p as never, none), { percent: 40, next: 'Add your location' });
+    const p = {
+        ...emptyProfile,
+        company: 'Acme',
+        jobTitle: 'Recruiter'
+    };
+
+    const result = completeness('recruiter', null, p as never, none);
+
+    assert.equal(result.percent, 40);
+    assert.equal(result.next, 'Add your location');
+    assert.equal(result.completed, 2);
+    assert.equal(result.total, 5);
+    assert.equal(result.items.length, 5);
+
+    assert.deepEqual(
+        result.items.filter((item) => item.done),
+        [
+            { done: true, label: 'Add your company' },
+            { done: true, label: 'Add your job title' }
+        ]
+    );
 });
 
 test('withPending: shows the pending state while a form is sent, keeping what was typed', async () => {

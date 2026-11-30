@@ -1,5 +1,6 @@
-
 <script lang="ts">
+import { glassPanel } from '$lib/ui';
+import { onMount } from 'svelte';
 	let {
 		title,
 		value,
@@ -15,6 +16,39 @@
 		icon?: 'briefcase' | 'document' | 'clock' | 'calendar' | 'offer';
 		href: string;
 	} = $props();
+	let displayedValue = $derived(value);
+
+	onMount(() => {
+		if (
+			typeof value !== 'number' ||
+			value === 0 ||
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
+			return;
+		}
+
+		const target = value;
+		const duration = 1000;
+		const start = performance.now();
+
+		let frame: number;
+		displayedValue = 0;
+
+		function animate(now: number) {
+			const progress = Math.min((now - start) / duration, 1);
+			const eased = 1 - Math.pow(1 - progress, 3);
+
+			displayedValue = Math.round(target * eased);
+
+			if (progress < 1) {
+				frame = requestAnimationFrame(animate);
+			}
+		}
+
+		frame = requestAnimationFrame(animate);
+
+		return () => cancelAnimationFrame(frame);
+	});
 
 	const accents = {
 		default: 'bg-tide/10 text-tide-deep',
@@ -25,11 +59,12 @@
 
 	<a
 		{href}
-		class="group relative block min-w-0 overflow-hidden rounded-2xl border border-ink/10
-			bg-white/80 p-3 shadow-sm transition-all duration-200
-			hover:-translate-y-1 hover:border-tide/30 hover:shadow-lg
+		class="{glassPanel} group relative block min-w-0 overflow-hidden
+			p-3 transition-all duration-200
+			hover:-translate-y-1 hover:border-tide/30
+			hover:bg-white/50 dark:hover:bg-[#242427]
 			focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tide
-			active:scale-[0.98] dark:bg-white/5 sm:p-5"
+			active:scale-[0.98] sm:p-5"
 	>
 	<div class="flex items-center justify-between gap-3">
 		<p class="min-w-0 text-xs font-medium leading-snug text-ink/65 sm:text-sm">
@@ -68,8 +103,8 @@
 
 	</div>
 
-	<p class="mt-3 text-2xl font-bold tracking-tight text-ink tabular-nums sm:text-3xl">
-		{value}
+	<p class="mt-3 text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
+		{displayedValue}
 	</p>
 
 	{#if description}

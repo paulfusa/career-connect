@@ -94,7 +94,7 @@
 		{#if data.resumes.length}
 			<ul class="mt-2 divide-y divide-white/60 dark:divide-white/15">
 				{#each data.resumes as r (r.id)}
-					<li class="flex flex-wrap items-center gap-x-4 gap-y-2 py-4 last:pb-0">
+					<li class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 py-4 last:pb-0 sm:flex sm:flex-wrap">
 						<span
 							class="grid size-11 shrink-0 place-items-center rounded-xl
 								bg-white/80 text-rose-600 ring-1 ring-white
@@ -124,7 +124,7 @@
 										{dateFmt.format(r.updatedAt)}
 							</p>
 						</div>
-						<div class="flex flex-wrap items-center gap-1">
+						<div class="col-span-2 flex flex-wrap items-center gap-1 sm:ml-auto">
 							{#if data.ai}
 								<a href="/resumes/{r.id}/review" class={actionLink} aria-label="{r.reviewedAt ? 'See the AI review of' : 'Get an AI review of'} {r.fileName}">
 									{r.reviewedAt ? 'See review' : 'Review'}

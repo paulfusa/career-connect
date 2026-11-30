@@ -30,7 +30,10 @@ export function completeness(
 
 	const done = checks.filter(([ok]) => ok).length;
 	return {
-		percent: Math.round((done / checks.length) * 100),
-		next: checks.find(([ok]) => !ok)?.[1] ?? null
+    percent: Math.round((done / checks.length) * 100),
+    next: checks.find(([ok]) => !ok)?.[1] ?? null,
+    completed: done,
+    total: checks.length,
+    items: checks.map(([done, label]) => ({ done, label }))
 	};
 }

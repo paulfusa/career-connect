@@ -46,8 +46,8 @@
 {:else}
 	<section class="mt-5 space-y-4" aria-label={title}>
 		{#each data.people as person (person.id)}
-			<article class="{glassPanel} flex flex-wrap items-center justify-between gap-4 p-6">
-				<div class="flex min-w-0 items-center gap-4">
+			<article class="{glassPanel} flex flex-wrap items-center justify-between gap-3 p-4 sm:gap-4 sm:p-6">
+				<div class="flex min-w-0 items-center gap-3 sm:gap-4">
 					<Avatar name={person.name} image={person.image} />
 					<div class="min-w-0">
 						<h2 class="font-display text-xl font-semibold">
@@ -66,7 +66,7 @@
 						{/if}
 					</div>
 				</div>
-				<div class="flex items-center gap-3">
+				<div class="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-3">
 					{#if person.followingSince}
 						<span
 							class="rounded-full bg-tide/10 px-3 py-1 text-sm font-medium

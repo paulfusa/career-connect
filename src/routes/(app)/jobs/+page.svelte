@@ -260,7 +260,7 @@
 							<h2 class="font-display text-xl font-semibold wrap-anywhere">
 								<a href="/jobs/{posting.id}" class="outline-none after:absolute after:inset-0 after:rounded-[28px]">{posting.title}</a>
 							</h2>
-							<p class="mt-1 wrap-anywhere text-ink/70">{posting.company} <span aria-hidden="true">·</span> {posting.location}</p>
+							<p class="mt-1 wrap-anywhere text-ink/80 dark:text-ink/70">{posting.company} <span aria-hidden="true">·</span> {posting.location}</p>
 							<!-- US-09: only shows once the company has reviews -->
 							{#if posting.rating}
 								<p class="mt-1 flex items-center gap-1.5 text-sm text-ink/65">
@@ -301,10 +301,10 @@
 					{/if}
 					</div>
 				</div>
-				<p class="mt-4 line-clamp-3 whitespace-pre-line wrap-anywhere text-sm leading-6 text-ink/70">{posting.description}</p>
+				<p class="mt-4 line-clamp-3 whitespace-pre-line wrap-anywhere text-sm leading-6 text-ink/80 dark:text-ink/70">{posting.description}</p>
 				<div class="mt-4 flex-wrap items-center justify-between gap-3">
 					<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-						<p class="text-xs text-ink/50">Posted {posting.createdAt.toLocaleDateString()}</p>
+						<p class="text-xs text-ink/65 dark:text-ink/50">Posted {posting.createdAt.toLocaleDateString()}</p>
 						{#if data.mine}
 							<p class="text-xs font-medium text-ink/60">
 								{posting.applicationCount ?? 0} {(posting.applicationCount ?? 0) === 1 ? 'application' : 'applications'}
