@@ -4,6 +4,7 @@
     import Stars from '$lib/components/Stars.svelte';
     import { glassPanel } from '$lib/ui';
     import type { PageProps } from './$types';
+    import OrgLogo from '$lib/components/OrgLogo.svelte';
 
     let { data, form }: PageProps = $props();
 </script>
@@ -42,19 +43,16 @@
         {#each data.companies as company (company.id)}
         <div class="{glassPanel} overflow-hidden">
 
-            <!-- Profile cover -->
-            <div class="h-36 bg-linear-to-r from-sky-200/70 to-teal-200/60"></div>
-
             <div class="space-y-6 p-6">
 
                 <!-- Company identity -->
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div class="flex items-center gap-4">
-                        <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white shadow-sm">
-                            <span class="font-display text-3xl font-bold text-slate-700">
-                                {company.name.charAt(0).toUpperCase()}
-                            </span>
-                        </div>
+                        <OrgLogo
+                            name={company.name}
+                            domain={company.domain}
+                            size="lg"
+                        />
 
                         <div>
                             <h2 class="font-display text-2xl font-semibold">

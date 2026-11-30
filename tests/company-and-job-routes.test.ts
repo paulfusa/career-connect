@@ -37,7 +37,7 @@ test('company pages: only recruiters, each seeing their own companies', async ()
 
 	// US-34: a recruiter can have several companies
 	fake.db.results.push([{ name: 'Acme' }]);
-	assert.deepEqual(await company.load(event({ user: recruiter })), { companies: [{ name: 'Acme', slug: 'acme', rating: null }] });
+	assert.deepEqual(await company.load(event({ user: recruiter })), { companies: [{ name: 'Acme', slug: 'acme', rating: null, domain: null }] });
 	assert.deepEqual(fake.db.queries[0].params, ['recruiter-1']);
 	assert.deepEqual(await company.load(event({ user: recruiter })), { companies: [] });
 

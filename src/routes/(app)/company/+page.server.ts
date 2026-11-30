@@ -6,6 +6,7 @@ import { companyProfile, jobPosting } from '$lib/server/db/schema';
 import { companySlug } from '$lib/company-reviews';
 import { ratingsFor } from '$lib/server/company-reviews-db';
 import type { Actions, PageServerLoad } from './$types';
+import { domainOf } from '$lib/server/job-company';
 
 export const load: PageServerLoad = async ({ locals }) => {
     if (!locals.user || locals.user.role !== 'recruiter') {
@@ -24,7 +25,12 @@ export const load: PageServerLoad = async ({ locals }) => {
     const ratings = await ratingsFor(slugs.filter(Boolean));
 
     return {
-        companies: companies.map((company, i) => ({ ...company, slug: slugs[i], rating: ratings.get(slugs[i]) ?? null }))
+        companies: companies.map((company, i) => ({
+            ...company,
+            slug: slugs[i],
+            rating: ratings.get(slugs[i]) ?? null,
+            domain: domainOf(company.website)
+        }))
     };
 };
 export const actions = {
