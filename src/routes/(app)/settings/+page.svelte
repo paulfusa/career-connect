@@ -35,7 +35,7 @@
 
 <div class="space-y-5">
     <div>
-        <h1 class="font-display text-2xl font-semibold">
+        <h1 class="font-display text-3xl font-semibold tracking-tight">
             Settings
         </h1>
         <p class="mt-2 text-sm text-ink/60">

@@ -10,20 +10,24 @@
     }: {
         name: string;
         domain?: string | null;
-        size?: 'sm' | 'md';
+        size?: 'sm' | 'md' | 'lg';
     } = $props();
 
-    let failed = $state(false);
+    let failedDomain = $state<string | null>(null);
+    let failed = $derived(failedDomain === domain);
 
     const box = {
         sm: 'size-9 rounded-lg',
-        md: 'size-12 rounded-xl'
+        md: 'size-12 rounded-xl',
+        lg: 'size-20 rounded-2xl'
     };
 
     const img = {
         sm: 'size-5',
-        md: 'size-7'
+        md: 'size-7',
+        lg: 'size-12'
     };
+
 </script>
 
 <span
@@ -38,8 +42,8 @@
         <img
             src={logoUrl(domain)}
             alt=""
-            class={img[size]}
-            onerror={() => (failed = true)}
+            class="{img[size]} object-contain"
+            onerror={() => (failedDomain = domain ?? null)}
         />
     {:else}
         <span

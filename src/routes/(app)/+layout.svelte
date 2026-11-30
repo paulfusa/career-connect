@@ -51,12 +51,12 @@
 
 	// one style for every sidebar row; the current page gets a tinted background and a teal icon
 	const navItem =
-		'group flex min-w-0 min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink/70 transition ' +
+		'group flex min-w-0 min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink/80 dark:text-ink/70 transition ' +
 		'hover:bg-white/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-tide ' +
 		'aria-[current=page]:bg-white/80 aria-[current=page]:text-ink aria-[current=page]:shadow-sm aria-[current=page]:shadow-ink/5 ' +
 		'dark:hover:bg-white/10 dark:hover:text-white dark:aria-[current=page]:bg-white/12 dark:aria-[current=page]:text-white';
 	const navIcon =
-		'size-[18px] text-ink/45 transition group-hover:text-ink/70 group-aria-[current=page]:text-tide ' +
+		'size-[18px] text-ink/45 transition group-hover:text-ink/60 dark:text-ink/45 group-aria-[current=page]:text-tide ' +
 		'dark:text-white/45 dark:group-hover:text-white/75 dark:group-aria-[current=page]:text-[#7dd3df]';
 
 	let tagline = $derived(
@@ -133,9 +133,9 @@
 				<Avatar name={data.user.name} image={data.user.image} />
 				<div class="min-w-0">
 					<p class="truncate font-display text-lg font-semibold">{data.user.name}</p>
-					<p class="text-sm text-ink/60">{tagline || roleLabel[data.user.role]}</p>
+					<p class="text-sm text-ink/75 dark:text-ink/60">{tagline || roleLabel[data.user.role]}</p>
 					{#if data.profile?.location}
-						<p class="mt-0.5 text-sm text-ink/50">{data.profile.location}</p>
+						<p class="mt-0.5 text-sm text-ink/65 dark:text-ink/50">{data.profile.location}</p>
 					{/if}
 				</div>
 			</div>

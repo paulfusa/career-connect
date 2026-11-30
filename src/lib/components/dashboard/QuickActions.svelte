@@ -1,5 +1,6 @@
 
 <script lang="ts">
+import { glassPanel } from '$lib/ui';
 	let {
 		role
 	}: {
@@ -65,11 +66,12 @@
 		{#each selectedActions as action (action.title)}
 			<a
 				href={action.href}
-					class="group flex min-w-0 items-center gap-3 rounded-2xl border border-ink/10
-						bg-white/70 p-4 shadow-sm transition-all duration-200 sm:gap-4 sm:p-5
-					hover:-translate-y-1 hover:border-tide/40 hover:shadow-lg
-					focus-visible:outline-2 focus-visible:outline-offset-2
-					focus-visible:outline-tide dark:bg-white/5"
+					class="{glassPanel} group flex min-w-0 items-center gap-3
+						p-4 transition-all duration-200 sm:gap-4 sm:p-5
+						hover:-translate-y-1 hover:border-tide/40
+						hover:bg-white/50 dark:hover:bg-[#242427]
+						focus-visible:outline-2 focus-visible:outline-offset-2
+						focus-visible:outline-tide"
 			>
 				<div
 					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl

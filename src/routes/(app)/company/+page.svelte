@@ -1,10 +1,12 @@
 
 <script lang="ts">
+    import { enhance } from '$app/forms';
     import Stars from '$lib/components/Stars.svelte';
     import { glassPanel } from '$lib/ui';
-    import type { PageData } from './$types';
+    import type { PageProps } from './$types';
+    import OrgLogo from '$lib/components/OrgLogo.svelte';
 
-    let { data }: { data: PageData } = $props();
+    let { data, form }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -13,7 +15,7 @@
 
 <div class="space-y-5">
     <div>
-        <h1 class="font-display text-2xl font-semibold">
+        <h1 class="font-display text-3xl font-semibold tracking-tight">
             Company Profile
         </h1>
         <p class="mt-2 text-sm text-ink/60">
@@ -21,24 +23,36 @@
         </p>
     </div>
 
+    {#if form?.success}
+        <div
+            role="status"
+            class="fixed right-4 bottom-4 left-4 z-50 rounded-xl border border-green-500/30 bg-green-50 p-4 text-sm text-green-700 shadow-lg sm:left-auto dark:bg-green-950 dark:text-green-400"
+        >
+            Company profile deleted successfully.
+        </div>
+    {:else if form?.error && !form?.companyId}
+        <div
+            role="alert"
+            class="fixed right-4 bottom-4 left-4 z-50 rounded-xl border border-red-500/30 bg-red-50 p-4 text-sm text-red-700 shadow-lg sm:left-auto dark:bg-red-950 dark:text-red-400"
+        >
+            {form.error}
+        </div>
+    {/if}
     <!-- US-34: a recruiter can have several companies -->
     {#if data.companies.length > 0}
         {#each data.companies as company (company.id)}
         <div class="{glassPanel} overflow-hidden">
-
-            <!-- Profile cover -->
-            <div class="h-36 bg-gradient-to-r from-sky-200/70 to-teal-200/60"></div>
 
             <div class="space-y-6 p-6">
 
                 <!-- Company identity -->
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div class="flex items-center gap-4">
-                        <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white shadow-sm">
-                            <span class="font-display text-3xl font-bold text-slate-700">
-                                {company.name.charAt(0).toUpperCase()}
-                            </span>
-                        </div>
+                        <OrgLogo
+                            name={company.name}
+                            domain={company.domain}
+                            size="lg"
+                        />
 
                         <div>
                             <h2 class="font-display text-2xl font-semibold">
@@ -114,7 +128,34 @@
                     >
                         See your company page and reviews
                     </a>
+                    <form
+                        method="POST"
+                        action="?/delete"
+                        use:enhance={({ cancel }) => {
+                            if (!confirm(`Are you sure you want to delete ${company.name}? This action cannot be undone.`)) {
+                                cancel();
+                            }
+                        }}
+                    >
+                        <input type="hidden" name="id" value={company.id} />
+
+                        <button
+                            type="submit"
+                            class="cursor-pointer text-sm font-medium text-red-600 transition hover:underline dark:text-red-400"
+                        >
+                            Delete Company
+                        </button>
+                    </form>
                 </div>
+
+                {#if form?.error && form?.companyId === company.id}
+                    <div
+                        role="alert"
+                        class="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-center text-sm text-red-700 dark:text-red-400"
+                    >
+                        {form.error}
+                    </div>
+                {/if}
 
             </div>
         </div>
