@@ -10,7 +10,7 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 | Paul Fourment       | @paulfusa            | 12      | 6 (#206, #211 to #213, #219, #242) | 0        | 2 (#230, #243)                               | 2 (#230, #243)                               | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h        |
 | Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)               | 0        | 7 (#211 to #213, #215, #219, #246, #249)     | 7 (#211 to #213, #215, #219, #246, #249)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h        |
 | Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                           | 0        | 2 (#246, #250)                               | 0                                            | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h        |
-| Kimia Karimiyeganeh | @kimiakarimiy        | 7       | 5 (#231, #245, #265, #270, #271)   | 0        | 2 (#207, #242)                               | 2 (#207, #242)                               | 3 (#232, #233, #244)                                              | Present        | Present        | ? h        |
+| Kimia Karimiyeganeh | @kimiakarimiy | 10 | 5 (#231, #245, #265, #270, #271) | 1 (#275) | 2 (#207, #242) | 2 (#207, #242) | 4 (#232, #233, #244, #274) | Present | Present | 7 h |
 
 Note: The counts go from November 17 to November 30. Merge commits aren't counted, but commits on branches that aren't merged yet are. "PRs merged for others" means a teammate's PR that the member merged. Maher closed #220, #221, #250 and #254 and redid them as #230 and #257, so those four don't count as merged. Everyone fills in their own hours, here and next to each item below. **Maintenance** means fixing or improving something we already had, not a new story.
 
@@ -71,13 +71,15 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 
 **Total time spent: 9.5 h**
 
-## Kimia Karimiyeganeh
+Kimia Karimiyeganeh
 
-- Took the minutes at both Sprint 4 meetings, November 19 (#232, PR #231) and November 26 (#244, PR #245). (? h)
-- **Maintenance (#233):** added All, Unread and Reminders filters to the notification inbox, with tests (PR #265, merged November 30). (? h)
-- **Repository organization (#266):** moved the last 17 tests from `src/` into `tests/unit/`, fixed the test scripts and `docs/testing.md` to match, and wrote `docs/coding-standards.md` (PR #271, merged November 30). (? h)
-- Reviewed and merged US-06 (#207) and Paul's AI log (#242). (? h)
-- Reviewed Maher's dashboard PR (#230) and noticed the latest applicants list was still showing archived postings. Maher fixed that in #243. (? h)
-- Sprint 4 AI log (PR #270, merged November 30). (? h)
+* Took and documented the minutes at both Sprint 4 meetings, November 19 (#232, PR #231) and November 26 (#244, PR #245). (2 h)
+* Maintenance (#233): added All, Unread and Reminders filters to the notification inbox, with automated tests (PR #265, merged November 30). (1 h)
+* Repository organization (#266): audited the repository against Sprint 4 Section 5.1, relocated 17 test files from src/ into tests/unit/, corrected imports, updated test discovery commands, excluded the local pnpm cache, and updated testing documentation. Validated all 518 automated tests across 50 test files, coverage thresholds, ESLint, type checking and production build (PR #271, merged November 30). (1.5 h)
+* Coding standards (#266): established project-wide guidelines for naming, formatting, comments, documentation, testing, branches, commits and pull requests. Created docs/coding-standards.md and updated README documentation links (PR #271). (0.5 h)
+* Reviewed and merged US-06 (#207) and Paul’s AI log (#242). (0.5 h)
+* Reviewed Maher’s dashboard PR (#230) and identified an issue involving archived job postings appearing in the latest applicants list. Maher addressed this in PR #243. (0.5 h)
+* Code review strategy (#274): documented the six review criteria required by Sprint 4 Section 5.2, established the independent review workflow, verified 24 historical pull requests and their review records, distinguished pre-merge and post-merge reviews, created a reusable pull request template, and integrated the review guide with the existing coding standards and README (PR #275, awaiting review). (0.5 h)
+* Prepared and submitted the Sprint 4 AI usage log (PR #270, merged November 30). (0.5 h)
 
-**Total time spent: ? h**
+Total time spent: 7 h
