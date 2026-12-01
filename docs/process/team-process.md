@@ -32,6 +32,8 @@ The reviewer checks that:
 
 If something needs fixing, the reviewer leaves a comment and the author updates the PR. We try to review PRs within **2 days**.
 
+For the detailed review workflow, six review criteria, and CI requirements, see the [Code Review Guide](../code-review.md).
+
 ## Definition of Ready
 An issue is ready to start when:
 - It has a clear description and acceptance criteria.

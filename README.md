@@ -115,5 +115,6 @@ The repository is set up with SvelteKit, Svelte, TypeScript, Tailwind CSS, Postg
 - [CI/CD pipeline](docs/ci-cd.md)
 - [Unit tests](docs/testing.md)
 - [Coding standards](docs/coding-standards.md)
+- [Code review](docs/code-review.md)
 - [AI usage logs](AI_Log/)
 - User stories and acceptance tests: GitHub Issues
