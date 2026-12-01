@@ -28,4 +28,4 @@ For the independent human reviewer to complete after reviewing the actual change
 
 Merge requires approval from at least one human teammate other than the author, resolution of all blocking review feedback, and successful required CI checks. Authors must not approve their own PRs. Automated reviews do not satisfy independent human approval. Use **Request changes** for blocking issues and request another review after fixes when necessary.
 
-See the [code review guide](../docs/code-review.md) and [coding standards](../docs/coding-standards.md).
+See the [code review guide](https://github.com/paulfusa/career-connect/blob/main/docs/code-review.md) and [coding standards](https://github.com/paulfusa/career-connect/blob/main/docs/coding-standards.md).

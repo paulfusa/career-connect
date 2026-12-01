@@ -40,7 +40,9 @@ A post-merge review can identify improvements, but cannot establish that indepen
 
 ## Sprint 4 review history
 
-Verified against GitHub on **November 30, 2026**. The scope is PRs opened from **November 17 through November 30, 2026**, matching the starting date used in the team's Sprint 4 contribution log. The refresh found no newer PRs beyond #273.
+Verified against GitHub on **November 30, 2026**. The historical snapshot covers PRs opened from **November 17 through November 30, 2026** and inspected through **PR #273**, matching the starting date used in the team's Sprint 4 contribution log.
+
+[PR #272](https://github.com/paulfusa/career-connect/pull/272) is excluded from the counted historical table because it was closed without merging and superseded by [PR #276](https://github.com/paulfusa/career-connect/pull/276). Newer [PR #275](https://github.com/paulfusa/career-connect/pull/275) and PR #276 are outside the original inspection scope. Both were verified on GitHub as open and unmerged on **November 30, 2026**; neither is included in the snapshot totals.
 
 The [GitHub PR records](https://github.com/paulfusa/career-connect/pulls?q=is%3Apr+created%3A2026-11-17..2026-11-30) and submitted review records were checked for PR status, author, reviewer, outcome, submission time, and merge time. Human reviewers below are team members other than the author. Review outcomes link directly to their submitted reviews; repeated approvals by the same reviewer are summarized once. Automated accounts, including Copilot and GitHub Advanced Security, are excluded from independent human review evidence. An automated comment or an unsuccessful automated review attempt does not satisfy the human review requirement.
 
@@ -68,10 +70,9 @@ The [GitHub PR records](https://github.com/paulfusa/career-connect/pulls?q=is%3A
 | [#265](https://github.com/paulfusa/career-connect/pull/265) | Notification inbox maintenance | Kimia | Mohamad — [Approved](https://github.com/paulfusa/career-connect/pull/265#pullrequestreview-6116107122) | Merged |
 | [#270](https://github.com/paulfusa/career-connect/pull/270) | Kimia's Sprint 4 AI log | Kimia | Mohamad — [Approved](https://github.com/paulfusa/career-connect/pull/270#pullrequestreview-6116127349) | Merged |
 | [#271](https://github.com/paulfusa/career-connect/pull/271) | Repository organization and coding standards | Kimia | Mohamad — [Approved](https://github.com/paulfusa/career-connect/pull/271#pullrequestreview-6117395752) | Merged |
-| [#272](https://github.com/paulfusa/career-connect/pull/272) | Sprint 4 documentation | Mohamad | No human review submission found | Closed without merge |
 | [#273](https://github.com/paulfusa/career-connect/pull/273) | AI limitations and privacy documentation | Paul | Maher — [Approved](https://github.com/paulfusa/career-connect/pull/273#pullrequestreview-6119717238) | Merged |
 
-At inspection, **19 of these 24 PRs were merged**, and all 19 had recorded independent human approval before merging. **Five were closed without merging**: #220, #221, #250, #254, and #272. No human review submission was found for #220, #221, #254, or #272; #250 had an approval but was not merged. These are evidence gaps on unmerged PRs, not missing pre-merge approvals on the 19 merged PRs.
+With #272 excluded, the historical snapshot contains **23 PRs: 19 merged and 4 closed without merging**. All 19 merged PRs had recorded independent human approval before merging. The four closed without merging are #220, #221, #250, and #254. No human review submission was found for #220, #221, or #254; #250 had an approval but was not merged. These are evidence gaps on unmerged PRs, not missing pre-merge approvals on the 19 merged PRs.
 
 For #246, Michael approved on **November 29, 2026 at 21:20:14 UTC**, before the merge on **November 30, 2026 at 00:57:12 UTC**. Maher's additional approval was submitted on **November 30, 2026 at 00:57:36 UTC**, so it is recorded as a post-merge review and is not counted as pre-merge approval.
 
