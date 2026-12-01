@@ -88,7 +88,7 @@ Acceptance tests: #157, #158.
 | T9 | Sprint 2 meeting minutes, October 1 (#83) | Task | Mohamad | Medium | Oct 2 | Completed |
 | T10 | Sprint 2 meeting minutes, October 8 (#94) | Task | Mohamad | Medium | Oct 9 | Completed |
 | T11 | CI pipeline that runs the type check and tests on every PR (#102) | Task | Mohamad | High | Oct 15 | Completed |
-| T12 | Acceptance tests, at least two per Sprint 1 and Sprint 2 user story (#103) | Task | Everyone | High | Oct 22 | In Progress |
+| T12 | Acceptance tests, at least two per Sprint 1 and Sprint 2 user story (#103) | Task | Everyone | High | Oct 22 | Completed |
 | T13 | Sprint 2 plan, task breakdown and contribution log (#104) | Task | Mohamad | High | Oct 24 | Completed |
 | T14 | Sprint 2 AI usage logs (#105) | Task | Everyone | High | Oct 25 | Completed |
 | T15 | Sprint 2 summary report (#106) | Task | Mohamad | High | Oct 25 | Completed |
@@ -225,7 +225,7 @@ Status: Completed in PR #123. Acceptance tests: #126, #127.
 |---|---|---|---|---|---|---|
 | T17 | Sprint 3 meeting minutes, November 5 (#159) | Task | Mohamad | Medium | Nov 6 | Completed |
 | T18 | Sprint 3 meeting minutes, November 12 (#164) | Task | Mohamad | Medium | Nov 13 | Completed |
-| T19 | Sprint 3 acceptance tests, two per story (#162) | Task | Everyone | High | Nov 15 | In Progress |
+| T19 | Sprint 3 acceptance tests, two per story (#162) | Task | Everyone | High | Nov 15 | Completed |
 | T20 | Unit tests for every Sprint 3 story, running in CI | Task | Everyone | High | Nov 15 | Completed |
 | T21 | GitHub project board for the backlog and Sprint 3 | Task | Paul | High | Nov 14 | Completed |
 | T22 | Sprint 3 plan, task breakdown and contribution log (#168) | Task | Mohamad | High | Nov 15 | Completed |
