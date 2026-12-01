@@ -19,7 +19,9 @@ This is our last sprint, so we're mostly working on quality. That means more tes
 | Repository organization and coding standards                                                                                                 | Kimia moved the last 17 tests out of `src/` into `tests/unit/` and wrote `docs/coding-standards.md`, which also has a table of what goes where (#266, PR #271)                                                                         | Completed |
 | AI feature validation                                                                                                                        | Paul added a Validation section to `docs/ai-setup.md` for both AI features: purpose and inputs, prompts and model settings, expected output, how we tested them, limits, privacy and what happens when they fail (#264, PR #273)       | Completed |
 
-We also picked some of our own stories: US-06 (#11, feature suggestions, plus an admin role to review them), US-29 (#184, a personalized home dashboard), US-18 (#97, recruiter verification), US-23 (#79, searching job seekers) and US-09 (#14, company reviews). US-34 (#214, recruiters with several companies) was added on November 19, and US-35 (#228, the dashboard on small screens) on November 23. Since these are our own ideas, the TA has to approve them first, so we showed them to the TA during the Sprint 4 labs.
+We also picked some of our own stories: US-06 (#11, feature suggestions, plus an admin role to review them), US-29 (#184, a personalized home dashboard), US-18 (#97, recruiter verification), US-23 (#79, searching job seekers) and US-09 (#14, company reviews). US-34 (#214, recruiters with several companies) was added on November 19, and US-35 (#228, the dashboard on small screens) on November 23. Since these are our own ideas, the TA has to approve them first, so we showed them to the TA during the Sprint 4 labs. He confirmed by email on November 30 that they're acceptable.
+
+We also asked him about the "category" filter in the job search requirement. He said the filters we have (keyword, company, location, employment type, work mode, minimum salary and date posted) are enough.
 
 ## Team Capacity
 
@@ -94,16 +96,16 @@ The tasks for each story are in its GitHub issue, and who owns what is in [task-
 
 ## Risks
 
-| Risk                                                                                                                        | Impact | Mitigation                                                                                                |
-| --------------------------------------------------------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------- |
-| Only two weeks, right at the end of the term when every course is busy                                                      | High   | Do the High stories first, and drop US-09, US-18 or US-23 if we're behind.                                |
-| Most of the grade is quality now. Static analysis, reviews, repo organization and coding standards are 30 of the 100 points | High   | Give each one a task and an owner, and keep PRs small so the reviews actually mean something.             |
-| Our own stories need the TA's approval before we build them                                                                 | Medium | Show US-06, US-09, US-18, US-23 and US-29 at the first Sprint 4 lab.                                      |
-| The CI checks aren't required on `main` yet, so a PR can still be merged when they fail                                     | Medium | Paul makes the checks required for `main` (#267). `main` already needs a PR with one approval.            |
-| The 80% coverage minimum in CI can block a PR                                                                               | Medium | Write the tests in the same PR as the feature.                                                            |
-| AI job matching depends on the AI service, which can be slow, cost money or make things up                                  | High   | Only keep job ids that really exist, show a clear message when it fails, and write down its limits.       |
-| Breaking the shared database. US-06 added an admin role and a new table, and other stories will add more tables             | High   | Review database changes in a PR first, then run them in the Supabase SQL editor, not with `pnpm db:push`. |
-| AI mistakes                                                                                                                 | Medium | Check everything AI suggests before using it, and log it in `AI_Log/`.                                    |
+| Risk                                                                                                                        | Impact | Mitigation                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| Only two weeks, right at the end of the term when every course is busy                                                      | High   | Do the High stories first, and drop US-09, US-18 or US-23 if we're behind.                                       |
+| Most of the grade is quality now. Static analysis, reviews, repo organization and coding standards are 30 of the 100 points | High   | Give each one a task and an owner, and keep PRs small so the reviews actually mean something.                    |
+| Our own stories need the TA's approval before we build them                                                                 | Medium | Show US-06, US-09, US-18, US-23 and US-29 at the first Sprint 4 lab.                                             |
+| The CI checks aren't required on `main` yet, so a PR can still be merged when they fail                                     | Medium | Paul made the four CI checks required on `main` on November 30 (#267). It already needed a PR with one approval. |
+| The 80% coverage minimum in CI can block a PR                                                                               | Medium | Write the tests in the same PR as the feature.                                                                   |
+| AI job matching depends on the AI service, which can be slow, cost money or make things up                                  | High   | Only keep job ids that really exist, show a clear message when it fails, and write down its limits.              |
+| Breaking the shared database. US-06 added an admin role and a new table, and other stories will add more tables             | High   | Review database changes in a PR first, then run them in the Supabase SQL editor, not with `pnpm db:push`.        |
+| AI mistakes                                                                                                                 | Medium | Check everything AI suggests before using it, and log it in `AI_Log/`.                                           |
 
 ## Work Plan (Appendix A)
 
@@ -127,7 +129,7 @@ The tasks for each story are in its GitHub issue, and who owns what is in [task-
 | #233       | Notification inbox filters                                                 | Maintenance | Kimia                         | Nov 29        | -        | Completed (PR #265) |
 | #269       | Acceptance tests, at least one per Sprint 4 story                          | Task        | Everyone                      | Nov 29        | High     | Completed           |
 | #268       | Write down and fix what ESLint and CodeQL find                             | Task        | Mohamad, Paul, Maher, Michael | Nov 29        | High     | Completed           |
-| #267       | Turn on branch protection for `main`                                       | Task        | Paul                          | Nov 20        | High     | In Progress         |
+| #267       | Turn on branch protection for `main`                                       | Task        | Paul                          | Nov 20        | High     | Completed           |
 | #274       | Code review guide and PR template                                          | Task        | Kimia                         | Nov 30        | -        | Completed (PR #275) |
 | #266       | Clean up the repo and write the coding standards                           | Task        | Kimia                         | Nov 29        | Medium   | Completed (PR #271) |
 | #264       | AI feature validation docs (US-24 and US-31)                               | Task        | Paul                          | Nov 29        | High     | Completed (PR #273) |

@@ -6,9 +6,9 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 
 | Member              | GitHub               | Commits | Merged PRs                               | Open PRs | Reviews approved                                   | PRs merged for others                              | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
 | ------------------- | -------------------- | ------- | ---------------------------------------- | -------- | -------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
-| Mohamad Alosta      | @MAlos616            | 43      | 4 (#207, #215, #246, #276)               | 0        | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
-| Paul Fourment       | @paulfusa            | 13      | 7 (#206, #211 to #213, #219, #242, #273) | 0        | 2 (#230, #243)                                     | 2 (#230, #243)                                     | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h       |
-| Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)                     | 0        | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h       |
+| Mohamad Alosta      | @MAlos616            | 44      | 4 (#207, #215, #246, #276)               | 0        | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 57.5 h     |
+| Paul Fourment       | @paulfusa            | 13      | 7 (#206, #211 to #213, #219, #242, #273) | 0        | 2 (#230, #243)                                     | 2 (#230, #243)                                     | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 25.5 h     |
+| Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)                     | 0        | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 60.5 h     |
 | Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                                 | 0        | 2 (#246, #250)                                     | 0                                                  | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h      |
 | Kimia Karimiyeganeh | @kimiakarimiy        | 10      | 6 (#231, #245, #265, #270, #271, #275)   | 0        | 3 (#207, #242, #276)                               | 2 (#207, #242)                                     | 4 (#232, #233, #244, #274)                                        | Present        | Present        | 7.5 h      |
 
@@ -30,9 +30,10 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 - Opened #259 for the Sprint 4 docs and #260 for everyone's AI logs. On November 30, also opened issues for the tasks that didn't have one yet, like the summary report, static analysis and the coding standards (#261 to #264 and #266 to #269). (1 h)
 - Wrote the Sprint 4 plan, task breakdown and this log, and updated the README (#259 and #262). Went back through all of them on November 30 to add everything merged after November 20. (8 h)
 - Sprint 4 AI log for US-06, US-09 and US-34, merged in PR #246. (3 h)
+- Emailed the TA to check that our own stories were okay, and asked about the category filter and the wiki. He said both were fine, and asked for the README and a bit more about each sprint on the wiki, so that's up now too. (1 h)
 - Wrote the Sprint 4 summary report (#261). It's in `docs/submissions/submission-4/`. (2 h)
 
-**Total time spent: 56.5 h**
+**Total time spent: 57.5 h**
 
 ## Paul Fourment
 
@@ -46,25 +47,26 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 - Wrote acceptance tests #234 to #241, two each for US-16, US-31, US-32 and US-33. (2 h)
 - Reviewed and merged Maher's dashboard PRs (#230 and #243) on November 26. (1 h)
 - Sprint 4 AI log, in PR #242. (1 h)
-- Added a Validation section to `docs/ai-setup.md` for both AI features: purpose, inputs, prompts, expected output, testing, limits, privacy and failures (#264, PR #273, merged November 30). (? h)
+- Made the four CI checks (lint and type check, unit tests, build and CodeQL) required on `main`, so a PR can't be merged until they pass (#267, November 30). (0.5 h)
+- Added a Validation section to `docs/ai-setup.md` for both AI features: purpose, inputs, prompts, expected output, testing, limits, privacy and failures (#264, PR #273, merged November 30). (1 h)
 
-**Total time spent: 24 h**
+**Total time spent: 25.5 h**
 
 ## Maher Waez
 
 - **Implemented US-29** (home dashboard) in PR #230, which Paul merged on November 26. The Home page displays a personalized dashboard for each role, including application statistics, recent applications, active job postings, upcoming deadlines, items requiring attention and quick actions. Added unit tests and acceptance tests #222 to #227. #220 and #221 were earlier versions of this PR. (15 h)
 - **Wrote and implemented US-35** (mobile UI, #228) on November 23. Improved mobile navigation, dashboard layouts, job search controls, notification dropdowns and responsiveness across both light and dark themes. Acceptance test #229. (9 h)
 - **Maintenance:** fixed archived job postings appearing in the dashboard's latest applicants list and improved tablet layouts in PR #243, merged November 26. (3 h)
-- **Maintenance** (#251): improved the overall user interface in PR #257, including light theme readability, visual consistency across pages, mobile layouts, application progress indicators, profile strength and checklist, personalized dashboard greeting, and Active jobs filtering. Mohamad merged it on November 29. #250 and #254 were earlier versions. (14 h)
+- **Maintenance** (#251): improved the overall user interface in PR #257, including light theme readability, visual consistency across pages, mobile layouts, application progress indicators, profile strength and checklist, personalized dashboard greeting, and Active jobs filtering. Mohamad merged it on November 29. #250 and #254 were earlier versions. (12 h)
 - **Maintenance** (#252): implemented company profile deletion with ownership validation, deletion confirmation, protection for companies with associated job postings, and automated tests. Acceptance test #253. (4 h)
 - **Maintenance** (#255): implemented visual formatting for job descriptions and requirements, supporting bold, italic, underline, headings and lists without introducing additional dependencies. Acceptance test #256. (5 h)
 - **Maintenance** (#258): restored company logos following US-34, improved company profile appearance, corrected logo fallback behavior and updated the relevant automated tests. (3 h)
 - Reviewed and merged seven PRs: Paul's #211 to #213 and #219, Mohamad's #215 and #246, and Michael's #249. (2 h)
-- Reviewed and merged Paul's AI validation docs (#273) on November 30. (? h)
+- Reviewed and merged Paul's AI validation docs (#273) on November 30. (0.5 h)
 - Prepared AI logs for US-29, US-35 and maintenance tasks, including UI optimization, company deletion, job posting formatting and company logo improvements. (3 h)
 - Performed final integration and regression testing on main, tested authentication and email functionality, and improved demonstration data, including company profiles, job postings, company logos and application rejection messages. Archived an unnecessary test job posting while preserving its associated application. (4 h)
 
-**Total time spent: 62 h**
+**Total time spent: 60.5 h**
 
 ## Michael Derocher
 
