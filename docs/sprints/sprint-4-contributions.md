@@ -6,7 +6,7 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 
 | Member              | GitHub               | Commits | Merged PRs                               | Open PRs | Reviews approved                                   | PRs merged for others                              | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
 | ------------------- | -------------------- | ------- | ---------------------------------------- | -------- | -------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
-| Mohamad Alosta      | @MAlos616            | 43      | 4 (#207, #215, #246, #276)               | 0        | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
+| Mohamad Alosta      | @MAlos616            | 44      | 4 (#207, #215, #246, #276)               | 0        | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 57.5 h     |
 | Paul Fourment       | @paulfusa            | 13      | 7 (#206, #211 to #213, #219, #242, #273) | 0        | 2 (#230, #243)                                     | 2 (#230, #243)                                     | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h       |
 | Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)                     | 0        | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h       |
 | Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                                 | 0        | 2 (#246, #250)                                     | 0                                                  | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h      |
@@ -30,9 +30,10 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 - Opened #259 for the Sprint 4 docs and #260 for everyone's AI logs. On November 30, also opened issues for the tasks that didn't have one yet, like the summary report, static analysis and the coding standards (#261 to #264 and #266 to #269). (1 h)
 - Wrote the Sprint 4 plan, task breakdown and this log, and updated the README (#259 and #262). Went back through all of them on November 30 to add everything merged after November 20. (8 h)
 - Sprint 4 AI log for US-06, US-09 and US-34, merged in PR #246. (3 h)
+- Emailed the TA to confirm our own stories were fine (they are) and to ask about the category filter and the wiki. Then put the README and a page for each sprint on the wiki, like he asked. (1 h)
 - Wrote the Sprint 4 summary report (#261). It's in `docs/submissions/submission-4/`. (2 h)
 
-**Total time spent: 56.5 h**
+**Total time spent: 57.5 h**
 
 ## Paul Fourment
 
@@ -46,6 +47,7 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 - Wrote acceptance tests #234 to #241, two each for US-16, US-31, US-32 and US-33. (2 h)
 - Reviewed and merged Maher's dashboard PRs (#230 and #243) on November 26. (1 h)
 - Sprint 4 AI log, in PR #242. (1 h)
+- Made the four CI checks (lint and type check, unit tests, build and CodeQL) required on `main`, so a PR can't be merged until they pass (#267, November 30). (? h)
 - Added a Validation section to `docs/ai-setup.md` for both AI features: purpose, inputs, prompts, expected output, testing, limits, privacy and failures (#264, PR #273, merged November 30). (? h)
 
 **Total time spent: 24 h**

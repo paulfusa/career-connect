@@ -345,7 +345,7 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 | T28 | Sprint 4 meeting minutes, November 19 (#232) and November 26 (#244) | Task | Kimia | Medium | Every meeting | Completed |
 | T29 | Acceptance tests, at least one per Sprint 4 story (#269) | Task | Everyone | High | Nov 29 | Completed |
 | T30 | Write down and fix what ESLint and CodeQL find, and link the fixes to the reports (#268) | Task | Mohamad, Paul, Maher, Michael | High | Nov 29 | Completed |
-| T31 | Turn on branch protection for `main`, with required checks and one review (#267) | Task | Paul | High | Nov 20 | In Progress |
+| T31 | Turn on branch protection for `main`, with required checks and one review (#267) | Task | Paul | High | Nov 20 | Completed |
 | T32 | Clean up the repo and write the coding standards (#266) | Task | Kimia | Medium | Nov 29 | Completed |
 | T33 | AI feature validation docs for US-24 and US-31 (#264) | Task | Paul | High | Nov 29 | Completed |
 | T34 | GitHub project board for Sprint 4 (#263) | Task | Paul | High | Nov 18 | Completed |
@@ -353,7 +353,7 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 | T36 | Sprint 4 summary report (#261) | Task | Mohamad | High | Nov 30 | Completed |
 | T37 | Code review guide and PR template (#274) | Task | Kimia | - | Nov 30 | Completed |
 
-Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` needs a PR with one approval now, and it has a required checks rule, but no checks are picked in it yet, so T31 isn't done. Paul finished T33 in PR #273 with a Validation section in `docs/ai-setup.md` for both AI features. All five Sprint 4 AI logs are on `main` now (Kimia's went in last, in PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269). T32 was assigned to Mohamad and Kimia, and Kimia ended up doing it in PR #271, moving the last 17 tests from `src/` to `tests/unit/` and writing `docs/coding-standards.md`. For T30, Mohamad wrote `docs/static-analysis.md` with what ESLint found and the commits that fixed it. CodeQL never raised an alert. Kimia took T37 on November 30 (#274) and finished it in PR #275. It writes down how we review PRs and who reviewed each one this sprint, and adds a PR template with a checklist for the reviewer.
+Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` needs a PR with one approval, and on November 30 Paul made the four CI checks required too (lint and type check, unit tests, build and CodeQL), which finished T31. Paul finished T33 in PR #273 with a Validation section in `docs/ai-setup.md` for both AI features. All five Sprint 4 AI logs are on `main` now (Kimia's went in last, in PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269). T32 was assigned to Mohamad and Kimia, and Kimia ended up doing it in PR #271, moving the last 17 tests from `src/` to `tests/unit/` and writing `docs/coding-standards.md`. For T30, Mohamad wrote `docs/static-analysis.md` with what ESLint found and the commits that fixed it. CodeQL never raised an alert. Kimia took T37 on November 30 (#274) and finished it in PR #275. It writes down how we review PRs and who reviewed each one this sprint, and adds a PR template with a checklist for the reviewer.
 
 ## Sprint 4 - Maintenance
 
@@ -382,7 +382,7 @@ Each heading is written as **Title - Priority - Assignee - Sprint**.
 | Task | Description | Owner | Status |
 |---|---|---|---|
 | 33.1 | Add the lint, coverage and build steps to the CI workflow | Paul | Completed |
-| 33.2 | Turn on branch protection for `main` with the required checks | Paul | In Progress |
+| 33.2 | Turn on branch protection for `main` with the required checks | Paul | Completed |
 | 33.3 | Deploy every merge to `main` automatically, with a preview for each pull request | Paul | Not planned |
 
 Status: Completed. PR #206 was merged on November 17, and now every pull request runs ESLint, the type check, the tests with at least 80% coverage, CodeQL and a production build (see `docs/ci-cd.md`). We don't have hosting, so instead of a real deploy, each merge to `main` uploads the built app as a download. `main` is protected now, but the checks still aren't required (T31). The issue numbers these tasks 34.1 to 34.3 by mistake. Acceptance tests: #240, #241.
