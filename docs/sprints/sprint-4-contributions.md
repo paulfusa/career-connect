@@ -7,7 +7,7 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 | Member              | GitHub               | Commits | Merged PRs                               | Open PRs | Reviews approved                                   | PRs merged for others                              | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
 | ------------------- | -------------------- | ------- | ---------------------------------------- | -------- | -------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
 | Mohamad Alosta      | @MAlos616            | 44      | 4 (#207, #215, #246, #276)               | 0        | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 8 (#206, #231, #245, #257, #265, #270, #271, #275) | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 57.5 h     |
-| Paul Fourment       | @paulfusa            | 13      | 7 (#206, #211 to #213, #219, #242, #273) | 0        | 2 (#230, #243)                                     | 2 (#230, #243)                                     | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h       |
+| Paul Fourment       | @paulfusa            | 13      | 7 (#206, #211 to #213, #219, #242, #273) | 0        | 2 (#230, #243)                                     | 2 (#230, #243)                                     | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 25 h       |
 | Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)                     | 0        | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 8 (#211 to #213, #215, #219, #246, #249, #273)     | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h       |
 | Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                                 | 0        | 2 (#246, #250)                                     | 0                                                  | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h      |
 | Kimia Karimiyeganeh | @kimiakarimiy        | 10      | 6 (#231, #245, #265, #270, #271, #275)   | 0        | 3 (#207, #242, #276)                               | 2 (#207, #242)                                     | 4 (#232, #233, #244, #274)                                        | Present        | Present        | 7.5 h      |
@@ -48,7 +48,7 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 - Reviewed and merged Maher's dashboard PRs (#230 and #243) on November 26. (1 h)
 - Sprint 4 AI log, in PR #242. (1 h)
 - Made the four CI checks (lint and type check, unit tests, build and CodeQL) required on `main`, so a PR can't be merged until they pass (#267, November 30). (? h)
-- Added a Validation section to `docs/ai-setup.md` for both AI features: purpose, inputs, prompts, expected output, testing, limits, privacy and failures (#264, PR #273, merged November 30). (? h)
+- Added a Validation section to `docs/ai-setup.md` for both AI features: purpose, inputs, prompts, expected output, testing, limits, privacy and failures (#264, PR #273, merged November 30). (1 h)
 
 **Total time spent: 24 h**
 
