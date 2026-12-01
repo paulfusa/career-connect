@@ -6,18 +6,18 @@ This log is based on our GitHub history (commits, pull requests, reviews and iss
 
 | Member              | GitHub               | Commits | Merged PRs                               | Open PRs | Reviews approved                               | PRs merged for others                          | Issues created                                                    | Nov 19 meeting | Nov 26 meeting | Time spent |
 | ------------------- | -------------------- | ------- | ---------------------------------------- | -------- | ---------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------- | -------------- | -------------- | ---------- |
-| Mohamad Alosta      | @MAlos616            | 40      | 3 (#207, #215, #246)                     | 1 (#272) | 7 (#206, #231, #245, #257, #265, #270, #271)   | 7 (#206, #231, #245, #257, #265, #270, #271)   | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
+| Mohamad Alosta      | @MAlos616            | 41      | 3 (#207, #215, #246)                     | 1 (#276) | 7 (#206, #231, #245, #257, #265, #270, #271)   | 7 (#206, #231, #245, #257, #265, #270, #271)   | 17 (#208 to #210, #214, #216 to #218, #259 to #264, #266 to #269) | Present        | Present        | 56.5 h     |
 | Paul Fourment       | @paulfusa            | 13      | 7 (#206, #211 to #213, #219, #242, #273) | 0        | 2 (#230, #243)                                 | 2 (#230, #243)                                 | 11 (#202 to #204, #234 to #241)                                   | Present        | Present        | 24 h       |
 | Maher Waez          | @Maherwaez01         | 20      | 3 (#230, #243, #257)                     | 0        | 8 (#211 to #213, #215, #219, #246, #249, #273) | 8 (#211 to #213, #215, #219, #246, #249, #273) | 14 (#222 to #229, #251 to #253, #255, #256, #258)                 | Present        | Present        | 62 h       |
 | Michael Derocher    | @MichaelDerocher1551 | 5       | 1 (#249)                                 | 0        | 2 (#246, #250)                                 | 0                                              | 2 (#247, #248)                                                    | Present        | Present        | 9.5 h      |
 | Kimia Karimiyeganeh | @kimiakarimiy        | 10      | 5 (#231, #245, #265, #270, #271)         | 1 (#275) | 2 (#207, #242)                                 | 2 (#207, #242)                                 | 4 (#232, #233, #244, #274)                                        | Present        | Present        | 7 h        |
 
-Note: The counts go from November 17 to November 30. Merge commits aren't counted, but commits on branches that aren't merged yet are. "PRs merged for others" means a teammate's PR that the member merged. Maher closed #220, #221, #250 and #254 and redid them as #230 and #257, so those four don't count as merged. Everyone fills in their own hours, here and next to each item below. **Maintenance** means fixing or improving something we already had, not a new story.
+Note: The counts go from November 17 to November 30. Merge commits aren't counted, but commits on branches that aren't merged yet are. "PRs merged for others" means a teammate's PR that the member merged. Maher closed #220, #221, #250 and #254 and redid them as #230 and #257, so those four don't count as merged. Mohamad closed #272 and redid it as #276. Everyone fills in their own hours, here and next to each item below. **Maintenance** means fixing or improving something we already had, not a new story.
 
 ## Mohamad Alosta
 
 - Made the Sprint 4 milestone on November 17 and put US-06, US-09, US-18, US-23 and US-29 in it. Took US-09 (company reviews) over from Maher. (0.5 h)
-- **Implemented US-06 (feature suggestions)** in PR #207, which Kimia merged on November 19. Job seekers and recruiters can suggest a feature, see what happened to it, and delete it while it's still New. Also added an admin role (only set from Supabase) with a page to review the suggestions, and a switch to see the site as a job seeker or a recruiter. 34 unit tests, and acceptance tests #20x9 and #210. (11 h)
+- **Implemented US-06 (feature suggestions)** in PR #207, which Kimia merged on November 19. Job seekers and recruiters can suggest a feature, see what happened to it, and delete it while it's still New. Also added an admin role (only set from Supabase) with a page to review the suggestions, and a switch to see the site as a job seeker or a recruiter. 34 unit tests, and acceptance tests #209 and #210. (11 h)
 - **Maintenance:** while working on US-06, found that anyone could change their own role through Better Auth's update-user API. Fixed it in the same PR, so sign-up only takes job seeker or recruiter and the API ignores role changes. (2 h)
 - **Implemented US-09 (company reviews)** in PR #215, which Maher merged on November 22. Job seekers can rate a company out of 5 (half stars and 0 work too), and edit or delete their review from the company page or from My reviews. Jobs show the company's stars. Recruiters can't write reviews, and only see the ones about their own companies, on Company reviews. 38 unit tests, and acceptance tests #208 and #216. (14 h)
 - **Implemented US-34 (recruiters with several companies)** in the same PR as US-09 (#215). Wrote the story (#214) on November 19, after testing US-09 showed reviews landing on the recruiter's one company profile instead of the company on the job. Recruiters can have more than one company now, add and edit them on Company Profile, and pick one of their own when posting a job. Old jobs got their own company profiles, and renaming a company updates its jobs too. Acceptance tests #217 and #218. (7 h)
@@ -73,15 +73,15 @@ Note: The counts go from November 17 to November 30. Merge commits aren't counte
 
 **Total time spent: 9.5 h**
 
-Kimia Karimiyeganeh
+## Kimia Karimiyeganeh
 
-* Took and documented the minutes at both Sprint 4 meetings, November 19 (#232, PR #231) and November 26 (#244, PR #245). (2 h)
-* Maintenance (#233): added All, Unread and Reminders filters to the notification inbox, with automated tests (PR #265, merged November 30). (1 h)
-* Repository organization (#266): audited the repository against Sprint 4 Section 5.1, relocated 17 test files from src/ into tests/unit/, corrected imports, updated test discovery commands, excluded the local pnpm cache, and updated testing documentation. Validated all 518 automated tests across 50 test files, coverage thresholds, ESLint, type checking and production build (PR #271, merged November 30). (1.5 h)
-* Coding standards (#266): established project-wide guidelines for naming, formatting, comments, documentation, testing, branches, commits and pull requests. Created docs/coding-standards.md and updated README documentation links (PR #271). (0.5 h)
-* Reviewed and merged US-06 (#207) and Paul’s AI log (#242). (0.5 h)
-* Reviewed Maher’s dashboard PR (#230) and identified an issue involving archived job postings appearing in the latest applicants list. Maher addressed this in PR #243. (0.5 h)
-* Code review strategy (#274): documented the six review criteria required by Sprint 4 Section 5.2, established the independent review workflow, verified 24 historical pull requests and their review records, distinguished pre-merge and post-merge reviews, created a reusable pull request template, and integrated the review guide with the existing coding standards and README (PR #275, awaiting review). (0.5 h)
-* Prepared and submitted the Sprint 4 AI usage log (PR #270, merged November 30). (0.5 h)
+- Took and documented the minutes at both Sprint 4 meetings, November 19 (#232, PR #231) and November 26 (#244, PR #245). (2 h)
+- **Maintenance (#233):** added All, Unread and Reminders filters to the notification inbox, with automated tests (PR #265, merged November 30). (1 h)
+- **Repository organization (#266):** audited the repository against Sprint 4 Section 5.1, relocated 17 test files from src/ into tests/unit/, corrected imports, updated test discovery commands, excluded the local pnpm cache, and updated testing documentation. Validated all 518 automated tests across 50 test files, coverage thresholds, ESLint, type checking and production build (PR #271, merged November 30). (1.5 h)
+- **Coding standards (#266):** established project-wide guidelines for naming, formatting, comments, documentation, testing, branches, commits and pull requests. Created docs/coding-standards.md and updated README documentation links (PR #271). (0.5 h)
+- Reviewed and merged US-06 (#207) and Paul’s AI log (#242). (0.5 h)
+- Reviewed Maher’s dashboard PR (#230) and identified an issue involving archived job postings appearing in the latest applicants list. Maher addressed this in PR #243. (0.5 h)
+- **Code review strategy (#274):** documented the six review criteria required by Sprint 4 Section 5.2, established the independent review workflow, verified 24 historical pull requests and their review records, distinguished pre-merge and post-merge reviews, created a reusable pull request template, and integrated the review guide with the existing coding standards and README (PR #275, awaiting review). (0.5 h)
+- Prepared and submitted the Sprint 4 AI usage log (PR #270, merged November 30). (0.5 h)
 
-Total time spent: 7 h
+**Total time spent: 7 h**

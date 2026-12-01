@@ -65,7 +65,7 @@ Sprint 4 runs from November 16 to November 30, 2026. It's our last sprint, so it
 - US-34: Recruiters with several companies (done, added on November 19)
 - US-18: Recruiter verification and approval (dropped, so we don't have to add more tables to the shared database)
 - Some maintenance too: UI cleanup, deleting companies, formatting in job posts, company logos and notification filters
-- Quality work: the last tests moved from `src/` into `tests/`, our coding standards, and a write-up of what ESLint and CodeQL found
+- Quality work: the last tests moved from `src/` into `tests/`, our coding standards, a code review guide with a PR template, and a write-up of what ESLint and CodeQL found
 
 Completed in Sprint 1: US-01 (account registration), US-02 (login and logout), US-16 (first-login onboarding) and US-04 (profile management).
 
@@ -129,8 +129,8 @@ The repository is set up with SvelteKit, Svelte, TypeScript, Tailwind CSS, Postg
 - [Deadline reminders](docs/deadline-reminders.md)
 - [Demo data](docs/seed-data.md)
 - [CI/CD pipeline](docs/ci-cd.md)
+- [Static analysis](docs/static-analysis.md)
 - [Unit tests](docs/testing.md)
 - [Coding standards](docs/coding-standards.md)
-- [Static analysis](docs/static-analysis.md)
 - [AI usage logs](AI_Log/)
 - User stories and acceptance tests: GitHub Issues

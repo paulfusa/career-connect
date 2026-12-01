@@ -13,7 +13,7 @@ Whoever owns a story owns its tasks, unless a task names someone else.
 |---|---|---|---|---|---|---|---|---|---|
 | Paul Fourment | @paulfusa | US-01, US-02, US-16, US-04 | US-10, US-11 | US-24 | US-31, US-32, US-33 | T4, T5 | T12, T14 | T19, T20, T21, T24 | T29, T30, T31, T33, T34, T35 |
 | Mohamad Alosta | @MAlos616 | - | US-03, US-05, US-14, US-15 (15.1) | US-28, US-19 | US-06, US-09, US-34 | T1, T2, T3, T4, T5, T6, T7, T8 | T9, T10, T11, T12, T13, T14, T15, T16 | T17 to T20, T22 to T25 | T26, T27, T29, T30, T35, T36 |
-| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T28, T29, T32, T35 |
+| Kimia Karimiyeganeh | @kimiakarimiy | - | US-20 | US-26 | - | T5 | T12, T14 | T19, T20, T24 | T28, T29, T32, T35, T37 |
 | Maher Waez | @Maherwaez01 | - | US-07, US-08, US-17, US-15 (15.2 to 15.5) | US-27, US-21 | US-29, US-35, US-18 (dropped) | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Michael Derocher | @MichaelDerocher1551 | - | US-12, US-13 | US-25, US-30 | US-23 | T5 | T12, T14 | T19, T20, T24 | T29, T30, T35 |
 | Andrew Rowe (dropped the course) | @an-rowe54 | - | - | - | - | T5 | - | - | - |
@@ -351,8 +351,9 @@ It's a sub-story of US-13 (#18) for the parts of feature 1 we didn't have yet. S
 | T34 | GitHub project board for Sprint 4 (#263) | Task | Paul | High | Nov 18 | Completed |
 | T35 | Sprint 4 AI usage logs (#260) | Task | Everyone | High | Nov 30 | Completed |
 | T36 | Sprint 4 summary report (#261) | Task | Mohamad | High | Nov 30 | Completed |
+| T37 | Code review guide and PR template (#274) | Task | Kimia | - | Nov 30 | In Progress |
 
-Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` needs a PR with one approval now, and it has a required checks rule, but no checks are picked in it yet, so T31 isn't done. Paul finished T33 in PR #273 with a Validation section in `docs/ai-setup.md` for both AI features. All five Sprint 4 AI logs are on `main` now (Kimia's went in last, in PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269). T32 was assigned to Mohamad and Kimia, and Kimia ended up doing it in PR #271, moving the last 17 tests from `src/` to `tests/unit/` and writing `docs/coding-standards.md`. For T30, Mohamad wrote `docs/static-analysis.md` with what ESLint found and the commits that fixed it. CodeQL never raised an alert.
+Kimia ended up taking the minutes at both meetings (PRs #231 and #245), so T28 is hers now. Every story we finished has at least one acceptance test. `main` needs a PR with one approval now, and it has a required checks rule, but no checks are picked in it yet, so T31 isn't done. Paul finished T33 in PR #273 with a Validation section in `docs/ai-setup.md` for both AI features. All five Sprint 4 AI logs are on `main` now (Kimia's went in last, in PR #270). The tasks that didn't have an issue got one on November 30 (#261 to #264 and #266 to #269). T32 was assigned to Mohamad and Kimia, and Kimia ended up doing it in PR #271, moving the last 17 tests from `src/` to `tests/unit/` and writing `docs/coding-standards.md`. For T30, Mohamad wrote `docs/static-analysis.md` with what ESLint found and the commits that fixed it. CodeQL never raised an alert. Kimia took T37 on November 30 (#274). Her PR #275 writes down how we review PRs and who reviewed each one this sprint, and adds a PR template with a checklist for the reviewer. It's still waiting for a review.
 
 ## Sprint 4 - Maintenance
 
